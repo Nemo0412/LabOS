@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Large model weights (download separately)
+*.pt
+*.pth
+!instrument_lut/**
+
+# Local run dumps
+imu_hand_pipeline/runs/
+imu_hand_pipeline/runs_dpvo/
+imu_hand_pipeline/staged_export/
+imu_hand_pipeline/**/__pycache__/
+
+# Bulky per-panel dumps (keep top-level exp*.png + PROFILE/SUMMARY)
+imu_hand_pipeline_steps/experiment_strips/**/panel_*.png
+imu_hand_pipeline_steps/experiment_strips/**/region_crop_*.png
+imu_hand_pipeline_steps/experiment_strips/**/strip_*.png
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

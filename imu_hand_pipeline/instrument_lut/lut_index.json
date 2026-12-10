@@ -1,0 +1,22 @@
+[
+  {
+    "name": "pipette",
+    "path": "/mnt/ssd_ext/lls/handtrack/imu_hand_pipeline/instrument_lut/fb_pipette.png",
+    "source": "finebio_yolo"
+  },
+  {
+    "name": "tube",
+    "path": "/mnt/ssd_ext/lls/handtrack/imu_hand_pipeline/instrument_lut/fb_tube.png",
+    "source": "finebio_yolo"
+  },
+  {
+    "name": "tip_box",
+    "path": "/mnt/ssd_ext/lls/handtrack/imu_hand_pipeline/instrument_lut/fb_tip_box.png",
+    "source": "finebio_yolo"
+  },
+  {
+    "name": "plate",
+    "path": "/mnt/ssd_ext/lls/handtrack/imu_hand_pipeline/instrument_lut/fb_plate.png",
+    "source": "finebio_yolo"
+  }
+]
