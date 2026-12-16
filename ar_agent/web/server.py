@@ -91,7 +91,7 @@ def run(model: str, trial: str, cond: str):
     for q in r["questions"]:
         q["web_answer"] = wa.get(q["qid"])
     r["model"] = model
-    r["editable"] = model == MODEL and cond in ("agent_ask", "agent_interactive")
+    r["editable"] = model == MODEL and cond == "agent_interactive"  # experiment runs are read-only
     return r
 
 
@@ -103,7 +103,7 @@ def questions(model: str | None = None):
     if not mdir.exists():
         return {"model": model, "questions": []}
     for tdir in sorted(p for p in mdir.iterdir() if p.is_dir()):
-      for cond in ("agent_interactive", "agent_ask"):
+      for cond in ("agent_interactive",):
         f = tdir / f"{cond}.json"
         if not f.exists():
             continue
@@ -127,6 +127,8 @@ class Answer(BaseModel):
 @app.post("/api/answer")
 def answer(a: Answer):
     trial, cond = a.qid.split("|")[0], a.qid.split("|")[1]
+    if cond != "agent_interactive":
+        raise HTTPException(403, "experiment runs are read-only; answer in the interactive session")
     with db() as c:
         c.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?,?,?,?,?,?)",
                   (a.qid, MODEL, trial, cond, a.answer, a.note, a.who, time.time()))

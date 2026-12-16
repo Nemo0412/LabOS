@@ -89,6 +89,7 @@ table.kv td{padding:3px 10px 3px 0;border:none;white-space:normal;font-size:13px
 .jump{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 .modcard ul{margin:4px 0;padding-left:20px;font-size:13px;line-height:1.55}
 .halt{margin-top:8px;padding:9px 12px;border-radius:8px;background:#f3ecff;color:#4b2a8a;font-size:13px;border:1px solid #d9c8fb}
+.ackq{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--q);background:var(--q);color:#fff;cursor:pointer;margin-left:6px}
 .halt.done{background:#ecf8f1;color:#1f6b3f;border-color:#bfe5cf}
 .notyet{position:absolute;top:0;bottom:16px;right:0;background:repeating-linear-gradient(45deg,rgba(240,242,245,.92),rgba(240,242,245,.92) 6px,rgba(226,230,235,.92) 6px,rgba(226,230,235,.92) 12px);border-left:2px solid var(--q)}
 .notyet span{position:absolute;top:28px;left:8px;font-size:11px;color:var(--muted);white-space:nowrap}
@@ -205,7 +206,7 @@ async function viewHome(){
        &nbsp; <a href="#" class=reset data-t="${r.trial}" style="color:var(--muted);font-size:12px">reset</a></td></tr>`).join("") || `<tr><td colspan=5 class=muted>No interactive runs for this model.</td></tr>`}
    </table></div>
   <div class=card><h2>Experiments · ${esc(MODEL)}</h2>
-   <p class=muted style="margin-top:0">FineBio held-out (val-split) trials, egocentric view. A cue counts as correct if it names the right step inside the 5-second ground-truth window. "All interruptions" = cues + questions + corrections. In the "ask" condition, a simulated operator answers step questions from the ground-truth labels; precondition questions are not in the labels, so they wait for a person <a href="#/questions">here</a>. Click a row to open it.</p>
+   <p class=muted style="margin-top:0">FineBio held-out (val-split) trials, egocentric view. Click a row to replay it (the video stops at every question; continue after reading the simulated answer). A cue counts as correct if it names the right step inside the 5-second ground-truth window. "All interruptions" = cues + questions + corrections. In the "ask" condition, a simulated operator answers step questions from the ground-truth labels; precondition questions are not in the labels and stay unanswered. To answer questions yourself, use the interactive sessions above.</p>
    ${tbl}</div>
   <div class=card><h2>Conditions</h2>${conds.map(c=>`<p style="margin:4px 0"><b>${COND_SHORT[c]}</b> — <span class=muted>${esc(OV.conditions[c])}</span></p>`).join("")}
    <p class=muted style="margin-bottom:0">Human answers collected so far: <b>${OV.n_human_answers}</b>.</p></div>`;
@@ -216,7 +217,7 @@ async function viewHome(){
 
 // ------------------------------------------------------------------ run view
 // Layout: assistant stream on the left (revealed as the video plays), video on the right.
-let RUN=null, DUR=0, ROUTE=null, SEEN_PAUSE=new Set(), SKIPPED=new Set(), LASTN=-1;
+let RUN=null, DUR=0, ROUTE=null, ACK=new Set(), LASTN=-1, GATE=null;
 const CUE_KINDS = ["next_step","deviation","done","warning"];
 async function loadRun(model, trial, cond){
   RUN = await api(`/api/run/${model}/${trial}/${cond}`);
@@ -224,7 +225,7 @@ async function loadRun(model, trial, cond){
   DUR = Math.max(...RUN.gt.map(g=>g.window_end_sec), ...RUN.events.map(e=>e.t)) + 2;
 }
 async function viewRun(model, trial, cond){
-  ROUTE = {model, trial, cond}; SEEN_PAUSE = new Set(); LASTN = -1;
+  ROUTE = {model, trial, cond}; ACK = new Set(); LASTN = -1; GATE = null;
   await loadRun(model, trial, cond);
   const m = RUN.metrics;
   const others = Object.keys(OV.conditions).filter(c=>c!==cond).map(c=>`<a href="#/run/${model}/${trial}/${c}">${COND_SHORT[c]}</a>`).join(" · ");
@@ -236,7 +237,7 @@ async function viewRun(model, trial, cond){
    <div class=runwrap>
     <div class="card stream-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0">Assistant</h2>
-        <span class=toggles><label title="pause the video at questions that wait for a person"><input type=checkbox id=autopause checked> pause at open questions</label><label><input type=checkbox id=allev> show everything</label></span></div>
+        <span class=toggles><label><input type=checkbox id=allev> show everything</label></span></div>
       <div class=stream id=stream></div>
       <div id=haltbar></div>
     </div>
@@ -252,12 +253,14 @@ async function viewRun(model, trial, cond){
   drawMetrics(); drawLanes(DUR); drawHalt(); renderStream(0, true); MEM_T=-1; renderMemory(0);
   $("#allev").onchange = () => renderStream($("#v").currentTime, true);
   const v = $("#v"); v.ontimeupdate = () => tick(v.currentTime);
-  v.onseeked = () => { SEEN_PAUSE = new Set([...SEEN_PAUSE].filter(id => (RUN.qmap[id]?.t ?? 0) < v.currentTime)); renderStream(v.currentTime, true) };
+  v.onseeked = () => { enforceGate(v.currentTime); renderStream(v.currentTime, true) };
+  v.onplay = () => { if(GATE && v.currentTime >= GATE.t - 0.05){ v.pause(); toast("Answer the question on the left to continue.") } };
 }
 function drawHalt(){
   const h = RUN.halted, el = $("#haltbar");
   if(!el) return;
   el.innerHTML = h ? `<div class=halt>⏸ The agent is paused at <b>${h.t.toFixed(1)}s</b> waiting for your answer — nothing after this point has been generated yet.</div>`
+                   : GATE ? `<div class=halt>⏸ Paused at <b>${GATE.t.toFixed(1)}s</b>: the agent asked a question. Click <b>Continue</b> on it to go on.</div>`
                    : (ROUTE.cond==="agent_interactive" ? `<div class="halt done">✓ All questions answered — the full assistant output is generated.</div>` : "");
 }
 function drawMetrics(){
@@ -280,6 +283,21 @@ function drawLanes(dur){
 }
 function evText(e){ return e.text || e.text_hint || "" }
 function needsPerson(q){ return q && !q.web_answer && q.status === "pending" }
+const INTERACTIVE = () => ROUTE && ROUTE.cond === "agent_interactive";
+// a question blocks playback until a person has answered it (interactive) or acknowledged it (replay)
+function blocking(e){
+  if(e.kind !== "question") return false;
+  const q = RUN.qmap[e.qid];
+  if(INTERACTIVE()) return needsPerson(q);
+  return !ACK.has(e.qid);
+}
+function firstGate(){ return RUN.events.find(blocking) || null }
+function enforceGate(t){
+  GATE = firstGate();
+  const v = $("#v");
+  if(GATE && t > GATE.t + 0.05){ v.pause(); v.currentTime = GATE.t; }
+  drawHalt();
+}
 function streamEvents(t){
   const all = $("#allev")?.checked;
   // answers are shown inside their question bubble
@@ -300,9 +318,12 @@ function bubble(e){
     const who = q.web_answer ? "you" : (q.answered_by==="oracle" ? "simulated operator" : null);
     const opts = (q.options||[]).map(o=>`<button ${RUN.editable?"":"disabled"} data-qid="${esc(q.qid)}" data-id="${esc(o.id)}" class="${chosen===o.id?'sel':''}">${esc(o.label)}</button>`).join("");
     qhtml = `<div class=opts style="margin-top:6px">${opts}</div>
-      <div class=qstate>${who?`answered by <b>${who}</b>${q.answer_t?` · arrived ${q.answer_t.toFixed(1)}s`:""}`:`<b style="color:var(--q)">waiting for you</b>${ROUTE&&ROUTE.cond==="agent_interactive"?" — the agent continues after your answer":` <button class=skipq data-qid="${esc(q.qid)}">skip for now</button>`}`}${RUN.editable?"":" · read-only model"}</div>`;
+      <div class=qstate>${INTERACTIVE()
+        ? (who ? `answered by <b>${who}</b>${q.answer_t?` · arrived ${q.answer_t.toFixed(1)}s`:""}` : `<b style="color:var(--q)">waiting for you</b> — the video and the agent continue after your answer`)
+        : `${who?`answered by <b>${who}</b>`:`<b>no answer</b> (nobody answered in this experiment)`}${ACK.has(q.qid)?"":` <button class=ackq data-qid="${esc(q.qid)}">Continue ▶</button>`}
+           <div style="margin-top:3px">Experiment replay — read-only. <a href="#/run/${ROUTE.model}/${ROUTE.trial}/agent_interactive">Answer questions yourself →</a></div>`}</div>`;
   }
-  const cls = e.kind==="question" ? (needsPerson(q)?"b-q open":"b-q") : `b-${e.kind}`;
+  const cls = e.kind==="question" ? (GATE && GATE.qid===e.qid ? "b-q open" : "b-q") : `b-${e.kind}`;
   return `<div class="bub ${cls}" data-t="${e.t}">
     <div class=bh><span class=t>${e.t.toFixed(1)}s</span><span class="pill k-${q?q.kind:e.kind}">${(q?q.kind:e.kind).replace("_"," ")}</span> <b>${esc(e.label||"")}</b>${hm}</div>
     ${evText(e)?`<div class=txt>${esc(evText(e))}</div>`:""}${qhtml}
@@ -316,7 +337,7 @@ function renderStream(t, force){
   const atBottom = S.scrollHeight - S.scrollTop - S.clientHeight < 60;
   S.innerHTML = evs.length ? evs.map(bubble).join("") : `<p class=muted>Press play — the assistant speaks here as the video runs.</p>`;
   S.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>answerInline(b.dataset.qid, b.dataset.id, b));
-  S.querySelectorAll(".skipq").forEach(b=>b.onclick=()=>{SKIPPED.add(b.dataset.qid); $("#v").play()});
+  S.querySelectorAll(".ackq").forEach(b=>b.onclick=()=>{ACK.add(b.dataset.qid); const v=$("#v"); enforceGate(v.currentTime); renderStream(v.currentTime, true); v.play()});
   S.querySelectorAll("a.det").forEach(a=>a.onclick=ev=>{ev.preventDefault(); const d=a.closest(".bub").querySelector(".detail"); d.hidden=!d.hidden});
   S.querySelectorAll(".bub .bh").forEach(h=>h.onclick=()=>{$("#v").currentTime=Math.max(0,+h.closest(".bub").dataset.t-1)});
   if(atBottom || force) S.scrollTop = S.scrollHeight;
@@ -327,11 +348,13 @@ function tick(t){
   renderStream(t, false);
   const recent = RUN.events.filter(e=>["next_step","deviation","warning","done","question","correction","retract","escalate"].includes(e.kind) && e.t<=t && t-e.t<6 && evText(e)).slice(-2);
   $("#ar").innerHTML = recent.map(e=>`<div class="cap ${e.kind}"><small>${e.kind.replace("_"," ")}${e.label?" · "+esc(e.label):""}</small>${esc(evText(e))}</div>`).join("");
-  // pause at a question that is waiting for a person
-  if(RUN.halted && t >= RUN.halted.t + 0.3){ const v=$("#v"); v.pause(); v.currentTime = RUN.halted.t; renderStream(RUN.halted.t, true); return }
-  if($("#autopause")?.checked && RUN.editable){
-    const open = RUN.events.find(e=>e.kind==="question" && e.t<=t && t-e.t<1.5 && needsPerson(RUN.qmap[e.qid]) && !SEEN_PAUSE.has(e.qid) && !SKIPPED.has(e.qid));
-    if(open){ SEEN_PAUSE.add(open.qid); $("#v").pause(); renderStream(t, true); toast("The assistant is asking you something (left).") }
+  // every question stops the video until a person answers it
+  GATE = firstGate();
+  if(GATE && t >= GATE.t){
+    const v = $("#v");
+    if(!v.paused){ v.pause(); toast("The assistant is asking you something — answer on the left to continue."); }
+    if(t > GATE.t + 0.05) v.currentTime = GATE.t;
+    renderStream(GATE.t, true); drawHalt();
   }
 }
 async function answerInline(qid, id, btn){
@@ -341,7 +364,7 @@ async function answerInline(qid, id, btn){
   try{
     const r = await api("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({qid,answer:id,who:localStorage.getItem("who")||""})});
     await loadRun(ROUTE.model, ROUTE.trial, ROUTE.cond);
-    drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true); MEM_T=-1; renderMemory(t);
+    GATE = firstGate(); drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true); MEM_T=-1; renderMemory(t);
     toast(RUN.halted ? `Got it. The agent continued to ${RUN.halted.t.toFixed(1)}s and has a new question.` : `Got it. Agent updated.`); refreshBadge();
     v.play();
   }catch(e){toast("Error: "+e.message); renderStream(t, true)}
