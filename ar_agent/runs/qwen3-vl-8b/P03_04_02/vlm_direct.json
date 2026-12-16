@@ -1,0 +1,1323 @@
+{
+ "trial": "P03_04_02",
+ "condition": "vlm_direct",
+ "condition_desc": "VLM decides directly from video + SOP (no evidence state, questions not answered)",
+ "protocol": {
+  "id": 4,
+  "name": "Magnetic-bead DNA extraction (double ethanol wash)",
+  "steps": [
+   "add_magnetic_beads",
+   "pipetting",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_wash_buffer",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_sterile_water",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "transfer_supernatant_to_empty_tube"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 5.0,
+   "kind": "next_step",
+   "step": "add_magnetic_beads",
+   "step_number": 1,
+   "text": "Add magnetic beads to the sample tube.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 6.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 2,
+   "text": "pipetting: Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 7.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 3,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 8.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 4,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 9.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 5,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 10.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 6,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 11.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 7,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 12.0,
+   "kind": "next_step",
+   "step": "add_wash_buffer",
+   "step_number": 8,
+   "text": "add_wash_buffer",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 13.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 9,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 14.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 10,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": true,
+   "gt_index": 1
+  },
+  {
+   "t": 15.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 10,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 16.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 11,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 17.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 12,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 18.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 13,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 19.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 14,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 20.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 15,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 21.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 16,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 22.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 16,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 23.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 17,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 24.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 18,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 25.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 19,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 26.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 20,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 27.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 21,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 28.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 22,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 29.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 23,
+   "text": "step 23: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 30.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 24,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 31.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 25,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 32.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 26,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 33.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 27,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 34.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 27,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 35.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 28,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 36.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 29,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 37.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 30,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 38.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 31,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": true,
+   "gt_index": 4
+  },
+  {
+   "t": 39.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 32,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 40.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 41.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 42.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 43.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 44.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 45.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 46.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 47.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 48.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 49.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 53.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "Place the tube on the magnetic rack.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 54.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 55.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 56.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 57.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 58.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 59.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 60.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 61.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 62.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 63.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 64.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 65.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 66.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 67.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 68.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 69.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 70.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 71.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 72.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 73.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 74.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 75.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 76.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 77.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 78.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 79.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 80.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 81.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 82.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 83.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "step 31: transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 85.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  }
+ ],
+ "questions": [],
+ "metrics": {
+  "n_gt": 31,
+  "n_cues": 77,
+  "hits": 3,
+  "recall": 0.097,
+  "precision": 0.039,
+  "timing_recall": 0.258,
+  "useless_cues": 74,
+  "useless_per_min": 14.31,
+  "interruptions": 77,
+  "non_hit_interruptions": 74,
+  "mean_delay": 2.48,
+  "by_kind": {
+   "next_step": {
+    "n": 29,
+    "hit": 3
+   },
+   "deviation": {
+    "n": 1,
+    "hit": 0
+   },
+   "done": {
+    "n": 1,
+    "hit": 0
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 5.0,
+    "delay": 4.0
+   },
+   {
+    "gt": 1,
+    "hit": true,
+    "cue_t": 14.0,
+    "delay": 0.45
+   },
+   {
+    "gt": 2,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 3,
+    "hit": false,
+    "nearest_same_step_cue_t": 29.0
+   },
+   {
+    "gt": 4,
+    "hit": true,
+    "cue_t": 38.0,
+    "delay": 2.99
+   },
+   {
+    "gt": 5,
+    "hit": false,
+    "nearest_same_step_cue_t": 39.0
+   },
+   {
+    "gt": 6,
+    "hit": false,
+    "nearest_same_step_cue_t": 12.0
+   },
+   {
+    "gt": 7,
+    "hit": false,
+    "nearest_same_step_cue_t": 73.0
+   },
+   {
+    "gt": 8,
+    "hit": false,
+    "nearest_same_step_cue_t": 74.0
+   },
+   {
+    "gt": 9,
+    "hit": false,
+    "nearest_same_step_cue_t": 75.0
+   },
+   {
+    "gt": 10,
+    "hit": false,
+    "nearest_same_step_cue_t": 76.0
+   },
+   {
+    "gt": 11,
+    "hit": false,
+    "nearest_same_step_cue_t": 66.0
+   },
+   {
+    "gt": 12,
+    "hit": false,
+    "nearest_same_step_cue_t": 34.0
+   },
+   {
+    "gt": 13,
+    "hit": false,
+    "nearest_same_step_cue_t": 73.0
+   },
+   {
+    "gt": 14,
+    "hit": false,
+    "nearest_same_step_cue_t": 74.0
+   },
+   {
+    "gt": 15,
+    "hit": false,
+    "nearest_same_step_cue_t": 75.0
+   },
+   {
+    "gt": 16,
+    "hit": false,
+    "nearest_same_step_cue_t": 76.0
+   },
+   {
+    "gt": 17,
+    "hit": false,
+    "nearest_same_step_cue_t": 66.0
+   },
+   {
+    "gt": 18,
+    "hit": false,
+    "nearest_same_step_cue_t": 34.0
+   },
+   {
+    "gt": 19,
+    "hit": false,
+    "nearest_same_step_cue_t": 73.0
+   },
+   {
+    "gt": 20,
+    "hit": false,
+    "nearest_same_step_cue_t": 74.0
+   },
+   {
+    "gt": 21,
+    "hit": false,
+    "nearest_same_step_cue_t": 75.0
+   },
+   {
+    "gt": 22,
+    "hit": false,
+    "nearest_same_step_cue_t": 76.0
+   },
+   {
+    "gt": 23,
+    "hit": false,
+    "nearest_same_step_cue_t": 66.0
+   },
+   {
+    "gt": 24,
+    "hit": false,
+    "nearest_same_step_cue_t": 77.0
+   },
+   {
+    "gt": 25,
+    "hit": false,
+    "nearest_same_step_cue_t": 73.0
+   },
+   {
+    "gt": 26,
+    "hit": false,
+    "nearest_same_step_cue_t": 74.0
+   },
+   {
+    "gt": 27,
+    "hit": false,
+    "nearest_same_step_cue_t": 75.0
+   },
+   {
+    "gt": 28,
+    "hit": false,
+    "nearest_same_step_cue_t": 76.0
+   },
+   {
+    "gt": 29,
+    "hit": false,
+    "nearest_same_step_cue_t": 85.0
+   },
+   {
+    "gt": 30,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   }
+  ],
+  "questions": 0,
+  "questions_by_kind": {},
+  "questions_pending": 0
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "add_magnetic_beads",
+   "text": "Resuspend the bead stock and add beads into the sample tube. Keep the beads from settling.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 13.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the beads by slow pipetting until the suspension looks uniform, keeping the tip under the liquid.",
+   "best_time_sec": 13.55,
+   "window_start_sec": 13.55,
+   "window_end_sec": 18.55,
+   "nominal_end_sec": 18.55
+  },
+  {
+   "time_sec": 25.91,
+   "kind": "deviation",
+   "step": "vortex",
+   "text": "The protocol requires pipetting, but you're vortexing. Ensure the cap is fully closed and do a short vortex without leaking.",
+   "best_time_sec": 25.91,
+   "window_start_sec": 25.91,
+   "window_end_sec": 30.91,
+   "nominal_end_sec": 30.91
+  },
+  {
+   "time_sec": 31.08,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close the tube, balance the rotor, and start the brief spin to collect liquid off the cap.",
+   "best_time_sec": 31.08,
+   "window_start_sec": 31.08,
+   "window_end_sec": 35.01,
+   "nominal_end_sec": 36.08
+  },
+  {
+   "time_sec": 35.01,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 35.01,
+   "window_start_sec": 35.01,
+   "window_end_sec": 39.13,
+   "nominal_end_sec": 40.01
+  },
+  {
+   "time_sec": 39.13,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait until the rotor stops. Aspirate the supernatant carefully, leaving any pellet behind.",
+   "best_time_sec": 39.13,
+   "window_start_sec": 39.13,
+   "window_end_sec": 44.13,
+   "nominal_end_sec": 44.13
+  },
+  {
+   "time_sec": 53.8,
+   "kind": "next_step",
+   "step": "add_wash_buffer",
+   "text": "Add wash buffer directly to the beads using a fresh tip.",
+   "best_time_sec": 53.8,
+   "window_start_sec": 53.8,
+   "window_end_sec": 58.8,
+   "nominal_end_sec": 58.8
+  },
+  {
+   "time_sec": 77.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the wash buffer by slow pipetting until it looks uniform.",
+   "best_time_sec": 77.55,
+   "window_start_sec": 77.55,
+   "window_end_sec": 82.55,
+   "nominal_end_sec": 82.55
+  },
+  {
+   "time_sec": 95.24,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly, making sure the cap is tightly closed.",
+   "best_time_sec": 95.24,
+   "window_start_sec": 95.24,
+   "window_end_sec": 99.06,
+   "nominal_end_sec": 100.24
+  },
+  {
+   "time_sec": 99.06,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap.",
+   "best_time_sec": 99.06,
+   "window_start_sec": 99.06,
+   "window_end_sec": 104.06,
+   "nominal_end_sec": 104.06
+  },
+  {
+   "time_sec": 104.25,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube in the magnetic rack and wait for the supernatant to clear.",
+   "best_time_sec": 104.25,
+   "window_start_sec": 104.25,
+   "window_end_sec": 106.41,
+   "nominal_end_sec": 109.25
+  },
+  {
+   "time_sec": 106.41,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 106.41,
+   "window_start_sec": 106.41,
+   "window_end_sec": 111.41,
+   "nominal_end_sec": 111.41
+  },
+  {
+   "time_sec": 124.4,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Pipette 70% ethanol onto the membrane in the column. Keep it away from heat sources.",
+   "best_time_sec": 124.4,
+   "window_start_sec": 124.4,
+   "window_end_sec": 129.4,
+   "nominal_end_sec": 129.4
+  },
+  {
+   "time_sec": 136.36,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol slowly with the pipette tip under the liquid to avoid aerosols.",
+   "best_time_sec": 136.36,
+   "window_start_sec": 136.36,
+   "window_end_sec": 141.36,
+   "nominal_end_sec": 141.36
+  },
+  {
+   "time_sec": 150.53,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 150.53,
+   "window_start_sec": 150.53,
+   "window_end_sec": 154.26,
+   "nominal_end_sec": 155.53
+  },
+  {
+   "time_sec": 154.26,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube in the centrifuge to collect any liquid off the cap.",
+   "best_time_sec": 154.26,
+   "window_start_sec": 154.26,
+   "window_end_sec": 159.26,
+   "nominal_end_sec": 159.26
+  },
+  {
+   "time_sec": 159.43,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 159.43,
+   "window_start_sec": 159.43,
+   "window_end_sec": 163.14,
+   "nominal_end_sec": 164.43
+  },
+  {
+   "time_sec": 163.14,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving any pellet or debris behind.",
+   "best_time_sec": 163.14,
+   "window_start_sec": 163.14,
+   "window_end_sec": 168.14,
+   "nominal_end_sec": 168.14
+  },
+  {
+   "time_sec": 177.01,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Add 70% ethanol using a fresh tip, keeping it away from heat sources.",
+   "best_time_sec": 177.01,
+   "window_start_sec": 177.01,
+   "window_end_sec": 182.01,
+   "nominal_end_sec": 182.01
+  },
+  {
+   "time_sec": 187.22,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol by slow pipetting until the suspension looks uniform.",
+   "best_time_sec": 187.22,
+   "window_start_sec": 187.22,
+   "window_end_sec": 192.22,
+   "nominal_end_sec": 192.22
+  },
+  {
+   "time_sec": 204.94,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly. Make sure the cap is tightly closed.",
+   "best_time_sec": 204.94,
+   "window_start_sec": 204.94,
+   "window_end_sec": 209.8,
+   "nominal_end_sec": 209.94
+  },
+  {
+   "time_sec": 209.8,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap. Balance the rotor properly.",
+   "best_time_sec": 209.8,
+   "window_start_sec": 209.8,
+   "window_end_sec": 214.8,
+   "nominal_end_sec": 214.8
+  },
+  {
+   "time_sec": 214.95,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube on the magnetic rack and wait for the supernatant to clear completely.",
+   "best_time_sec": 214.95,
+   "window_start_sec": 214.95,
+   "window_end_sec": 218.25,
+   "nominal_end_sec": 219.95
+  },
+  {
+   "time_sec": 218.25,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 218.25,
+   "window_start_sec": 218.25,
+   "window_end_sec": 223.25,
+   "nominal_end_sec": 223.25
+  },
+  {
+   "time_sec": 239.24,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "text": "Add sterile water to the cleared beads for the elution.",
+   "best_time_sec": 239.24,
+   "window_start_sec": 239.24,
+   "window_end_sec": 244.24,
+   "nominal_end_sec": 244.24
+  },
+  {
+   "time_sec": 252.5,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the water slowly by pipetting under the liquid to avoid aerosols.",
+   "best_time_sec": 252.5,
+   "window_start_sec": 252.5,
+   "window_end_sec": 257.5,
+   "nominal_end_sec": 257.5
+  },
+  {
+   "time_sec": 267.12,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 267.12,
+   "window_start_sec": 267.12,
+   "window_end_sec": 272.12,
+   "nominal_end_sec": 272.12
+  },
+  {
+   "time_sec": 273.09,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube to collect any liquid off the cap.",
+   "best_time_sec": 273.09,
+   "window_start_sec": 273.09,
+   "window_end_sec": 277.23,
+   "nominal_end_sec": 278.09
+  },
+  {
+   "time_sec": 277.23,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 277.23,
+   "window_start_sec": 277.23,
+   "window_end_sec": 282.23,
+   "nominal_end_sec": 282.23
+  },
+  {
+   "time_sec": 283.08,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Transfer the clear supernatant to a new labeled tube, leaving the bead pellet behind.",
+   "best_time_sec": 283.08,
+   "window_start_sec": 283.08,
+   "window_end_sec": 288.08,
+   "nominal_end_sec": 288.08
+  },
+  {
+   "time_sec": 305.19,
+   "kind": "done",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Keep the clear supernatant containing the nucleic acid in the new tube.",
+   "best_time_sec": 305.19,
+   "window_start_sec": 305.19,
+   "window_end_sec": 310.19,
+   "nominal_end_sec": 310.19
+  }
+ ]
+}

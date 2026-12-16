@@ -28,3 +28,7 @@ imu_hand_pipeline_steps/experiment_strips/**/strip_*.png
 .idea/
 .vscode/
 *.swp
+
+# AR assistant agent
+ar_agent/web/answers.db
+ar_agent/logs/

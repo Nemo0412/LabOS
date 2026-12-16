@@ -1,0 +1,698 @@
+{
+ "events": [
+  {
+   "t": 5.0,
+   "kind": "next_step",
+   "step": "add_magnetic_beads",
+   "step_number": 1,
+   "text": "Add magnetic beads to the sample tube.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 6.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 2,
+   "text": "pipetting: Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 7.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 3,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 8.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 4,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 9.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 5,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 10.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 6,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 11.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 7,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 12.0,
+   "kind": "next_step",
+   "step": "add_wash_buffer",
+   "step_number": 8,
+   "text": "add_wash_buffer",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 13.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 9,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 14.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 10,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 15.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 10,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 16.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 11,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 17.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 12,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 18.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 13,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 19.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 14,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 20.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 15,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 21.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 16,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 22.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 16,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 23.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 17,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 24.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 18,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 25.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 19,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 26.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 20,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 27.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 21,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 28.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 22,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 29.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 23,
+   "text": "step 23: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 30.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 24,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 31.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 25,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 32.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 26,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 33.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 27,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 34.0,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "step_number": 27,
+   "text": "add_70pct_ethanol",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 35.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 28,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 36.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 29,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 37.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 30,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 38.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 31,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 39.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 32,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 40.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 41.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 42.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 43.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 44.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 45.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 46.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 47.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 48.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 49.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 53.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "Place the tube on the magnetic rack.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 54.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 55.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 56.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 57.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 58.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 59.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 60.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 61.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 62.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 63.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 64.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 65.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 66.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 31,
+   "text": "aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 67.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 68.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 69.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 70.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 71.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 72.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 73.0,
+   "kind": "next_step",
+   "step": "pipetting",
+   "step_number": 27,
+   "text": "pipetting",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 74.0,
+   "kind": "next_step",
+   "step": "vortex",
+   "step_number": 28,
+   "text": "vortex",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 75.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 29,
+   "text": "step 29: spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 76.0,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "step_number": 30,
+   "text": "place_in_magnetic_rack",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 77.0,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "step_number": 26,
+   "text": "add_sterile_water",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 78.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 79.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 80.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 81.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 82.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 83.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "step 31: transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 85.0,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "step_number": 31,
+   "text": "transfer_supernatant_to_empty_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  }
+ ],
+ "questions": []
+}

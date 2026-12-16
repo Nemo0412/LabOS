@@ -1,0 +1,5902 @@
+{
+ "trial": "P03_04_02",
+ "condition": "agent_ask",
+ "condition_desc": "Evidence-state agent, asks when the decision depends on something vision cannot settle (step questions answered by a GT-simulated operator, precondition questions by the website human)",
+ "protocol": {
+  "id": 4,
+  "name": "Magnetic-bead DNA extraction (double ethanol wash)",
+  "steps": [
+   "add_magnetic_beads",
+   "pipetting",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_wash_buffer",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_sterile_water",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "transfer_supernatant_to_empty_tube"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step_index": 0,
+   "step": "add_magnetic_beads",
+   "label": "add magnetic beads",
+   "trigger": "session start (SOP step 1)",
+   "evidence": {
+    "t": 1.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=1.0s, the person's right hand is reaching toward a yellow container on the right side of the bench, while the left hand is resting on the table.",
+    "unclear": []
+   },
+   "technique": "Resuspend the bead stock before pipetting. Add beads into the sample tube. Beads settle quickly; do not let the pellet dry.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "belief": {
+    "map": 0,
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Resuspend the magnetic bead stock, then add beads to the sample tube. Don't let the pellet dry out.",
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 8.0,
+   "kind": "question",
+   "step_index": 1,
+   "step": "pipetting",
+   "label": "pipetting (#1 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 8.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=8.0s, the person is holding a microtube with a pipette tip inside it, suggesting the final dispensing of ethanol into the tube.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|1|8.0",
+   "text": "Starting 'pipetting (#1 of 6)'?",
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.58
+     ],
+     [
+      0,
+      0.402
+     ],
+     [
+      2,
+      0.018
+     ]
+    ],
+    "entropy": 0.755
+   }
+  },
+  {
+   "t": 11.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 11.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=11.0s, the person is holding a microtube in the left hand and a pipette in the right hand, with the pipette tip inserted into the microtube, indicating pipetting is in progress.",
+    "unclear": [
+     "which reagent is being pipetted"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|1|8.0",
+   "text": "Answer: s0"
+  },
+  {
+   "t": 11.0,
+   "kind": "retract",
+   "step_index": 1,
+   "step": "pipetting",
+   "label": "pipetting (#1 of 6)",
+   "trigger": "oracle: not yet",
+   "evidence": {
+    "t": 11.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=11.0s, the person is holding a microtube in the left hand and a pipette in the right hand, with the pipette tip inserted into the microtube, indicating pipetting is in progress.",
+    "unclear": [
+     "which reagent is being pipetted"
+    ]
+   },
+   "text": "OK \u2014 finish add magnetic beads first; I'll prompt you for the next step.",
+   "belief": {
+    "map": 0,
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   }
+  },
+  {
+   "t": 12.0,
+   "kind": "next_step",
+   "step_index": 1,
+   "step": "pipetting",
+   "label": "pipetting (#1 of 6)",
+   "trigger": "P(reached pipetting)=0.85",
+   "evidence": {
+    "t": 12.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=12.0s, the person is holding a microtube in one hand and a pipette in the other, with the pipette tip inserted into the microtube, indicating pipetting is in progress.",
+    "unclear": [
+     "which reagent is being pipetted"
+    ]
+   },
+   "technique": "Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "preconditions": {},
+   "p_reached": 0.854,
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.829
+     ],
+     [
+      0,
+      0.146
+     ],
+     [
+      2,
+      0.026
+     ]
+    ],
+    "entropy": 0.531
+   },
+   "text": "Pipette the first aliquot of lysis buffer. Keep tip submerged to avoid aerosols and change tips between reagents.",
+   "hit": false
+  },
+  {
+   "t": 22.0,
+   "kind": "question",
+   "step_index": 2,
+   "step": "pipetting",
+   "label": "pipetting (#2 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 22.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=22.0s, the pipette tip is inside the microtube, dispensing liquid into it.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|2|22.0",
+   "text": "Starting 'pipetting (#2 of 6)'?",
+   "belief": {
+    "map": 2,
+    "top": [
+     [
+      2,
+      0.554
+     ],
+     [
+      1,
+      0.442
+     ],
+     [
+      3,
+      0.005
+     ]
+    ],
+    "entropy": 0.714
+   }
+  },
+  {
+   "t": 25.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 25.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=25.0s, the pipette is still positioned over the microtube, suggesting the dispensing action is finishing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|2|22.0",
+   "text": "Answer: s1"
+  },
+  {
+   "t": 25.0,
+   "kind": "retract",
+   "step_index": 2,
+   "step": "pipetting",
+   "label": "pipetting (#2 of 6)",
+   "trigger": "oracle: not yet",
+   "evidence": {
+    "t": 25.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=25.0s, the pipette is still positioned over the microtube, suggesting the dispensing action is finishing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "text": "OK \u2014 finish pipetting (#1 of 6) first; I'll prompt you for the next step.",
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   }
+  },
+  {
+   "t": 29.0,
+   "kind": "question",
+   "step_index": 2,
+   "step": "pipetting",
+   "label": "pipetting (#2 of 6)",
+   "trigger": "step_identity",
+   "evidence": {
+    "t": 29.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=29.0s, both hands are holding small tubes, not performing any pipetting or handling action.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|2|29.0",
+   "text": "It looks like you moved on to 'vortex (#1 of 5)'. Did you do 'pipetting (#2 of 6)' first?",
+   "belief": {
+    "map": 2,
+    "top": [
+     [
+      2,
+      0.602
+     ],
+     [
+      3,
+      0.22
+     ],
+     [
+      1,
+      0.171
+     ]
+    ],
+    "entropy": 0.979
+   }
+  },
+  {
+   "t": 29.0,
+   "kind": "deviation",
+   "step_index": 3,
+   "step": "vortex",
+   "label": "vortex (#1 of 5)",
+   "trigger": "oracle confirmed skip",
+   "evidence": {
+    "t": 32.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=32.0s, the person's gloved hand is on the lid of the white centrifuge, appearing to close it after placing the tube inside.",
+    "unclear": []
+   },
+   "expected": [
+    "pipetting"
+   ],
+   "observed": "vortex",
+   "technique": "Cap must be fully closed. Short vortex only. For a bead tube, do not vortex so hard that the cap wets and leaks.",
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|step_identity|2|29.0",
+   "belief": {
+    "map": 3,
+    "top": [
+     [
+      3,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "You're vortexing \u2014 the protocol requires pipetting next. Cap must be fully closed.",
+   "hit": true,
+   "gt_index": 2
+  },
+  {
+   "t": 32.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 32.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=32.0s, the person's gloved hand is on the lid of the white centrifuge, appearing to close it after placing the tube inside.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|2|29.0",
+   "text": "Answer: ahead_skipped"
+  },
+  {
+   "t": 32.0,
+   "kind": "next_step",
+   "step_index": 4,
+   "step": "spindown",
+   "label": "spindown (#1 of 5)",
+   "trigger": "P(reached spindown)=0.98",
+   "evidence": {
+    "t": 32.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=32.0s, the person's gloved hand is on the lid of the white centrifuge, appearing to close it after placing the tube inside.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 0.981,
+   "belief": {
+    "map": 4,
+    "top": [
+     [
+      4,
+      0.975
+     ],
+     [
+      3,
+      0.019
+     ],
+     [
+      5,
+      0.006
+     ]
+    ],
+    "entropy": 0.131
+   },
+   "text": "Start spindown. Do not open lid until rotor stops.",
+   "hit": true,
+   "gt_index": 3
+  },
+  {
+   "t": 34.0,
+   "kind": "precondition",
+   "step_index": 4,
+   "step": "spindown",
+   "label": "spindown (#1 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 34.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=34.0s, the left hand is resting on the centrifuge lid, and the right hand is holding a small tube, suggesting the person is finishing an action and pausing.",
+    "unclear": []
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@32.0s",
+   "silent": true,
+   "belief": {
+    "map": 4,
+    "top": [
+     [
+      4,
+      0.923
+     ],
+     [
+      5,
+      0.048
+     ],
+     [
+      3,
+      0.026
+     ]
+    ],
+    "entropy": 0.332
+   }
+  },
+  {
+   "t": 34.0,
+   "kind": "question",
+   "step_index": 5,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#1 of 5)",
+   "trigger": "precondition",
+   "evidence": {
+    "t": 34.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=34.0s, the left hand is resting on the centrifuge lid, and the right hand is holding a small tube, suggesting the person is finishing an action and pausing.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|precondition|5|34.0",
+   "text": "Before spinning: is there a balance tube of equal volume opposite yours in the rotor?",
+   "belief": {
+    "map": 4,
+    "top": [
+     [
+      4,
+      0.923
+     ],
+     [
+      5,
+      0.048
+     ],
+     [
+      3,
+      0.026
+     ]
+    ],
+    "entropy": 0.332
+   }
+  },
+  {
+   "t": 38.0,
+   "kind": "question",
+   "step_index": 5,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#1 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 38.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=38.0s, the person is holding a microtube in the left hand and a pipette in the right hand, with no pipetting or other protocol action in progress.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|5|38.0",
+   "text": "Starting 'place in magnetic rack (#1 of 5)'?",
+   "belief": {
+    "map": 5,
+    "top": [
+     [
+      5,
+      0.415
+     ],
+     [
+      4,
+      0.362
+     ],
+     [
+      6,
+      0.213
+     ]
+    ],
+    "entropy": 1.114
+   }
+  },
+  {
+   "t": 38.0,
+   "kind": "next_step",
+   "step_index": 5,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#1 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 41.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=41.0s, the person is holding a pipette with its tip inside a microtube, which is resting on a magnetic rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Seat the tube on the magnet and wait until the supernatant is clear and the beads form a pellet on the wall. Do not aspirate while the supernatant is still brown or cloudy.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|5|38.0",
+   "belief": {
+    "map": 5,
+    "top": [
+     [
+      5,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Place tube in magnetic rack. Wait for beads to pellet \u2014 do not aspirate until supernatant is clear.",
+   "hit": true,
+   "gt_index": 4
+  },
+  {
+   "t": 41.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 41.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=41.0s, the person is holding a pipette with its tip inside a microtube, which is resting on a magnetic rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|5|38.0",
+   "text": "Answer: s5"
+  },
+  {
+   "t": 41.0,
+   "kind": "question",
+   "step_index": 6,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#1 of 4)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 41.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=41.0s, the person is holding a pipette with its tip inside a microtube, which is resting on a magnetic rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|6|41.0",
+   "text": "Starting 'aspirate supernatant (#1 of 4)'?",
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      0.565
+     ],
+     [
+      5,
+      0.42
+     ],
+     [
+      7,
+      0.015
+     ]
+    ],
+    "entropy": 0.75
+   }
+  },
+  {
+   "t": 41.0,
+   "kind": "next_step",
+   "step_index": 6,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#1 of 4)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 44.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=44.0s, the pipette tip is inside a microtube held in a rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Wait until the rotor has stopped. Take the supernatant and leave any pellet or debris undisturbed. For the final lysate step, this tube is the collected sample.",
+   "preconditions": {
+    "supernatant_clear": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Beads have pelleted on the magnet and the supernatant is clear"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|6|41.0",
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Aspirate supernatant. Wait until rotor stops and leave pellet undisturbed.",
+   "hit": true,
+   "gt_index": 5
+  },
+  {
+   "t": 44.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 44.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=44.0s, the pipette tip is inside a microtube held in a rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|6|41.0",
+   "text": "Answer: s6"
+  },
+  {
+   "t": 44.0,
+   "kind": "question",
+   "step_index": 7,
+   "step": "add_wash_buffer",
+   "label": "add wash buffer",
+   "trigger": "precondition",
+   "evidence": {
+    "t": 44.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=44.0s, the pipette tip is inside a microtube held in a rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|precondition|7|44.0",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      1.0
+     ],
+     [
+      7,
+      0.0
+     ],
+     [
+      8,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "t": 60.0,
+   "kind": "question",
+   "step_index": 7,
+   "step": "add_wash_buffer",
+   "label": "add wash buffer",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 60.0,
+    "coarse": "pipette_at_plate",
+    "guess": "pipetting",
+    "text": "At t=60.0s, the pipette tip is inside a well of the blue microplate, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|7|60.0",
+   "text": "Starting 'add wash buffer'?",
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      0.592
+     ],
+     [
+      6,
+      0.403
+     ],
+     [
+      8,
+      0.004
+     ]
+    ],
+    "entropy": 0.7
+   }
+  },
+  {
+   "t": 60.0,
+   "kind": "next_step",
+   "step_index": 7,
+   "step": "add_wash_buffer",
+   "label": "add wash buffer",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 63.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=63.0s, the person is holding the pipette with the tip still in the blue microplate, but has stopped dispensing and is looking down at the notebook, indicating they are finishing the current action and possibly preparing for the next step.",
+    "unclear": []
+   },
+   "technique": "Fresh tip. Add wash buffer to the beads or onto the column membrane, not down the outside of the tube. Do not carry bead pellet into the pipette.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|7|60.0",
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Add wash buffer. Use a fresh tip and avoid touching the bead pellet with the pipette.",
+   "hit": false
+  },
+  {
+   "t": 63.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 63.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=63.0s, the person is holding the pipette with the tip still in the blue microplate, but has stopped dispensing and is looking down at the notebook, indicating they are finishing the current action and possibly preparing for the next step.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|7|60.0",
+   "text": "Answer: s7"
+  },
+  {
+   "t": 71.0,
+   "kind": "question",
+   "step_index": 8,
+   "step": "pipetting",
+   "label": "pipetting (#3 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 71.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=71.0s, the pipette tip is inside the microtube, and the person is holding the tube steady while dispensing liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|8|71.0",
+   "text": "Starting 'pipetting (#3 of 6)'?",
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      0.598
+     ],
+     [
+      7,
+      0.4
+     ],
+     [
+      9,
+      0.002
+     ]
+    ],
+    "entropy": 0.687
+   }
+  },
+  {
+   "t": 74.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 74.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=74.0s, the pipette tip is inside the microtube, and the person is holding the tube steady while dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|8|71.0",
+   "text": "Answer: s7"
+  },
+  {
+   "t": 74.0,
+   "kind": "retract",
+   "step_index": 8,
+   "step": "pipetting",
+   "label": "pipetting (#3 of 6)",
+   "trigger": "oracle: not yet",
+   "evidence": {
+    "t": 74.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=74.0s, the pipette tip is inside the microtube, and the person is holding the tube steady while dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "text": "OK \u2014 finish add wash buffer first; I'll prompt you for the next step.",
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   }
+  },
+  {
+   "t": 78.0,
+   "kind": "next_step",
+   "step_index": 8,
+   "step": "pipetting",
+   "label": "pipetting (#3 of 6)",
+   "trigger": "P(reached pipetting)=0.92",
+   "evidence": {
+    "t": 78.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=78.0s, the person is holding a microtube with a pipette tip inside it, appearing to dispense liquid into it.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "preconditions": {},
+   "p_reached": 0.916,
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      0.914
+     ],
+     [
+      7,
+      0.084
+     ],
+     [
+      9,
+      0.001
+     ]
+    ],
+    "entropy": 0.299
+   },
+   "text": "Pipette the sample gently to mix. This is step 3 of 6; keep tip submerged to avoid aerosols.",
+   "hit": true,
+   "gt_index": 7
+  },
+  {
+   "t": 94.0,
+   "kind": "question",
+   "step_index": 9,
+   "step": "vortex",
+   "label": "vortex (#2 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 94.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=94.0s, the person has just finished dispensing liquid from the pipette into the microtube and is now moving the pipette away.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|9|94.0",
+   "text": "Starting 'vortex (#2 of 5)'?",
+   "belief": {
+    "map": 9,
+    "top": [
+     [
+      9,
+      0.734
+     ],
+     [
+      8,
+      0.256
+     ],
+     [
+      10,
+      0.01
+     ]
+    ],
+    "entropy": 0.623
+   }
+  },
+  {
+   "t": 97.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 97.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=97.0s, the person is holding a microtube with both hands and placing it onto the magnetic stand.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|9|94.0",
+   "text": "Answer: s8"
+  },
+  {
+   "t": 97.0,
+   "kind": "retract",
+   "step_index": 9,
+   "step": "vortex",
+   "label": "vortex (#2 of 5)",
+   "trigger": "oracle: not yet",
+   "evidence": {
+    "t": 97.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=97.0s, the person is holding a microtube with both hands and placing it onto the magnetic stand.",
+    "unclear": []
+   },
+   "text": "OK \u2014 finish pipetting (#3 of 6) first; I'll prompt you for the next step.",
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": 0.0
+   }
+  },
+  {
+   "t": 97.0,
+   "kind": "question",
+   "step_index": 9,
+   "step": "vortex",
+   "label": "vortex (#2 of 5)",
+   "trigger": "step_identity",
+   "evidence": {
+    "t": 97.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=97.0s, the person is holding a microtube with both hands and placing it onto the magnetic stand.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|9|97.0",
+   "text": "It looks like you moved on to 'spindown (#2 of 5)'. Did you do 'vortex (#2 of 5)' first?",
+   "belief": {
+    "map": 9,
+    "top": [
+     [
+      9,
+      0.724
+     ],
+     [
+      10,
+      0.147
+     ],
+     [
+      8,
+      0.129
+     ]
+    ],
+    "entropy": 0.78
+   }
+  },
+  {
+   "t": 100.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 100.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=100.0s, the person is placing the tube onto the magnetic rack, which is part of the magnetic-bead DNA extraction protocol.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|9|97.0",
+   "text": "Answer: s9"
+  },
+  {
+   "t": 100.0,
+   "kind": "next_step",
+   "step_index": 9,
+   "step": "vortex",
+   "label": "vortex (#2 of 5)",
+   "trigger": "oracle confirmed step",
+   "evidence": {
+    "t": 100.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=100.0s, the person is placing the tube onto the magnetic rack, which is part of the magnetic-bead DNA extraction protocol.",
+    "unclear": []
+   },
+   "technique": "Cap must be fully closed. Short vortex only. For a bead tube, do not vortex so hard that the cap wets and leaks.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    }
+   },
+   "p_reached": 1.0,
+   "belief": {
+    "map": 9,
+    "top": [
+     [
+      9,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Vortex tube 2 of 5. Cap must be fully closed.",
+   "hit": false
+  },
+  {
+   "t": 100.0,
+   "kind": "question",
+   "step_index": 10,
+   "step": "spindown",
+   "label": "spindown (#2 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 100.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=100.0s, the person is placing the tube onto the magnetic rack, which is part of the magnetic-bead DNA extraction protocol.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|10|100.0",
+   "text": "Starting 'spindown (#2 of 5)'?",
+   "belief": {
+    "map": 10,
+    "top": [
+     [
+      10,
+      0.633
+     ],
+     [
+      9,
+      0.352
+     ],
+     [
+      11,
+      0.015
+     ]
+    ],
+    "entropy": 0.719
+   }
+  },
+  {
+   "t": 100.0,
+   "kind": "next_step",
+   "step_index": 10,
+   "step": "spindown",
+   "label": "spindown (#2 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 103.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=103.0s, the left hand is resting on the centrifuge lid, and the right hand holds a pipette, indicating the person is not actively pipetting or moving tubes.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|10|100.0",
+   "belief": {
+    "map": 10,
+    "top": [
+     [
+      10,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Start spindown. Do not open lid until rotor stops.",
+   "hit": true,
+   "gt_index": 9
+  },
+  {
+   "t": 103.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 103.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=103.0s, the left hand is resting on the centrifuge lid, and the right hand holds a pipette, indicating the person is not actively pipetting or moving tubes.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|10|100.0",
+   "text": "Answer: s10"
+  },
+  {
+   "t": 103.0,
+   "kind": "precondition",
+   "step_index": 10,
+   "step": "spindown",
+   "label": "spindown (#2 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 103.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=103.0s, the left hand is resting on the centrifuge lid, and the right hand holds a pipette, indicating the person is not actively pipetting or moving tubes.",
+    "unclear": []
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@101.0s",
+   "silent": true,
+   "belief": {
+    "map": 10,
+    "top": [
+     [
+      10,
+      0.994
+     ],
+     [
+      11,
+      0.006
+     ],
+     [
+      12,
+      0.0
+     ]
+    ],
+    "entropy": 0.037
+   }
+  },
+  {
+   "t": 103.0,
+   "kind": "precondition",
+   "step_index": 10,
+   "step": "spindown",
+   "label": "spindown (#2 of 5)",
+   "trigger": "rotor_balanced: awaiting earlier confirmation",
+   "evidence": {
+    "t": 103.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=103.0s, the left hand is resting on the centrifuge lid, and the right hand holds a pipette, indicating the person is not actively pipetting or moving tubes.",
+    "unclear": []
+   },
+   "precondition": "rotor_balanced",
+   "status": "unknown",
+   "source": "pending question",
+   "silent": true,
+   "belief": {
+    "map": 10,
+    "top": [
+     [
+      10,
+      0.994
+     ],
+     [
+      11,
+      0.006
+     ],
+     [
+      12,
+      0.0
+     ]
+    ],
+    "entropy": 0.037
+   }
+  },
+  {
+   "t": 107.0,
+   "kind": "question",
+   "step_index": 11,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#2 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 107.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=107.0s, the person is holding a rack of microtubes with the left hand and a pipette with the right hand, not performing any pipetting or other protocol action.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|11|107.0",
+   "text": "Starting 'place in magnetic rack (#2 of 5)'?",
+   "belief": {
+    "map": 11,
+    "top": [
+     [
+      11,
+      0.633
+     ],
+     [
+      10,
+      0.35
+     ],
+     [
+      12,
+      0.017
+     ]
+    ],
+    "entropy": 0.727
+   }
+  },
+  {
+   "t": 110.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 110.0,
+    "coarse": "change_tip",
+    "guess": "pipetting",
+    "text": "At t=110.0s, the person is holding a pipette with a new tip attached, preparing to dispense into a microtube.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|11|107.0",
+   "text": "Answer: s12"
+  },
+  {
+   "t": 110.0,
+   "kind": "next_step",
+   "step_index": 12,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#2 of 4)",
+   "trigger": "oracle confirmed step",
+   "evidence": {
+    "t": 110.0,
+    "coarse": "change_tip",
+    "guess": "pipetting",
+    "text": "At t=110.0s, the person is holding a pipette with a new tip attached, preparing to dispense into a microtube.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Wait until the rotor has stopped. Take the supernatant and leave any pellet or debris undisturbed. For the final lysate step, this tube is the collected sample.",
+   "preconditions": {
+    "supernatant_clear": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Beads have pelleted on the magnet and the supernatant is clear"
+    }
+   },
+   "p_reached": 1.0,
+   "belief": {
+    "map": 12,
+    "top": [
+     [
+      12,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Aspirate supernatant. Wait for rotor to stop and leave pellet undisturbed.",
+   "hit": true,
+   "gt_index": 11
+  },
+  {
+   "t": 112.0,
+   "kind": "question",
+   "step_index": 13,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#1 of 2)",
+   "trigger": "precondition",
+   "evidence": {
+    "t": 112.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=112.0s, the person is holding a pipette and dispensing liquid into a microtube that is sitting on a magnetic rack.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|precondition|13|112.0",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "belief": {
+    "map": 12,
+    "top": [
+     [
+      12,
+      0.999
+     ],
+     [
+      13,
+      0.001
+     ],
+     [
+      14,
+      0.0
+     ]
+    ],
+    "entropy": 0.005
+   }
+  },
+  {
+   "t": 126.0,
+   "kind": "question",
+   "step_index": 13,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#1 of 2)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 126.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=126.0s, the person is holding a pipette and dispensing liquid into a microtube.",
+    "unclear": [
+     "which reagent"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|13|126.0",
+   "text": "Have you started 'add 70pct ethanol (#1 of 2)' yet?",
+   "belief": {
+    "map": 12,
+    "top": [
+     [
+      12,
+      0.586
+     ],
+     [
+      13,
+      0.38
+     ],
+     [
+      14,
+      0.03
+     ]
+    ],
+    "entropy": 0.807
+   }
+  },
+  {
+   "t": 126.0,
+   "kind": "next_step",
+   "step_index": 13,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#1 of 2)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 129.0,
+    "coarse": "pipette_at_plate",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=129.0s, the pipette tip is inside a well of the blue microplate, and the person is holding the pipette with the plunger depressed, indicating dispensing is finishing.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "70% ethanol is flammable; keep it off heat blocks and flames. Fresh tip. On a column, pipette onto the membrane.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|13|126.0",
+   "belief": {
+    "map": 13,
+    "top": [
+     [
+      13,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Add 70% ethanol using a fresh tip. This is occurrence 1 of 2; keep ethanol away from flames.",
+   "hit": true,
+   "gt_index": 12
+  },
+  {
+   "t": 129.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 129.0,
+    "coarse": "pipette_at_plate",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=129.0s, the pipette tip is inside a well of the blue microplate, and the person is holding the pipette with the plunger depressed, indicating dispensing is finishing.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|13|126.0",
+   "text": "Answer: s13"
+  },
+  {
+   "t": 134.0,
+   "kind": "question",
+   "step_index": 14,
+   "step": "pipetting",
+   "label": "pipetting (#4 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 134.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=134.0s, the pipette tip is inside the microtube, and the person is actively dispensing liquid into it.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|14|134.0",
+   "text": "Starting 'pipetting (#4 of 6)'?",
+   "belief": {
+    "map": 14,
+    "top": [
+     [
+      14,
+      0.568
+     ],
+     [
+      13,
+      0.431
+     ],
+     [
+      15,
+      0.001
+     ]
+    ],
+    "entropy": 0.688
+   }
+  },
+  {
+   "t": 137.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 137.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=137.0s, the person is holding a microtube with a pipette tip inside it, having just dispensed liquid into it.",
+    "unclear": [
+     "which reagent"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|14|134.0",
+   "text": "Answer: s13"
+  },
+  {
+   "t": 137.0,
+   "kind": "retract",
+   "step_index": 14,
+   "step": "pipetting",
+   "label": "pipetting (#4 of 6)",
+   "trigger": "oracle: not yet",
+   "evidence": {
+    "t": 137.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=137.0s, the person is holding a microtube with a pipette tip inside it, having just dispensed liquid into it.",
+    "unclear": [
+     "which reagent"
+    ]
+   },
+   "text": "OK \u2014 finish add 70pct ethanol (#1 of 2) first; I'll prompt you for the next step.",
+   "belief": {
+    "map": 13,
+    "top": [
+     [
+      13,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": 0.0
+   }
+  },
+  {
+   "t": 143.0,
+   "kind": "next_step",
+   "step_index": 14,
+   "step": "pipetting",
+   "label": "pipetting (#4 of 6)",
+   "trigger": "P(reached pipetting)=0.85",
+   "evidence": {
+    "t": 143.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=143.0s, the pipette tip is inside the microtube, and the person is actively dispensing liquid into it.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "preconditions": {},
+   "p_reached": 0.853,
+   "belief": {
+    "map": 14,
+    "top": [
+     [
+      14,
+      0.853
+     ],
+     [
+      13,
+      0.147
+     ],
+     [
+      15,
+      0.001
+     ]
+    ],
+    "entropy": 0.423
+   },
+   "text": "Pipette the suspension gently with tip submerged. This is step 4 of 6; continue mixing until uniform.",
+   "hit": false
+  },
+  {
+   "t": 152.0,
+   "kind": "question",
+   "step_index": 15,
+   "step": "vortex",
+   "label": "vortex (#3 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 152.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=152.0s, the person is holding a tube in the left hand and a pipette in the right hand, with no pipetting action in progress.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|15|152.0",
+   "text": "Starting 'vortex (#3 of 5)'?",
+   "belief": {
+    "map": 15,
+    "top": [
+     [
+      15,
+      0.706
+     ],
+     [
+      14,
+      0.28
+     ],
+     [
+      16,
+      0.01
+     ]
+    ],
+    "entropy": 0.672
+   }
+  },
+  {
+   "t": 152.0,
+   "kind": "next_step",
+   "step_index": 15,
+   "step": "vortex",
+   "label": "vortex (#3 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 155.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=155.0s, the person is placing the tube with the blue cap onto the magnetic rack, which is positioned on the centrifuge.",
+    "unclear": []
+   },
+   "technique": "Cap must be fully closed. Short vortex only. For a bead tube, do not vortex so hard that the cap wets and leaks.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|15|152.0",
+   "belief": {
+    "map": 15,
+    "top": [
+     [
+      15,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Vortex tube 3 of 5. Cap must be fully closed.",
+   "hit": true,
+   "gt_index": 14
+  },
+  {
+   "t": 155.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 155.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=155.0s, the person is placing the tube with the blue cap onto the magnetic rack, which is positioned on the centrifuge.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|15|152.0",
+   "text": "Answer: s15"
+  },
+  {
+   "t": 155.0,
+   "kind": "question",
+   "step_index": 16,
+   "step": "spindown",
+   "label": "spindown (#3 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 155.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=155.0s, the person is placing the tube with the blue cap onto the magnetic rack, which is positioned on the centrifuge.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|16|155.0",
+   "text": "Starting 'spindown (#3 of 5)'?",
+   "belief": {
+    "map": 16,
+    "top": [
+     [
+      16,
+      0.687
+     ],
+     [
+      15,
+      0.297
+     ],
+     [
+      17,
+      0.016
+     ]
+    ],
+    "entropy": 0.684
+   }
+  },
+  {
+   "t": 155.0,
+   "kind": "next_step",
+   "step_index": 16,
+   "step": "spindown",
+   "label": "spindown (#3 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 158.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=158.0s, the left hand is resting on the centrifuge lid after closing it, while the right hand holds a pipette, indicating the action of closing the centrifuge is finishing.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|16|155.0",
+   "belief": {
+    "map": 16,
+    "top": [
+     [
+      16,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": 0.0
+   },
+   "text": "Start the centrifuge. Do not open the lid until the rotor has stopped.",
+   "hit": true,
+   "gt_index": 15
+  },
+  {
+   "t": 158.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 158.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=158.0s, the left hand is resting on the centrifuge lid after closing it, while the right hand holds a pipette, indicating the action of closing the centrifuge is finishing.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|16|155.0",
+   "text": "Answer: s16"
+  },
+  {
+   "t": 158.0,
+   "kind": "precondition",
+   "step_index": 16,
+   "step": "spindown",
+   "label": "spindown (#3 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 158.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=158.0s, the left hand is resting on the centrifuge lid after closing it, while the right hand holds a pipette, indicating the action of closing the centrifuge is finishing.",
+    "unclear": []
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@155.0s",
+   "silent": true,
+   "belief": {
+    "map": 16,
+    "top": [
+     [
+      16,
+      0.994
+     ],
+     [
+      17,
+      0.006
+     ],
+     [
+      18,
+      0.0
+     ]
+    ],
+    "entropy": 0.039
+   }
+  },
+  {
+   "t": 158.0,
+   "kind": "precondition",
+   "step_index": 16,
+   "step": "spindown",
+   "label": "spindown (#3 of 5)",
+   "trigger": "rotor_balanced: awaiting earlier confirmation",
+   "evidence": {
+    "t": 158.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=158.0s, the left hand is resting on the centrifuge lid after closing it, while the right hand holds a pipette, indicating the action of closing the centrifuge is finishing.",
+    "unclear": []
+   },
+   "precondition": "rotor_balanced",
+   "status": "unknown",
+   "source": "pending question",
+   "silent": true,
+   "belief": {
+    "map": 16,
+    "top": [
+     [
+      16,
+      0.994
+     ],
+     [
+      17,
+      0.006
+     ],
+     [
+      18,
+      0.0
+     ]
+    ],
+    "entropy": 0.039
+   }
+  },
+  {
+   "t": 162.0,
+   "kind": "question",
+   "step_index": 17,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#3 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 162.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=162.0s, the person is holding a small tube in the left hand and a pipette in the right hand, with no immediate action being performed.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|17|162.0",
+   "text": "Starting 'place in magnetic rack (#3 of 5)'?",
+   "belief": {
+    "map": 17,
+    "top": [
+     [
+      17,
+      0.726
+     ],
+     [
+      16,
+      0.239
+     ],
+     [
+      18,
+      0.035
+     ]
+    ],
+    "entropy": 0.695
+   }
+  },
+  {
+   "t": 162.0,
+   "kind": "next_step",
+   "step_index": 17,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#3 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 165.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=165.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Seat the tube on the magnet and wait until the supernatant is clear and the beads form a pellet on the wall. Do not aspirate while the supernatant is still brown or cloudy.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|17|162.0",
+   "belief": {
+    "map": 17,
+    "top": [
+     [
+      17,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "hit": true,
+   "gt_index": 16
+  },
+  {
+   "t": 165.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 165.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=165.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|17|162.0",
+   "text": "Answer: s17"
+  },
+  {
+   "t": 165.0,
+   "kind": "question",
+   "step_index": 18,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#3 of 4)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 165.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=165.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|18|165.0",
+   "text": "Starting 'aspirate supernatant (#3 of 4)'?",
+   "belief": {
+    "map": 18,
+    "top": [
+     [
+      18,
+      0.601
+     ],
+     [
+      17,
+      0.38
+     ],
+     [
+      19,
+      0.02
+     ]
+    ],
+    "entropy": 0.751
+   }
+  },
+  {
+   "t": 165.0,
+   "kind": "next_step",
+   "step_index": 18,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#3 of 4)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 168.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=168.0s, the pipette tip is inside a microtube held in the rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Wait until the rotor has stopped. Take the supernatant and leave any pellet or debris undisturbed. For the final lysate step, this tube is the collected sample.",
+   "preconditions": {
+    "supernatant_clear": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Beads have pelleted on the magnet and the supernatant is clear"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|18|165.0",
+   "belief": {
+    "map": 18,
+    "top": [
+     [
+      18,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Aspirate supernatant \u2014 this is step 3 of 4. Wait until rotor stops before proceeding.",
+   "hit": true,
+   "gt_index": 17
+  },
+  {
+   "t": 168.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 168.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=168.0s, the pipette tip is inside a microtube held in the rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|18|165.0",
+   "text": "Answer: s18"
+  },
+  {
+   "t": 168.0,
+   "kind": "question",
+   "step_index": 19,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#2 of 2)",
+   "trigger": "precondition",
+   "evidence": {
+    "t": 168.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=168.0s, the pipette tip is inside a microtube held in the rack, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|precondition|19|168.0",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "belief": {
+    "map": 18,
+    "top": [
+     [
+      18,
+      1.0
+     ],
+     [
+      19,
+      0.0
+     ],
+     [
+      20,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "t": 182.0,
+   "kind": "question",
+   "step_index": 19,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#2 of 2)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 182.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=182.0s, the pipette tip is inside a microtube held in a tube rack, and the person is finishing a pipetting action.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|19|182.0",
+   "text": "Starting 'add 70pct ethanol (#2 of 2)'?",
+   "belief": {
+    "map": 19,
+    "top": [
+     [
+      19,
+      0.506
+     ],
+     [
+      18,
+      0.447
+     ],
+     [
+      20,
+      0.046
+     ]
+    ],
+    "entropy": 0.847
+   }
+  },
+  {
+   "t": 182.0,
+   "kind": "next_step",
+   "step_index": 19,
+   "step": "add_70pct_ethanol",
+   "label": "add 70pct ethanol (#2 of 2)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 185.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=185.0s, the person holds a microtube in their left hand and a pipette in their right hand, with the pipette tip inside the microtube, indicating dispensing or mixing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "70% ethanol is flammable; keep it off heat blocks and flames. Fresh tip. On a column, pipette onto the membrane.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|19|182.0",
+   "belief": {
+    "map": 19,
+    "top": [
+     [
+      19,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Add 70% ethanol to the membrane on the column. This is step 2 of 2.",
+   "hit": true,
+   "gt_index": 18
+  },
+  {
+   "t": 185.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 185.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=185.0s, the person holds a microtube in their left hand and a pipette in their right hand, with the pipette tip inside the microtube, indicating dispensing or mixing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|19|182.0",
+   "text": "Answer: s19"
+  },
+  {
+   "t": 190.0,
+   "kind": "question",
+   "step_index": 20,
+   "step": "pipetting",
+   "label": "pipetting (#5 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 190.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=190.0s, the person is holding a pipette with its tip inside a microtube, actively dispensing or drawing liquid.",
+    "unclear": [
+     "which reagent is in the microtube"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|20|190.0",
+   "text": "Starting 'pipetting (#5 of 6)'?",
+   "belief": {
+    "map": 20,
+    "top": [
+     [
+      20,
+      0.561
+     ],
+     [
+      19,
+      0.438
+     ],
+     [
+      21,
+      0.001
+     ]
+    ],
+    "entropy": 0.691
+   }
+  },
+  {
+   "t": 190.0,
+   "kind": "next_step",
+   "step_index": 20,
+   "step": "pipetting",
+   "label": "pipetting (#5 of 6)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 193.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=193.0s, the person holds a microtube in the left hand and a pipette in the right hand, with the pipette tip inserted into the microtube, indicating liquid is being dispensed or aspirated.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|20|190.0",
+   "belief": {
+    "map": 20,
+    "top": [
+     [
+      20,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Pipette the reagent slowly with tip submerged. This is step 5 of 6; change tip before next reagent.",
+   "hit": true,
+   "gt_index": 19
+  },
+  {
+   "t": 193.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 193.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=193.0s, the person holds a microtube in the left hand and a pipette in the right hand, with the pipette tip inserted into the microtube, indicating liquid is being dispensed or aspirated.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|20|190.0",
+   "text": "Answer: s20"
+  },
+  {
+   "t": 207.0,
+   "kind": "question",
+   "step_index": 21,
+   "step": "vortex",
+   "label": "vortex (#4 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 207.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=207.0s, the person is holding a blue-capped tube in the left hand and a pipette in the right hand, with no pipetting action in progress.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|21|207.0",
+   "text": "Starting 'vortex (#4 of 5)'?",
+   "belief": {
+    "map": 21,
+    "top": [
+     [
+      21,
+      0.801
+     ],
+     [
+      20,
+      0.185
+     ],
+     [
+      22,
+      0.013
+     ]
+    ],
+    "entropy": 0.553
+   }
+  },
+  {
+   "t": 207.0,
+   "kind": "next_step",
+   "step_index": 21,
+   "step": "vortex",
+   "label": "vortex (#4 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 210.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=210.0s, the left hand is placing a tube onto the magnetic stand, while the right hand holds a pipette.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Cap must be fully closed. Short vortex only. For a bead tube, do not vortex so hard that the cap wets and leaks.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|21|207.0",
+   "belief": {
+    "map": 21,
+    "top": [
+     [
+      21,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Vortex tube 4 of 5. Cap must be fully closed.",
+   "hit": true,
+   "gt_index": 20
+  },
+  {
+   "t": 210.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 210.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=210.0s, the left hand is placing a tube onto the magnetic stand, while the right hand holds a pipette.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|21|207.0",
+   "text": "Answer: s21"
+  },
+  {
+   "t": 210.0,
+   "kind": "question",
+   "step_index": 22,
+   "step": "spindown",
+   "label": "spindown (#4 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 210.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=210.0s, the left hand is placing a tube onto the magnetic stand, while the right hand holds a pipette.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|22|210.0",
+   "text": "Starting 'spindown (#4 of 5)'?",
+   "belief": {
+    "map": 22,
+    "top": [
+     [
+      22,
+      0.701
+     ],
+     [
+      21,
+      0.283
+     ],
+     [
+      23,
+      0.016
+     ]
+    ],
+    "entropy": 0.673
+   }
+  },
+  {
+   "t": 210.0,
+   "kind": "next_step",
+   "step_index": 22,
+   "step": "spindown",
+   "label": "spindown (#4 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 213.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=213.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|22|210.0",
+   "belief": {
+    "map": 22,
+    "top": [
+     [
+      22,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Start spindown. Do not open lid until rotor stops.",
+   "hit": true,
+   "gt_index": 21
+  },
+  {
+   "t": 213.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 213.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=213.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|22|210.0",
+   "text": "Answer: s22"
+  },
+  {
+   "t": 213.0,
+   "kind": "precondition",
+   "step_index": 22,
+   "step": "spindown",
+   "label": "spindown (#4 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 213.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=213.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@209.0s",
+   "silent": true,
+   "belief": {
+    "map": 22,
+    "top": [
+     [
+      22,
+      1.0
+     ],
+     [
+      23,
+      0.0
+     ],
+     [
+      24,
+      0.0
+     ]
+    ],
+    "entropy": 0.004
+   }
+  },
+  {
+   "t": 213.0,
+   "kind": "precondition",
+   "step_index": 22,
+   "step": "spindown",
+   "label": "spindown (#4 of 5)",
+   "trigger": "rotor_balanced: awaiting earlier confirmation",
+   "evidence": {
+    "t": 213.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=213.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "precondition": "rotor_balanced",
+   "status": "unknown",
+   "source": "pending question",
+   "silent": true,
+   "belief": {
+    "map": 22,
+    "top": [
+     [
+      22,
+      1.0
+     ],
+     [
+      23,
+      0.0
+     ],
+     [
+      24,
+      0.0
+     ]
+    ],
+    "entropy": 0.004
+   }
+  },
+  {
+   "t": 218.0,
+   "kind": "question",
+   "step_index": 23,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#4 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 218.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=218.0s, the person is holding a microtube in their left hand and a pipette in their right hand, with no active pipetting or other protocol action occurring.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|23|218.0",
+   "text": "Starting 'place in magnetic rack (#4 of 5)'?",
+   "belief": {
+    "map": 23,
+    "top": [
+     [
+      23,
+      0.517
+     ],
+     [
+      22,
+      0.475
+     ],
+     [
+      24,
+      0.009
+     ]
+    ],
+    "entropy": 0.736
+   }
+  },
+  {
+   "t": 218.0,
+   "kind": "next_step",
+   "step_index": 23,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#4 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 221.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=221.0s, the person is holding a pipette with a tip and positioning it over a microtube in a rack, preparing to dispense liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "Seat the tube on the magnet and wait until the supernatant is clear and the beads form a pellet on the wall. Do not aspirate while the supernatant is still brown or cloudy.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|23|218.0",
+   "belief": {
+    "map": 23,
+    "top": [
+     [
+      23,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "hit": true,
+   "gt_index": 22
+  },
+  {
+   "t": 221.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 221.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=221.0s, the person is holding a pipette with a tip and positioning it over a microtube in a rack, preparing to dispense liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|23|218.0",
+   "text": "Answer: s23"
+  },
+  {
+   "t": 221.0,
+   "kind": "question",
+   "step_index": 24,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#4 of 4)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 221.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=221.0s, the person is holding a pipette with a tip and positioning it over a microtube in a rack, preparing to dispense liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|24|221.0",
+   "text": "Starting 'aspirate supernatant (#4 of 4)'?",
+   "belief": {
+    "map": 24,
+    "top": [
+     [
+      24,
+      0.525
+     ],
+     [
+      23,
+      0.458
+     ],
+     [
+      25,
+      0.017
+     ]
+    ],
+    "entropy": 0.764
+   }
+  },
+  {
+   "t": 221.0,
+   "kind": "next_step",
+   "step_index": 24,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant (#4 of 4)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 224.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=224.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "Wait until the rotor has stopped. Take the supernatant and leave any pellet or debris undisturbed. For the final lysate step, this tube is the collected sample.",
+   "preconditions": {
+    "supernatant_clear": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Beads have pelleted on the magnet and the supernatant is clear"
+    }
+   },
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|24|221.0",
+   "belief": {
+    "map": 24,
+    "top": [
+     [
+      24,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Aspirate supernatant from tube 4. Do not disturb the pellet.",
+   "hit": true,
+   "gt_index": 23
+  },
+  {
+   "t": 224.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 224.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=224.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|24|221.0",
+   "text": "Answer: s24"
+  },
+  {
+   "t": 224.0,
+   "kind": "question",
+   "step_index": 25,
+   "step": "add_sterile_water",
+   "label": "add sterile water",
+   "trigger": "precondition",
+   "evidence": {
+    "t": 224.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=224.0s, the person is holding a pipette and dispensing liquid into a microtube held in a rack.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|precondition|25|224.0",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "belief": {
+    "map": 24,
+    "top": [
+     [
+      24,
+      1.0
+     ],
+     [
+      25,
+      0.0
+     ],
+     [
+      26,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "t": 244.0,
+   "kind": "question",
+   "step_index": 25,
+   "step": "add_sterile_water",
+   "label": "add sterile water",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 244.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=244.0s, the right hand holds a pipette with its tip inserted into a microtube, dispensing liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|25|244.0",
+   "text": "Starting 'add sterile water'?",
+   "belief": {
+    "map": 25,
+    "top": [
+     [
+      25,
+      0.512
+     ],
+     [
+      24,
+      0.474
+     ],
+     [
+      26,
+      0.011
+     ]
+    ],
+    "entropy": 0.762
+   }
+  },
+  {
+   "t": 244.0,
+   "kind": "next_step",
+   "step_index": 25,
+   "step": "add_sterile_water",
+   "label": "add sterile water",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 247.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=247.0s, the person is not holding any object and is looking away from the work area, indicating a pause or transition between steps.",
+    "unclear": []
+   },
+   "technique": "This is the elution. Add sterile water to the cleared beads. After the magnet, the nucleic acid is in the supernatant, not in the bead pellet.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|25|244.0",
+   "belief": {
+    "map": 25,
+    "top": [
+     [
+      25,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Add sterile water to the beads. Keep the magnet on to retain the pellet.",
+   "hit": true,
+   "gt_index": 24
+  },
+  {
+   "t": 247.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 247.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=247.0s, the person is not holding any object and is looking away from the work area, indicating a pause or transition between steps.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|25|244.0",
+   "text": "Answer: s25"
+  },
+  {
+   "t": 253.0,
+   "kind": "question",
+   "step_index": 26,
+   "step": "pipetting",
+   "label": "pipetting (#6 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 253.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=253.0s, the person is holding a microtube with a pipette tip inside it, having just dispensed liquid into it.",
+    "unclear": [
+     "which reagent"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|26|253.0",
+   "text": "Starting 'pipetting (#6 of 6)'?",
+   "belief": {
+    "map": 26,
+    "top": [
+     [
+      26,
+      0.601
+     ],
+     [
+      25,
+      0.398
+     ],
+     [
+      27,
+      0.002
+     ]
+    ],
+    "entropy": 0.683
+   }
+  },
+  {
+   "t": 253.0,
+   "kind": "next_step",
+   "step_index": 26,
+   "step": "pipetting",
+   "label": "pipetting (#6 of 6)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 256.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=256.0s, the person holds a microtube in one hand and a pipette in the other, with the pipette tip inserted into the microtube, indicating liquid is being dispensed or aspirated.",
+    "unclear": [
+     "which reagent is in the microtube or pipette"
+    ]
+   },
+   "technique": "Mix by slow pipetting until the suspension looks uniform, with the tip under the liquid to limit aerosols. Change tips between different reagents. If this mix is after beads, wash, ethanol, or water, name that reagent.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|26|253.0",
+   "belief": {
+    "map": 26,
+    "top": [
+     [
+      26,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": 0.0
+   },
+   "text": "Pipette the final mix. Keep tip submerged to avoid aerosols and change tips between reagents.",
+   "hit": true,
+   "gt_index": 25
+  },
+  {
+   "t": 256.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 256.0,
+    "coarse": "pipette_at_tube",
+    "guess": "pipetting",
+    "text": "At t=256.0s, the person holds a microtube in one hand and a pipette in the other, with the pipette tip inserted into the microtube, indicating liquid is being dispensed or aspirated.",
+    "unclear": [
+     "which reagent is in the microtube or pipette"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|26|253.0",
+   "text": "Answer: s26"
+  },
+  {
+   "t": 267.0,
+   "kind": "next_step",
+   "step_index": 27,
+   "step": "vortex",
+   "label": "vortex (#5 of 5)",
+   "trigger": "P(reached vortex)=0.93",
+   "evidence": {
+    "t": 267.0,
+    "coarse": "pipette_at_reagent",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=267.0s, the person is holding a pipette and a reagent bottle, preparing to dispense liquid into a microtube.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Cap must be fully closed. Short vortex only. For a bead tube, do not vortex so hard that the cap wets and leaks.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    }
+   },
+   "p_reached": 0.925,
+   "belief": {
+    "map": 27,
+    "top": [
+     [
+      27,
+      0.924
+     ],
+     [
+      26,
+      0.075
+     ],
+     [
+      28,
+      0.001
+     ]
+    ],
+    "entropy": 0.275
+   },
+   "text": "Vortex the tube. Cap must be fully closed.",
+   "hit": false
+  },
+  {
+   "t": 269.0,
+   "kind": "precondition",
+   "step_index": 27,
+   "step": "vortex",
+   "label": "vortex (#5 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 269.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=269.0s, the person is holding a tube and a pipette, not performing any pipetting or other protocol action.",
+    "unclear": []
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@269.0s",
+   "silent": true,
+   "belief": {
+    "map": 27,
+    "top": [
+     [
+      27,
+      0.9
+     ],
+     [
+      28,
+      0.088
+     ],
+     [
+      29,
+      0.011
+     ]
+    ],
+    "entropy": 0.366
+   }
+  },
+  {
+   "t": 272.0,
+   "kind": "question",
+   "step_index": 28,
+   "step": "spindown",
+   "label": "spindown (#5 of 5)",
+   "trigger": "step_identity",
+   "evidence": {
+    "t": 272.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=272.0s, the person is holding a tube in the left hand and a pipette in the right hand, with no active pipetting or other protocol action occurring.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|28|272.0",
+   "text": "It looks like you moved on to 'place in magnetic rack (#5 of 5)'. Did you do 'spindown (#5 of 5)' first?",
+   "belief": {
+    "map": 27,
+    "top": [
+     [
+      27,
+      0.498
+     ],
+     [
+      28,
+      0.366
+     ],
+     [
+      29,
+      0.127
+     ]
+    ],
+    "entropy": 1.02
+   }
+  },
+  {
+   "t": 275.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 275.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=275.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "qid": "P03_04_02|agent_ask|step_identity|28|272.0",
+   "text": "Answer: s27"
+  },
+  {
+   "t": 275.0,
+   "kind": "next_step",
+   "step_index": 28,
+   "step": "spindown",
+   "label": "spindown (#5 of 5)",
+   "trigger": "P(reached spindown)=0.99",
+   "evidence": {
+    "t": 275.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=275.0s, the hand is pressing down on the lid of the centrifuge, indicating the action of closing it after placing tubes inside.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 0.987,
+   "belief": {
+    "map": 28,
+    "top": [
+     [
+      28,
+      0.981
+     ],
+     [
+      27,
+      0.013
+     ],
+     [
+      29,
+      0.006
+     ]
+    ],
+    "entropy": 0.105
+   },
+   "text": "Start the centrifuge. Do not open the lid until the rotor has stopped.",
+   "hit": true,
+   "gt_index": 27
+  },
+  {
+   "t": 277.0,
+   "kind": "precondition",
+   "step_index": 28,
+   "step": "spindown",
+   "label": "spindown (#5 of 5)",
+   "trigger": "cap_closed confirmed by video",
+   "evidence": {
+    "t": 277.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=277.0s, the left hand is holding a tube over the magnetic stand, appearing to place it on the rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "precondition": "cap_closed",
+   "status": "confirmed",
+   "source": "video@272.0s",
+   "silent": true,
+   "belief": {
+    "map": 28,
+    "top": [
+     [
+      28,
+      0.999
+     ],
+     [
+      29,
+      0.001
+     ],
+     [
+      27,
+      0.0
+     ]
+    ],
+    "entropy": 0.008
+   }
+  },
+  {
+   "t": 277.0,
+   "kind": "precondition",
+   "step_index": 28,
+   "step": "spindown",
+   "label": "spindown (#5 of 5)",
+   "trigger": "rotor_balanced: awaiting earlier confirmation",
+   "evidence": {
+    "t": 277.0,
+    "coarse": "magnetic_rack",
+    "guess": "place_in_magnetic_rack",
+    "text": "At t=277.0s, the left hand is holding a tube over the magnetic stand, appearing to place it on the rack.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "precondition": "rotor_balanced",
+   "status": "unknown",
+   "source": "pending question",
+   "silent": true,
+   "belief": {
+    "map": 28,
+    "top": [
+     [
+      28,
+      0.999
+     ],
+     [
+      29,
+      0.001
+     ],
+     [
+      27,
+      0.0
+     ]
+    ],
+    "entropy": 0.008
+   }
+  },
+  {
+   "t": 282.0,
+   "kind": "question",
+   "step_index": 29,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#5 of 5)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 282.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=282.0s, the person is holding a microtube with a pipette tip inside it, appearing to finish dispensing liquid into it.",
+    "unclear": [
+     "which reagent is in the microtube"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|29|282.0",
+   "text": "Starting 'place in magnetic rack (#5 of 5)'?",
+   "belief": {
+    "map": 29,
+    "top": [
+     [
+      29,
+      0.541
+     ],
+     [
+      28,
+      0.295
+     ],
+     [
+      30,
+      0.164
+     ]
+    ],
+    "entropy": 0.989
+   }
+  },
+  {
+   "t": 282.0,
+   "kind": "next_step",
+   "step_index": 29,
+   "step": "place_in_magnetic_rack",
+   "label": "place in magnetic rack (#5 of 5)",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 285.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=285.0s, the person is holding a pipette and dispensing liquid into a microtube.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "Seat the tube on the magnet and wait until the supernatant is clear and the beads form a pellet on the wall. Do not aspirate while the supernatant is still brown or cloudy.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|29|282.0",
+   "belief": {
+    "map": 29,
+    "top": [
+     [
+      29,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "hit": true,
+   "gt_index": 28
+  },
+  {
+   "t": 285.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 285.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=285.0s, the person is holding a pipette and dispensing liquid into a microtube.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|29|282.0",
+   "text": "Answer: s29"
+  },
+  {
+   "t": 285.0,
+   "kind": "question",
+   "step_index": 30,
+   "step": "transfer_supernatant_to_empty_tube",
+   "label": "transfer supernatant to empty tube",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 285.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=285.0s, the person is holding a pipette and dispensing liquid into a microtube.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|30|285.0",
+   "text": "Starting 'transfer supernatant to empty tube'?",
+   "belief": {
+    "map": 30,
+    "top": [
+     [
+      30,
+      0.654
+     ],
+     [
+      29,
+      0.346
+     ],
+     [
+      0,
+      0.0
+     ]
+    ],
+    "entropy": 0.645
+   }
+  },
+  {
+   "t": 285.0,
+   "kind": "next_step",
+   "step_index": 30,
+   "step": "transfer_supernatant_to_empty_tube",
+   "label": "transfer supernatant to empty tube",
+   "trigger": "oracle confirmed",
+   "evidence": {
+    "t": 288.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=288.0s, the person is holding a pipette and dispensing liquid into a microtube in a rack, which is consistent with adding ethanol wash.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "With the tube still on the magnet, transfer only the clear supernatant into a new labeled tube. Leave the bead pellet behind.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "confirmed": true,
+   "qid": "P03_04_02|agent_ask|confirm_cue|30|285.0",
+   "belief": {
+    "map": 30,
+    "top": [
+     [
+      30,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Transfer supernatant to empty tube. Keep tube on magnet and avoid disturbing the pellet.",
+   "hit": true,
+   "gt_index": 29
+  },
+  {
+   "t": 288.0,
+   "kind": "answer",
+   "step_index": null,
+   "step": null,
+   "label": null,
+   "trigger": "oracle",
+   "evidence": {
+    "t": 288.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=288.0s, the person is holding a pipette and dispensing liquid into a microtube in a rack, which is consistent with adding ethanol wash.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_ask|confirm_cue|30|285.0",
+   "text": "Answer: s30"
+  },
+  {
+   "t": 306.0,
+   "kind": "done",
+   "step_index": 30,
+   "step": "transfer_supernatant_to_empty_tube",
+   "label": "transfer supernatant to empty tube",
+   "trigger": "last step looks finished",
+   "evidence": {
+    "t": 306.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=306.0s, the person's left hand is resting on the yellow rack, and the right hand is near the notebook, indicating they are not actively performing a protocol step.",
+    "unclear": []
+   },
+   "text_hint": "Leave the bead pellet on the magnet. The nucleic acid is in the clear supernatant, which is now in the new tube.",
+   "belief": {
+    "map": 30,
+    "top": [
+     [
+      30,
+      1.0
+     ],
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Final step: Leave the bead pellet on the magnet. Do not disturb the supernatant.",
+   "hit": true,
+   "gt_index": 30
+  }
+ ],
+ "questions": [
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|1|8.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 8.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#1 of 6)'?",
+   "options": [
+    {
+     "id": "s1",
+     "label": "On pipetting (#1 of 6)",
+     "canon_index": 1
+    },
+    {
+     "id": "s0",
+     "label": "On add magnetic beads",
+     "canon_index": 0
+    },
+    {
+     "id": "s2",
+     "label": "On pipetting (#2 of 6)",
+     "canon_index": 2
+    }
+   ],
+   "context": {
+    "cue_index": 1,
+    "p_reached": 0.598
+   },
+   "status": "answered",
+   "frame_t": 8.0,
+   "blocking": true,
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.58
+     ],
+     [
+      0,
+      0.402
+     ],
+     [
+      2,
+      0.018
+     ]
+    ],
+    "entropy": 0.755
+   },
+   "answer": "s0",
+   "answered_by": "oracle",
+   "answer_t": 11.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|2|22.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 22.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#2 of 6)'?",
+   "options": [
+    {
+     "id": "s2",
+     "label": "On pipetting (#2 of 6)",
+     "canon_index": 2
+    },
+    {
+     "id": "s1",
+     "label": "On pipetting (#1 of 6)",
+     "canon_index": 1
+    },
+    {
+     "id": "s3",
+     "label": "On vortex (#1 of 5)",
+     "canon_index": 3
+    }
+   ],
+   "context": {
+    "cue_index": 2,
+    "p_reached": 0.558
+   },
+   "status": "answered",
+   "frame_t": 22.0,
+   "blocking": true,
+   "belief": {
+    "map": 2,
+    "top": [
+     [
+      2,
+      0.554
+     ],
+     [
+      1,
+      0.442
+     ],
+     [
+      3,
+      0.005
+     ]
+    ],
+    "entropy": 0.714
+   },
+   "answer": "s1",
+   "answered_by": "oracle",
+   "answer_t": 25.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|step_identity|2|29.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 29.0,
+   "kind": "step_identity",
+   "text": "It looks like you moved on to 'vortex (#1 of 5)'. Did you do 'pipetting (#2 of 6)' first?",
+   "options": [
+    {
+     "id": "ahead_done",
+     "label": "Doing vortex (#1 of 5) \u2014 pipetting (#2 of 6) already done",
+     "canon_index": 3,
+     "skipped": false
+    },
+    {
+     "id": "ahead_skipped",
+     "label": "Doing vortex (#1 of 5) \u2014 skipped pipetting (#2 of 6)",
+     "canon_index": 3,
+     "skipped": true
+    },
+    {
+     "id": "s1",
+     "label": "On pipetting (#1 of 6)",
+     "canon_index": 1
+    },
+    {
+     "id": "s2",
+     "label": "On pipetting (#2 of 6)",
+     "canon_index": 2
+    }
+   ],
+   "context": {
+    "p_skip": 0.256,
+    "p_reached": 0.829
+   },
+   "status": "answered",
+   "frame_t": 29.0,
+   "blocking": true,
+   "belief": {
+    "map": 2,
+    "top": [
+     [
+      2,
+      0.602
+     ],
+     [
+      3,
+      0.22
+     ],
+     [
+      1,
+      0.171
+     ]
+    ],
+    "entropy": 0.979
+   },
+   "answer": "ahead_skipped",
+   "answered_by": "oracle",
+   "answer_t": 32.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|precondition|5|34.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 34.0,
+   "kind": "precondition",
+   "text": "Before spinning: is there a balance tube of equal volume opposite yours in the rotor?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, confirmed"
+    },
+    {
+     "id": "no",
+     "label": "No / not sure \u2014 hold and hand over to the supervisor"
+    }
+   ],
+   "context": {
+    "precondition": "rotor_balanced",
+    "step": "spindown",
+    "step_index": 4
+   },
+   "status": "pending",
+   "frame_t": 34.0,
+   "blocking": false,
+   "belief": {
+    "map": 4,
+    "top": [
+     [
+      4,
+      0.923
+     ],
+     [
+      5,
+      0.048
+     ],
+     [
+      3,
+      0.026
+     ]
+    ],
+    "entropy": 0.332
+   }
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|5|38.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 38.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'place in magnetic rack (#1 of 5)'?",
+   "options": [
+    {
+     "id": "s5",
+     "label": "On place in magnetic rack (#1 of 5)",
+     "canon_index": 5
+    },
+    {
+     "id": "s4",
+     "label": "On spindown (#1 of 5)",
+     "canon_index": 4
+    },
+    {
+     "id": "s6",
+     "label": "On aspirate supernatant (#1 of 4)",
+     "canon_index": 6
+    }
+   ],
+   "context": {
+    "cue_index": 5,
+    "p_reached": 0.634
+   },
+   "status": "answered",
+   "frame_t": 38.0,
+   "blocking": true,
+   "belief": {
+    "map": 5,
+    "top": [
+     [
+      5,
+      0.415
+     ],
+     [
+      4,
+      0.362
+     ],
+     [
+      6,
+      0.213
+     ]
+    ],
+    "entropy": 1.114
+   },
+   "answer": "s5",
+   "answered_by": "oracle",
+   "answer_t": 41.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|6|41.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 41.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'aspirate supernatant (#1 of 4)'?",
+   "options": [
+    {
+     "id": "s6",
+     "label": "On aspirate supernatant (#1 of 4)",
+     "canon_index": 6
+    },
+    {
+     "id": "s5",
+     "label": "On place in magnetic rack (#1 of 5)",
+     "canon_index": 5
+    },
+    {
+     "id": "s7",
+     "label": "On add wash buffer",
+     "canon_index": 7
+    }
+   ],
+   "context": {
+    "cue_index": 6,
+    "p_reached": 0.58
+   },
+   "status": "answered",
+   "frame_t": 41.0,
+   "blocking": true,
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      0.565
+     ],
+     [
+      5,
+      0.42
+     ],
+     [
+      7,
+      0.015
+     ]
+    ],
+    "entropy": 0.75
+   },
+   "answer": "s6",
+   "answered_by": "oracle",
+   "answer_t": 44.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|precondition|7|44.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 44.0,
+   "kind": "precondition",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, confirmed"
+    },
+    {
+     "id": "no",
+     "label": "No / not sure \u2014 hold and hand over to the supervisor"
+    }
+   ],
+   "context": {
+    "precondition": "supernatant_clear",
+    "step": "aspirate_supernatant",
+    "step_index": 6
+   },
+   "status": "pending",
+   "frame_t": 44.0,
+   "blocking": false,
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      1.0
+     ],
+     [
+      7,
+      0.0
+     ],
+     [
+      8,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|7|60.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 60.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'add wash buffer'?",
+   "options": [
+    {
+     "id": "s7",
+     "label": "On add wash buffer",
+     "canon_index": 7
+    },
+    {
+     "id": "s6",
+     "label": "On aspirate supernatant (#1 of 4)",
+     "canon_index": 6
+    },
+    {
+     "id": "s8",
+     "label": "On pipetting (#3 of 6)",
+     "canon_index": 8
+    }
+   ],
+   "context": {
+    "cue_index": 7,
+    "p_reached": 0.597
+   },
+   "status": "answered",
+   "frame_t": 60.0,
+   "blocking": true,
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      0.592
+     ],
+     [
+      6,
+      0.403
+     ],
+     [
+      8,
+      0.004
+     ]
+    ],
+    "entropy": 0.7
+   },
+   "answer": "s7",
+   "answered_by": "oracle",
+   "answer_t": 63.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|8|71.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 71.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#3 of 6)'?",
+   "options": [
+    {
+     "id": "s8",
+     "label": "On pipetting (#3 of 6)",
+     "canon_index": 8
+    },
+    {
+     "id": "s7",
+     "label": "On add wash buffer",
+     "canon_index": 7
+    },
+    {
+     "id": "s9",
+     "label": "On vortex (#2 of 5)",
+     "canon_index": 9
+    }
+   ],
+   "context": {
+    "cue_index": 8,
+    "p_reached": 0.6
+   },
+   "status": "answered",
+   "frame_t": 71.0,
+   "blocking": true,
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      0.598
+     ],
+     [
+      7,
+      0.4
+     ],
+     [
+      9,
+      0.002
+     ]
+    ],
+    "entropy": 0.687
+   },
+   "answer": "s7",
+   "answered_by": "oracle",
+   "answer_t": 74.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|9|94.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 94.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'vortex (#2 of 5)'?",
+   "options": [
+    {
+     "id": "s9",
+     "label": "On vortex (#2 of 5)",
+     "canon_index": 9
+    },
+    {
+     "id": "s8",
+     "label": "On pipetting (#3 of 6)",
+     "canon_index": 8
+    },
+    {
+     "id": "s10",
+     "label": "On spindown (#2 of 5)",
+     "canon_index": 10
+    }
+   ],
+   "context": {
+    "cue_index": 9,
+    "p_reached": 0.744
+   },
+   "status": "answered",
+   "frame_t": 94.0,
+   "blocking": true,
+   "belief": {
+    "map": 9,
+    "top": [
+     [
+      9,
+      0.734
+     ],
+     [
+      8,
+      0.256
+     ],
+     [
+      10,
+      0.01
+     ]
+    ],
+    "entropy": 0.623
+   },
+   "answer": "s8",
+   "answered_by": "oracle",
+   "answer_t": 97.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|step_identity|9|97.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 97.0,
+   "kind": "step_identity",
+   "text": "It looks like you moved on to 'spindown (#2 of 5)'. Did you do 'vortex (#2 of 5)' first?",
+   "options": [
+    {
+     "id": "ahead_done",
+     "label": "Doing spindown (#2 of 5) \u2014 vortex (#2 of 5) already done",
+     "canon_index": 10,
+     "skipped": false
+    },
+    {
+     "id": "ahead_skipped",
+     "label": "Doing spindown (#2 of 5) \u2014 skipped vortex (#2 of 5)",
+     "canon_index": 10,
+     "skipped": true
+    },
+    {
+     "id": "s8",
+     "label": "On pipetting (#3 of 6)",
+     "canon_index": 8
+    },
+    {
+     "id": "s9",
+     "label": "On vortex (#2 of 5)",
+     "canon_index": 9
+    }
+   ],
+   "context": {
+    "p_skip": 0.169,
+    "p_reached": 0.871
+   },
+   "status": "answered",
+   "frame_t": 97.0,
+   "blocking": true,
+   "belief": {
+    "map": 9,
+    "top": [
+     [
+      9,
+      0.724
+     ],
+     [
+      10,
+      0.147
+     ],
+     [
+      8,
+      0.129
+     ]
+    ],
+    "entropy": 0.78
+   },
+   "answer": "s9",
+   "answered_by": "oracle",
+   "answer_t": 100.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|10|100.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 100.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'spindown (#2 of 5)'?",
+   "options": [
+    {
+     "id": "s10",
+     "label": "On spindown (#2 of 5)",
+     "canon_index": 10
+    },
+    {
+     "id": "s9",
+     "label": "On vortex (#2 of 5)",
+     "canon_index": 9
+    },
+    {
+     "id": "s11",
+     "label": "On place in magnetic rack (#2 of 5)",
+     "canon_index": 11
+    }
+   ],
+   "context": {
+    "cue_index": 10,
+    "p_reached": 0.648
+   },
+   "status": "answered",
+   "frame_t": 100.0,
+   "blocking": true,
+   "belief": {
+    "map": 10,
+    "top": [
+     [
+      10,
+      0.633
+     ],
+     [
+      9,
+      0.352
+     ],
+     [
+      11,
+      0.015
+     ]
+    ],
+    "entropy": 0.719
+   },
+   "answer": "s10",
+   "answered_by": "oracle",
+   "answer_t": 103.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|11|107.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 107.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'place in magnetic rack (#2 of 5)'?",
+   "options": [
+    {
+     "id": "s11",
+     "label": "On place in magnetic rack (#2 of 5)",
+     "canon_index": 11
+    },
+    {
+     "id": "s10",
+     "label": "On spindown (#2 of 5)",
+     "canon_index": 10
+    },
+    {
+     "id": "s12",
+     "label": "On aspirate supernatant (#2 of 4)",
+     "canon_index": 12
+    }
+   ],
+   "context": {
+    "cue_index": 11,
+    "p_reached": 0.65
+   },
+   "status": "answered",
+   "frame_t": 107.0,
+   "blocking": true,
+   "belief": {
+    "map": 11,
+    "top": [
+     [
+      11,
+      0.633
+     ],
+     [
+      10,
+      0.35
+     ],
+     [
+      12,
+      0.017
+     ]
+    ],
+    "entropy": 0.727
+   },
+   "answer": "s12",
+   "answered_by": "oracle",
+   "answer_t": 110.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|precondition|13|112.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 112.0,
+   "kind": "precondition",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, confirmed"
+    },
+    {
+     "id": "no",
+     "label": "No / not sure \u2014 hold and hand over to the supervisor"
+    }
+   ],
+   "context": {
+    "precondition": "supernatant_clear",
+    "step": "aspirate_supernatant",
+    "step_index": 12
+   },
+   "status": "pending",
+   "frame_t": 112.0,
+   "blocking": false,
+   "belief": {
+    "map": 12,
+    "top": [
+     [
+      12,
+      0.999
+     ],
+     [
+      13,
+      0.001
+     ],
+     [
+      14,
+      0.0
+     ]
+    ],
+    "entropy": 0.005
+   }
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|13|126.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 126.0,
+   "kind": "confirm_cue",
+   "text": "Have you started 'add 70pct ethanol (#1 of 2)' yet?",
+   "options": [
+    {
+     "id": "s13",
+     "label": "On add 70pct ethanol (#1 of 2)",
+     "canon_index": 13
+    },
+    {
+     "id": "s12",
+     "label": "On aspirate supernatant (#2 of 4)",
+     "canon_index": 12
+    },
+    {
+     "id": "s14",
+     "label": "On pipetting (#4 of 6)",
+     "canon_index": 14
+    }
+   ],
+   "context": {
+    "cue_index": 13,
+    "p_reached": 0.414,
+    "trigger": "persistent ambiguity"
+   },
+   "status": "answered",
+   "frame_t": 126.0,
+   "blocking": true,
+   "belief": {
+    "map": 12,
+    "top": [
+     [
+      12,
+      0.586
+     ],
+     [
+      13,
+      0.38
+     ],
+     [
+      14,
+      0.03
+     ]
+    ],
+    "entropy": 0.807
+   },
+   "answer": "s13",
+   "answered_by": "oracle",
+   "answer_t": 129.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|14|134.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 134.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#4 of 6)'?",
+   "options": [
+    {
+     "id": "s14",
+     "label": "On pipetting (#4 of 6)",
+     "canon_index": 14
+    },
+    {
+     "id": "s13",
+     "label": "On add 70pct ethanol (#1 of 2)",
+     "canon_index": 13
+    },
+    {
+     "id": "s15",
+     "label": "On vortex (#3 of 5)",
+     "canon_index": 15
+    }
+   ],
+   "context": {
+    "cue_index": 14,
+    "p_reached": 0.569
+   },
+   "status": "answered",
+   "frame_t": 134.0,
+   "blocking": true,
+   "belief": {
+    "map": 14,
+    "top": [
+     [
+      14,
+      0.568
+     ],
+     [
+      13,
+      0.431
+     ],
+     [
+      15,
+      0.001
+     ]
+    ],
+    "entropy": 0.688
+   },
+   "answer": "s13",
+   "answered_by": "oracle",
+   "answer_t": 137.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|15|152.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 152.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'vortex (#3 of 5)'?",
+   "options": [
+    {
+     "id": "s15",
+     "label": "On vortex (#3 of 5)",
+     "canon_index": 15
+    },
+    {
+     "id": "s14",
+     "label": "On pipetting (#4 of 6)",
+     "canon_index": 14
+    },
+    {
+     "id": "s16",
+     "label": "On spindown (#3 of 5)",
+     "canon_index": 16
+    }
+   ],
+   "context": {
+    "cue_index": 15,
+    "p_reached": 0.717
+   },
+   "status": "answered",
+   "frame_t": 152.0,
+   "blocking": true,
+   "belief": {
+    "map": 15,
+    "top": [
+     [
+      15,
+      0.706
+     ],
+     [
+      14,
+      0.28
+     ],
+     [
+      16,
+      0.01
+     ]
+    ],
+    "entropy": 0.672
+   },
+   "answer": "s15",
+   "answered_by": "oracle",
+   "answer_t": 155.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|16|155.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 155.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'spindown (#3 of 5)'?",
+   "options": [
+    {
+     "id": "s16",
+     "label": "On spindown (#3 of 5)",
+     "canon_index": 16
+    },
+    {
+     "id": "s15",
+     "label": "On vortex (#3 of 5)",
+     "canon_index": 15
+    },
+    {
+     "id": "s17",
+     "label": "On place in magnetic rack (#3 of 5)",
+     "canon_index": 17
+    }
+   ],
+   "context": {
+    "cue_index": 16,
+    "p_reached": 0.703
+   },
+   "status": "answered",
+   "frame_t": 155.0,
+   "blocking": true,
+   "belief": {
+    "map": 16,
+    "top": [
+     [
+      16,
+      0.687
+     ],
+     [
+      15,
+      0.297
+     ],
+     [
+      17,
+      0.016
+     ]
+    ],
+    "entropy": 0.684
+   },
+   "answer": "s16",
+   "answered_by": "oracle",
+   "answer_t": 158.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|17|162.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 162.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'place in magnetic rack (#3 of 5)'?",
+   "options": [
+    {
+     "id": "s17",
+     "label": "On place in magnetic rack (#3 of 5)",
+     "canon_index": 17
+    },
+    {
+     "id": "s16",
+     "label": "On spindown (#3 of 5)",
+     "canon_index": 16
+    },
+    {
+     "id": "s18",
+     "label": "On aspirate supernatant (#3 of 4)",
+     "canon_index": 18
+    }
+   ],
+   "context": {
+    "cue_index": 17,
+    "p_reached": 0.761
+   },
+   "status": "answered",
+   "frame_t": 162.0,
+   "blocking": true,
+   "belief": {
+    "map": 17,
+    "top": [
+     [
+      17,
+      0.726
+     ],
+     [
+      16,
+      0.239
+     ],
+     [
+      18,
+      0.035
+     ]
+    ],
+    "entropy": 0.695
+   },
+   "answer": "s17",
+   "answered_by": "oracle",
+   "answer_t": 165.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|18|165.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 165.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'aspirate supernatant (#3 of 4)'?",
+   "options": [
+    {
+     "id": "s18",
+     "label": "On aspirate supernatant (#3 of 4)",
+     "canon_index": 18
+    },
+    {
+     "id": "s17",
+     "label": "On place in magnetic rack (#3 of 5)",
+     "canon_index": 17
+    },
+    {
+     "id": "s19",
+     "label": "On add 70pct ethanol (#2 of 2)",
+     "canon_index": 19
+    }
+   ],
+   "context": {
+    "cue_index": 18,
+    "p_reached": 0.62
+   },
+   "status": "answered",
+   "frame_t": 165.0,
+   "blocking": true,
+   "belief": {
+    "map": 18,
+    "top": [
+     [
+      18,
+      0.601
+     ],
+     [
+      17,
+      0.38
+     ],
+     [
+      19,
+      0.02
+     ]
+    ],
+    "entropy": 0.751
+   },
+   "answer": "s18",
+   "answered_by": "oracle",
+   "answer_t": 168.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|precondition|19|168.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 168.0,
+   "kind": "precondition",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, confirmed"
+    },
+    {
+     "id": "no",
+     "label": "No / not sure \u2014 hold and hand over to the supervisor"
+    }
+   ],
+   "context": {
+    "precondition": "supernatant_clear",
+    "step": "aspirate_supernatant",
+    "step_index": 18
+   },
+   "status": "pending",
+   "frame_t": 168.0,
+   "blocking": false,
+   "belief": {
+    "map": 18,
+    "top": [
+     [
+      18,
+      1.0
+     ],
+     [
+      19,
+      0.0
+     ],
+     [
+      20,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|19|182.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 182.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'add 70pct ethanol (#2 of 2)'?",
+   "options": [
+    {
+     "id": "s19",
+     "label": "On add 70pct ethanol (#2 of 2)",
+     "canon_index": 19
+    },
+    {
+     "id": "s18",
+     "label": "On aspirate supernatant (#3 of 4)",
+     "canon_index": 18
+    },
+    {
+     "id": "s20",
+     "label": "On pipetting (#5 of 6)",
+     "canon_index": 20
+    }
+   ],
+   "context": {
+    "cue_index": 19,
+    "p_reached": 0.553
+   },
+   "status": "answered",
+   "frame_t": 182.0,
+   "blocking": true,
+   "belief": {
+    "map": 19,
+    "top": [
+     [
+      19,
+      0.506
+     ],
+     [
+      18,
+      0.447
+     ],
+     [
+      20,
+      0.046
+     ]
+    ],
+    "entropy": 0.847
+   },
+   "answer": "s19",
+   "answered_by": "oracle",
+   "answer_t": 185.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|20|190.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 190.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#5 of 6)'?",
+   "options": [
+    {
+     "id": "s20",
+     "label": "On pipetting (#5 of 6)",
+     "canon_index": 20
+    },
+    {
+     "id": "s19",
+     "label": "On add 70pct ethanol (#2 of 2)",
+     "canon_index": 19
+    },
+    {
+     "id": "s21",
+     "label": "On vortex (#4 of 5)",
+     "canon_index": 21
+    }
+   ],
+   "context": {
+    "cue_index": 20,
+    "p_reached": 0.562
+   },
+   "status": "answered",
+   "frame_t": 190.0,
+   "blocking": true,
+   "belief": {
+    "map": 20,
+    "top": [
+     [
+      20,
+      0.561
+     ],
+     [
+      19,
+      0.438
+     ],
+     [
+      21,
+      0.001
+     ]
+    ],
+    "entropy": 0.691
+   },
+   "answer": "s20",
+   "answered_by": "oracle",
+   "answer_t": 193.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|21|207.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 207.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'vortex (#4 of 5)'?",
+   "options": [
+    {
+     "id": "s21",
+     "label": "On vortex (#4 of 5)",
+     "canon_index": 21
+    },
+    {
+     "id": "s20",
+     "label": "On pipetting (#5 of 6)",
+     "canon_index": 20
+    },
+    {
+     "id": "s22",
+     "label": "On spindown (#4 of 5)",
+     "canon_index": 22
+    }
+   ],
+   "context": {
+    "cue_index": 21,
+    "p_reached": 0.815
+   },
+   "status": "answered",
+   "frame_t": 207.0,
+   "blocking": true,
+   "belief": {
+    "map": 21,
+    "top": [
+     [
+      21,
+      0.801
+     ],
+     [
+      20,
+      0.185
+     ],
+     [
+      22,
+      0.013
+     ]
+    ],
+    "entropy": 0.553
+   },
+   "answer": "s21",
+   "answered_by": "oracle",
+   "answer_t": 210.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|22|210.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 210.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'spindown (#4 of 5)'?",
+   "options": [
+    {
+     "id": "s22",
+     "label": "On spindown (#4 of 5)",
+     "canon_index": 22
+    },
+    {
+     "id": "s21",
+     "label": "On vortex (#4 of 5)",
+     "canon_index": 21
+    },
+    {
+     "id": "s23",
+     "label": "On place in magnetic rack (#4 of 5)",
+     "canon_index": 23
+    }
+   ],
+   "context": {
+    "cue_index": 22,
+    "p_reached": 0.717
+   },
+   "status": "answered",
+   "frame_t": 210.0,
+   "blocking": true,
+   "belief": {
+    "map": 22,
+    "top": [
+     [
+      22,
+      0.701
+     ],
+     [
+      21,
+      0.283
+     ],
+     [
+      23,
+      0.016
+     ]
+    ],
+    "entropy": 0.673
+   },
+   "answer": "s22",
+   "answered_by": "oracle",
+   "answer_t": 213.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|23|218.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 218.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'place in magnetic rack (#4 of 5)'?",
+   "options": [
+    {
+     "id": "s23",
+     "label": "On place in magnetic rack (#4 of 5)",
+     "canon_index": 23
+    },
+    {
+     "id": "s22",
+     "label": "On spindown (#4 of 5)",
+     "canon_index": 22
+    },
+    {
+     "id": "s24",
+     "label": "On aspirate supernatant (#4 of 4)",
+     "canon_index": 24
+    }
+   ],
+   "context": {
+    "cue_index": 23,
+    "p_reached": 0.525
+   },
+   "status": "answered",
+   "frame_t": 218.0,
+   "blocking": true,
+   "belief": {
+    "map": 23,
+    "top": [
+     [
+      23,
+      0.517
+     ],
+     [
+      22,
+      0.475
+     ],
+     [
+      24,
+      0.009
+     ]
+    ],
+    "entropy": 0.736
+   },
+   "answer": "s23",
+   "answered_by": "oracle",
+   "answer_t": 221.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|24|221.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 221.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'aspirate supernatant (#4 of 4)'?",
+   "options": [
+    {
+     "id": "s24",
+     "label": "On aspirate supernatant (#4 of 4)",
+     "canon_index": 24
+    },
+    {
+     "id": "s23",
+     "label": "On place in magnetic rack (#4 of 5)",
+     "canon_index": 23
+    },
+    {
+     "id": "s25",
+     "label": "On add sterile water",
+     "canon_index": 25
+    }
+   ],
+   "context": {
+    "cue_index": 24,
+    "p_reached": 0.542
+   },
+   "status": "answered",
+   "frame_t": 221.0,
+   "blocking": true,
+   "belief": {
+    "map": 24,
+    "top": [
+     [
+      24,
+      0.525
+     ],
+     [
+      23,
+      0.458
+     ],
+     [
+      25,
+      0.017
+     ]
+    ],
+    "entropy": 0.764
+   },
+   "answer": "s24",
+   "answered_by": "oracle",
+   "answer_t": 224.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|precondition|25|224.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 224.0,
+   "kind": "precondition",
+   "text": "Is the supernatant clear (beads pelleted on the magnet wall) before you aspirate?",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes, confirmed"
+    },
+    {
+     "id": "no",
+     "label": "No / not sure \u2014 hold and hand over to the supervisor"
+    }
+   ],
+   "context": {
+    "precondition": "supernatant_clear",
+    "step": "aspirate_supernatant",
+    "step_index": 24
+   },
+   "status": "pending",
+   "frame_t": 224.0,
+   "blocking": false,
+   "belief": {
+    "map": 24,
+    "top": [
+     [
+      24,
+      1.0
+     ],
+     [
+      25,
+      0.0
+     ],
+     [
+      26,
+      0.0
+     ]
+    ],
+    "entropy": 0.001
+   }
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|25|244.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 244.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'add sterile water'?",
+   "options": [
+    {
+     "id": "s25",
+     "label": "On add sterile water",
+     "canon_index": 25
+    },
+    {
+     "id": "s24",
+     "label": "On aspirate supernatant (#4 of 4)",
+     "canon_index": 24
+    },
+    {
+     "id": "s26",
+     "label": "On pipetting (#6 of 6)",
+     "canon_index": 26
+    }
+   ],
+   "context": {
+    "cue_index": 25,
+    "p_reached": 0.526
+   },
+   "status": "answered",
+   "frame_t": 244.0,
+   "blocking": true,
+   "belief": {
+    "map": 25,
+    "top": [
+     [
+      25,
+      0.512
+     ],
+     [
+      24,
+      0.474
+     ],
+     [
+      26,
+      0.011
+     ]
+    ],
+    "entropy": 0.762
+   },
+   "answer": "s25",
+   "answered_by": "oracle",
+   "answer_t": 247.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|26|253.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 253.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#6 of 6)'?",
+   "options": [
+    {
+     "id": "s26",
+     "label": "On pipetting (#6 of 6)",
+     "canon_index": 26
+    },
+    {
+     "id": "s25",
+     "label": "On add sterile water",
+     "canon_index": 25
+    },
+    {
+     "id": "s27",
+     "label": "On vortex (#5 of 5)",
+     "canon_index": 27
+    }
+   ],
+   "context": {
+    "cue_index": 26,
+    "p_reached": 0.602
+   },
+   "status": "answered",
+   "frame_t": 253.0,
+   "blocking": true,
+   "belief": {
+    "map": 26,
+    "top": [
+     [
+      26,
+      0.601
+     ],
+     [
+      25,
+      0.398
+     ],
+     [
+      27,
+      0.002
+     ]
+    ],
+    "entropy": 0.683
+   },
+   "answer": "s26",
+   "answered_by": "oracle",
+   "answer_t": 256.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|step_identity|28|272.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 272.0,
+   "kind": "step_identity",
+   "text": "It looks like you moved on to 'place in magnetic rack (#5 of 5)'. Did you do 'spindown (#5 of 5)' first?",
+   "options": [
+    {
+     "id": "ahead_done",
+     "label": "Doing place in magnetic rack (#5 of 5) \u2014 spindown (#5 of 5) already done",
+     "canon_index": 29,
+     "skipped": false
+    },
+    {
+     "id": "ahead_skipped",
+     "label": "Doing place in magnetic rack (#5 of 5) \u2014 skipped spindown (#5 of 5)",
+     "canon_index": 29,
+     "skipped": true
+    },
+    {
+     "id": "s27",
+     "label": "On vortex (#5 of 5)",
+     "canon_index": 27
+    },
+    {
+     "id": "s28",
+     "label": "On spindown (#5 of 5)",
+     "canon_index": 28
+    }
+   ],
+   "context": {
+    "p_skip": 0.251,
+    "p_reached": 0.502
+   },
+   "status": "answered",
+   "frame_t": 272.0,
+   "blocking": true,
+   "belief": {
+    "map": 27,
+    "top": [
+     [
+      27,
+      0.498
+     ],
+     [
+      28,
+      0.366
+     ],
+     [
+      29,
+      0.127
+     ]
+    ],
+    "entropy": 1.02
+   },
+   "answer": "s27",
+   "answered_by": "oracle",
+   "answer_t": 275.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|29|282.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 282.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'place in magnetic rack (#5 of 5)'?",
+   "options": [
+    {
+     "id": "s29",
+     "label": "On place in magnetic rack (#5 of 5)",
+     "canon_index": 29
+    },
+    {
+     "id": "s28",
+     "label": "On spindown (#5 of 5)",
+     "canon_index": 28
+    },
+    {
+     "id": "s30",
+     "label": "On transfer supernatant to empty tube",
+     "canon_index": 30
+    }
+   ],
+   "context": {
+    "cue_index": 29,
+    "p_reached": 0.705
+   },
+   "status": "answered",
+   "frame_t": 282.0,
+   "blocking": true,
+   "belief": {
+    "map": 29,
+    "top": [
+     [
+      29,
+      0.541
+     ],
+     [
+      28,
+      0.295
+     ],
+     [
+      30,
+      0.164
+     ]
+    ],
+    "entropy": 0.989
+   },
+   "answer": "s29",
+   "answered_by": "oracle",
+   "answer_t": 285.0
+  },
+  {
+   "qid": "P03_04_02|agent_ask|confirm_cue|30|285.0",
+   "trial": "P03_04_02",
+   "condition": "agent_ask",
+   "t": 285.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'transfer supernatant to empty tube'?",
+   "options": [
+    {
+     "id": "s30",
+     "label": "On transfer supernatant to empty tube",
+     "canon_index": 30
+    },
+    {
+     "id": "s29",
+     "label": "On place in magnetic rack (#5 of 5)",
+     "canon_index": 29
+    }
+   ],
+   "context": {
+    "cue_index": 30,
+    "p_reached": 0.654
+   },
+   "status": "answered",
+   "frame_t": 285.0,
+   "blocking": true,
+   "belief": {
+    "map": 30,
+    "top": [
+     [
+      30,
+      0.654
+     ],
+     [
+      29,
+      0.346
+     ],
+     [
+      0,
+      0.0
+     ]
+    ],
+    "entropy": 0.645
+   },
+   "answer": "s30",
+   "answered_by": "oracle",
+   "answer_t": 288.0
+  }
+ ],
+ "metrics": {
+  "n_gt": 31,
+  "n_cues": 30,
+  "hits": 25,
+  "recall": 0.806,
+  "precision": 0.833,
+  "timing_recall": 0.806,
+  "useless_cues": 5,
+  "useless_per_min": 0.97,
+  "interruptions": 48,
+  "extra_utterances": 18,
+  "non_hit_interruptions": 23,
+  "mean_delay": 2.1,
+  "by_kind": {
+   "next_step": {
+    "n": 29,
+    "hit": 23
+   },
+   "deviation": {
+    "n": 1,
+    "hit": 1
+   },
+   "done": {
+    "n": 1,
+    "hit": 1
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 1.0,
+    "delay": 0.0
+   },
+   {
+    "gt": 1,
+    "hit": false,
+    "nearest_same_step_cue_t": 12.0
+   },
+   {
+    "gt": 2,
+    "hit": true,
+    "cue_t": 29.0,
+    "delay": 3.09
+   },
+   {
+    "gt": 3,
+    "hit": true,
+    "cue_t": 32.0,
+    "delay": 0.92
+   },
+   {
+    "gt": 4,
+    "hit": true,
+    "cue_t": 38.0,
+    "delay": 2.99
+   },
+   {
+    "gt": 5,
+    "hit": true,
+    "cue_t": 41.0,
+    "delay": 1.87
+   },
+   {
+    "gt": 6,
+    "hit": false,
+    "nearest_same_step_cue_t": 60.0
+   },
+   {
+    "gt": 7,
+    "hit": true,
+    "cue_t": 78.0,
+    "delay": 0.45
+   },
+   {
+    "gt": 8,
+    "hit": false,
+    "nearest_same_step_cue_t": 100.0
+   },
+   {
+    "gt": 9,
+    "hit": true,
+    "cue_t": 100.0,
+    "delay": 0.94
+   },
+   {
+    "gt": 10,
+    "hit": false,
+    "nearest_same_step_cue_t": 162.0
+   },
+   {
+    "gt": 11,
+    "hit": true,
+    "cue_t": 110.0,
+    "delay": 3.59
+   },
+   {
+    "gt": 12,
+    "hit": true,
+    "cue_t": 126.0,
+    "delay": 1.6
+   },
+   {
+    "gt": 13,
+    "hit": false,
+    "nearest_same_step_cue_t": 143.0
+   },
+   {
+    "gt": 14,
+    "hit": true,
+    "cue_t": 152.0,
+    "delay": 1.47
+   },
+   {
+    "gt": 15,
+    "hit": true,
+    "cue_t": 155.0,
+    "delay": 0.74
+   },
+   {
+    "gt": 16,
+    "hit": true,
+    "cue_t": 162.0,
+    "delay": 2.57
+   },
+   {
+    "gt": 17,
+    "hit": true,
+    "cue_t": 165.0,
+    "delay": 1.86
+   },
+   {
+    "gt": 18,
+    "hit": true,
+    "cue_t": 182.0,
+    "delay": 4.99
+   },
+   {
+    "gt": 19,
+    "hit": true,
+    "cue_t": 190.0,
+    "delay": 2.78
+   },
+   {
+    "gt": 20,
+    "hit": true,
+    "cue_t": 207.0,
+    "delay": 2.06
+   },
+   {
+    "gt": 21,
+    "hit": true,
+    "cue_t": 210.0,
+    "delay": 0.2
+   },
+   {
+    "gt": 22,
+    "hit": true,
+    "cue_t": 218.0,
+    "delay": 3.05
+   },
+   {
+    "gt": 23,
+    "hit": true,
+    "cue_t": 221.0,
+    "delay": 2.75
+   },
+   {
+    "gt": 24,
+    "hit": true,
+    "cue_t": 244.0,
+    "delay": 4.76
+   },
+   {
+    "gt": 25,
+    "hit": true,
+    "cue_t": 253.0,
+    "delay": 0.5
+   },
+   {
+    "gt": 26,
+    "hit": false,
+    "nearest_same_step_cue_t": 267.0
+   },
+   {
+    "gt": 27,
+    "hit": true,
+    "cue_t": 275.0,
+    "delay": 1.91
+   },
+   {
+    "gt": 28,
+    "hit": true,
+    "cue_t": 282.0,
+    "delay": 4.77
+   },
+   {
+    "gt": 29,
+    "hit": true,
+    "cue_t": 285.0,
+    "delay": 1.92
+   },
+   {
+    "gt": 30,
+    "hit": true,
+    "cue_t": 306.0,
+    "delay": 0.81
+   }
+  ],
+  "questions": 33,
+  "questions_by_kind": {
+   "confirm_cue": 25,
+   "precondition": 5,
+   "step_identity": 3
+  },
+  "questions_pending": 5
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "add_magnetic_beads",
+   "text": "Resuspend the bead stock and add beads into the sample tube. Keep the beads from settling.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 13.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the beads by slow pipetting until the suspension looks uniform, keeping the tip under the liquid.",
+   "best_time_sec": 13.55,
+   "window_start_sec": 13.55,
+   "window_end_sec": 18.55,
+   "nominal_end_sec": 18.55
+  },
+  {
+   "time_sec": 25.91,
+   "kind": "deviation",
+   "step": "vortex",
+   "text": "The protocol requires pipetting, but you're vortexing. Ensure the cap is fully closed and do a short vortex without leaking.",
+   "best_time_sec": 25.91,
+   "window_start_sec": 25.91,
+   "window_end_sec": 30.91,
+   "nominal_end_sec": 30.91
+  },
+  {
+   "time_sec": 31.08,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close the tube, balance the rotor, and start the brief spin to collect liquid off the cap.",
+   "best_time_sec": 31.08,
+   "window_start_sec": 31.08,
+   "window_end_sec": 35.01,
+   "nominal_end_sec": 36.08
+  },
+  {
+   "time_sec": 35.01,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 35.01,
+   "window_start_sec": 35.01,
+   "window_end_sec": 39.13,
+   "nominal_end_sec": 40.01
+  },
+  {
+   "time_sec": 39.13,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait until the rotor stops. Aspirate the supernatant carefully, leaving any pellet behind.",
+   "best_time_sec": 39.13,
+   "window_start_sec": 39.13,
+   "window_end_sec": 44.13,
+   "nominal_end_sec": 44.13
+  },
+  {
+   "time_sec": 53.8,
+   "kind": "next_step",
+   "step": "add_wash_buffer",
+   "text": "Add wash buffer directly to the beads using a fresh tip.",
+   "best_time_sec": 53.8,
+   "window_start_sec": 53.8,
+   "window_end_sec": 58.8,
+   "nominal_end_sec": 58.8
+  },
+  {
+   "time_sec": 77.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the wash buffer by slow pipetting until it looks uniform.",
+   "best_time_sec": 77.55,
+   "window_start_sec": 77.55,
+   "window_end_sec": 82.55,
+   "nominal_end_sec": 82.55
+  },
+  {
+   "time_sec": 95.24,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly, making sure the cap is tightly closed.",
+   "best_time_sec": 95.24,
+   "window_start_sec": 95.24,
+   "window_end_sec": 99.06,
+   "nominal_end_sec": 100.24
+  },
+  {
+   "time_sec": 99.06,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap.",
+   "best_time_sec": 99.06,
+   "window_start_sec": 99.06,
+   "window_end_sec": 104.06,
+   "nominal_end_sec": 104.06
+  },
+  {
+   "time_sec": 104.25,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube in the magnetic rack and wait for the supernatant to clear.",
+   "best_time_sec": 104.25,
+   "window_start_sec": 104.25,
+   "window_end_sec": 106.41,
+   "nominal_end_sec": 109.25
+  },
+  {
+   "time_sec": 106.41,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 106.41,
+   "window_start_sec": 106.41,
+   "window_end_sec": 111.41,
+   "nominal_end_sec": 111.41
+  },
+  {
+   "time_sec": 124.4,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Pipette 70% ethanol onto the membrane in the column. Keep it away from heat sources.",
+   "best_time_sec": 124.4,
+   "window_start_sec": 124.4,
+   "window_end_sec": 129.4,
+   "nominal_end_sec": 129.4
+  },
+  {
+   "time_sec": 136.36,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol slowly with the pipette tip under the liquid to avoid aerosols.",
+   "best_time_sec": 136.36,
+   "window_start_sec": 136.36,
+   "window_end_sec": 141.36,
+   "nominal_end_sec": 141.36
+  },
+  {
+   "time_sec": 150.53,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 150.53,
+   "window_start_sec": 150.53,
+   "window_end_sec": 154.26,
+   "nominal_end_sec": 155.53
+  },
+  {
+   "time_sec": 154.26,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube in the centrifuge to collect any liquid off the cap.",
+   "best_time_sec": 154.26,
+   "window_start_sec": 154.26,
+   "window_end_sec": 159.26,
+   "nominal_end_sec": 159.26
+  },
+  {
+   "time_sec": 159.43,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 159.43,
+   "window_start_sec": 159.43,
+   "window_end_sec": 163.14,
+   "nominal_end_sec": 164.43
+  },
+  {
+   "time_sec": 163.14,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving any pellet or debris behind.",
+   "best_time_sec": 163.14,
+   "window_start_sec": 163.14,
+   "window_end_sec": 168.14,
+   "nominal_end_sec": 168.14
+  },
+  {
+   "time_sec": 177.01,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Add 70% ethanol using a fresh tip, keeping it away from heat sources.",
+   "best_time_sec": 177.01,
+   "window_start_sec": 177.01,
+   "window_end_sec": 182.01,
+   "nominal_end_sec": 182.01
+  },
+  {
+   "time_sec": 187.22,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol by slow pipetting until the suspension looks uniform.",
+   "best_time_sec": 187.22,
+   "window_start_sec": 187.22,
+   "window_end_sec": 192.22,
+   "nominal_end_sec": 192.22
+  },
+  {
+   "time_sec": 204.94,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly. Make sure the cap is tightly closed.",
+   "best_time_sec": 204.94,
+   "window_start_sec": 204.94,
+   "window_end_sec": 209.8,
+   "nominal_end_sec": 209.94
+  },
+  {
+   "time_sec": 209.8,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap. Balance the rotor properly.",
+   "best_time_sec": 209.8,
+   "window_start_sec": 209.8,
+   "window_end_sec": 214.8,
+   "nominal_end_sec": 214.8
+  },
+  {
+   "time_sec": 214.95,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube on the magnetic rack and wait for the supernatant to clear completely.",
+   "best_time_sec": 214.95,
+   "window_start_sec": 214.95,
+   "window_end_sec": 218.25,
+   "nominal_end_sec": 219.95
+  },
+  {
+   "time_sec": 218.25,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 218.25,
+   "window_start_sec": 218.25,
+   "window_end_sec": 223.25,
+   "nominal_end_sec": 223.25
+  },
+  {
+   "time_sec": 239.24,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "text": "Add sterile water to the cleared beads for the elution.",
+   "best_time_sec": 239.24,
+   "window_start_sec": 239.24,
+   "window_end_sec": 244.24,
+   "nominal_end_sec": 244.24
+  },
+  {
+   "time_sec": 252.5,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the water slowly by pipetting under the liquid to avoid aerosols.",
+   "best_time_sec": 252.5,
+   "window_start_sec": 252.5,
+   "window_end_sec": 257.5,
+   "nominal_end_sec": 257.5
+  },
+  {
+   "time_sec": 267.12,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 267.12,
+   "window_start_sec": 267.12,
+   "window_end_sec": 272.12,
+   "nominal_end_sec": 272.12
+  },
+  {
+   "time_sec": 273.09,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube to collect any liquid off the cap.",
+   "best_time_sec": 273.09,
+   "window_start_sec": 273.09,
+   "window_end_sec": 277.23,
+   "nominal_end_sec": 278.09
+  },
+  {
+   "time_sec": 277.23,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 277.23,
+   "window_start_sec": 277.23,
+   "window_end_sec": 282.23,
+   "nominal_end_sec": 282.23
+  },
+  {
+   "time_sec": 283.08,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Transfer the clear supernatant to a new labeled tube, leaving the bead pellet behind.",
+   "best_time_sec": 283.08,
+   "window_start_sec": 283.08,
+   "window_end_sec": 288.08,
+   "nominal_end_sec": 288.08
+  },
+  {
+   "time_sec": 305.19,
+   "kind": "done",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Keep the clear supernatant containing the nucleic acid in the new tube.",
+   "best_time_sec": 305.19,
+   "window_start_sec": 305.19,
+   "window_end_sec": 310.19,
+   "nominal_end_sec": 310.19
+  }
+ ]
+}

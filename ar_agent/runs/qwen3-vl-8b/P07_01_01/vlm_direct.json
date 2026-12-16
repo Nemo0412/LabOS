@@ -1,0 +1,312 @@
+{
+ "trial": "P07_01_01",
+ "condition": "vlm_direct",
+ "condition_desc": "VLM decides directly from video + SOP (no evidence state, questions not answered)",
+ "protocol": {
+  "id": 1,
+  "name": "Cell lysate collection (single PBS wash)",
+  "steps": [
+   "remove_culture_medium",
+   "add_pbs",
+   "shake_plate",
+   "aspirate_pbs",
+   "add_cell_lystate",
+   "shake_plate",
+   "transfer_cell_lystate_to_tube",
+   "spindown",
+   "aspirate_supernatant"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step": "remove_culture_medium",
+   "step_number": 1,
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Do not scrape the monolayer. Discard that tip; it is now contaminated with medium.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 2.0,
+   "kind": "next_step",
+   "step": "add_pbs",
+   "step_number": 2,
+   "text": "add_pbs \u2014 Dispense PBS down the wall of the well, not onto the cells. Use a fresh tip. Say which wash this is (first or second) from the step index.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 3.0,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "step_number": 3,
+   "text": "shake_plate",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 4.0,
+   "kind": "next_step",
+   "step": "aspirate_pbs",
+   "step_number": 4,
+   "text": "aspirate_pbs",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 5.0,
+   "kind": "next_step",
+   "step": "add_cell_lystate",
+   "step_number": 5,
+   "text": "add_cell_lystate",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 6.0,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "step_number": 6,
+   "text": "shake_plate",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 7.0,
+   "kind": "next_step",
+   "step": "transfer_cell_lystate_to_tube",
+   "step_number": 7,
+   "text": "transfer_cell_lystate_to_tube",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 8.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 8,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 9.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 9,
+   "text": "step 9: aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  },
+  {
+   "t": 10.0,
+   "kind": "done",
+   "step": "aspirate_supernatant",
+   "step_number": 9,
+   "text": "You have completed the protocol. The cell lysate is now collected and ready for use.",
+   "trigger": "vlm-direct",
+   "evidence": null,
+   "hit": false
+  }
+ ],
+ "questions": [],
+ "metrics": {
+  "n_gt": 10,
+  "n_cues": 10,
+  "hits": 1,
+  "recall": 0.1,
+  "precision": 0.1,
+  "timing_recall": 0.1,
+  "useless_cues": 9,
+  "useless_per_min": 3.88,
+  "interruptions": 10,
+  "non_hit_interruptions": 9,
+  "mean_delay": 0.0,
+  "by_kind": {
+   "next_step": {
+    "n": 9,
+    "hit": 1
+   },
+   "deviation": {
+    "n": 0,
+    "hit": 0
+   },
+   "done": {
+    "n": 1,
+    "hit": 0
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 1.0,
+    "delay": 0.0
+   },
+   {
+    "gt": 1,
+    "hit": false,
+    "nearest_same_step_cue_t": 2.0
+   },
+   {
+    "gt": 2,
+    "hit": false,
+    "nearest_same_step_cue_t": 6.0
+   },
+   {
+    "gt": 3,
+    "hit": false,
+    "nearest_same_step_cue_t": 4.0
+   },
+   {
+    "gt": 4,
+    "hit": false,
+    "nearest_same_step_cue_t": 5.0
+   },
+   {
+    "gt": 5,
+    "hit": false,
+    "nearest_same_step_cue_t": 6.0
+   },
+   {
+    "gt": 6,
+    "hit": false,
+    "nearest_same_step_cue_t": 7.0
+   },
+   {
+    "gt": 7,
+    "hit": false,
+    "nearest_same_step_cue_t": 8.0
+   },
+   {
+    "gt": 8,
+    "hit": false,
+    "nearest_same_step_cue_t": 9.0
+   },
+   {
+    "gt": 9,
+    "hit": false,
+    "nearest_same_step_cue_t": 10.0
+   }
+  ],
+  "questions": 0,
+  "questions_by_kind": {},
+  "questions_pending": 0
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "remove_culture_medium",
+   "text": "Tilt the plate and aspirate the spent medium from the side of the well. Discard that tip.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 14.99,
+   "kind": "next_step",
+   "step": "add_pbs",
+   "text": "Dispense PBS down the wall of the well using a fresh tip. This is the first wash.",
+   "best_time_sec": 14.99,
+   "window_start_sec": 14.99,
+   "window_end_sec": 19.99,
+   "nominal_end_sec": 19.99
+  },
+  {
+   "time_sec": 30.98,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Rock the closed plate gently so the PBS covers the monolayer without splashing.",
+   "best_time_sec": 30.98,
+   "window_start_sec": 30.98,
+   "window_end_sec": 35.98,
+   "nominal_end_sec": 35.98
+  },
+  {
+   "time_sec": 37.66,
+   "kind": "next_step",
+   "step": "aspirate_pbs",
+   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip.",
+   "best_time_sec": 37.66,
+   "window_start_sec": 37.66,
+   "window_end_sec": 42.66,
+   "nominal_end_sec": 42.66
+  },
+  {
+   "time_sec": 52.38,
+   "kind": "next_step",
+   "step": "add_cell_lystate",
+   "text": "Add cell lystate to cover the monolayer using a fresh tip.",
+   "best_time_sec": 52.38,
+   "window_start_sec": 52.38,
+   "window_end_sec": 57.38,
+   "nominal_end_sec": 57.38
+  },
+  {
+   "time_sec": 71.74,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Gently rock the closed plate to spread the lystate without splashing.",
+   "best_time_sec": 71.74,
+   "window_start_sec": 71.74,
+   "window_end_sec": 76.74,
+   "nominal_end_sec": 76.74
+  },
+  {
+   "time_sec": 81.03,
+   "kind": "next_step",
+   "step": "transfer_cell_lystate_to_tube",
+   "text": "Transfer all the lysate into a labeled microtube, leaving no residue in the well.",
+   "best_time_sec": 81.03,
+   "window_start_sec": 81.03,
+   "window_end_sec": 86.03,
+   "nominal_end_sec": 86.03
+  },
+  {
+   "time_sec": 106.37,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close and balance the microtube in the centrifuge, then start the spin.",
+   "best_time_sec": 106.37,
+   "window_start_sec": 106.37,
+   "window_end_sec": 111.37,
+   "nominal_end_sec": 111.37
+  },
+  {
+   "time_sec": 116.42,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait for the rotor to stop completely. Carefully aspirate the supernatant without disturbing the pellet.",
+   "best_time_sec": 116.42,
+   "window_start_sec": 116.42,
+   "window_end_sec": 121.42,
+   "nominal_end_sec": 121.42
+  },
+  {
+   "time_sec": 134.02,
+   "kind": "done",
+   "step": "aspirate_supernatant",
+   "text": "Cap and label the lysate tube containing your collected sample, and keep it cold.",
+   "best_time_sec": 134.02,
+   "window_start_sec": 134.02,
+   "window_end_sec": 139.02,
+   "nominal_end_sec": 139.02
+  }
+ ]
+}

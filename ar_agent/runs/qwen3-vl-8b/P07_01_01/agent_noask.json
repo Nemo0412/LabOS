@@ -1,0 +1,747 @@
+{
+ "trial": "P07_01_01",
+ "condition": "agent_noask",
+ "condition_desc": "Evidence-state agent, never asks: acts on the best visual guess",
+ "protocol": {
+  "id": 1,
+  "name": "Cell lysate collection (single PBS wash)",
+  "steps": [
+   "remove_culture_medium",
+   "add_pbs",
+   "shake_plate",
+   "aspirate_pbs",
+   "add_cell_lystate",
+   "shake_plate",
+   "transfer_cell_lystate_to_tube",
+   "spindown",
+   "aspirate_supernatant"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step_index": 0,
+   "step": "remove_culture_medium",
+   "label": "remove culture medium",
+   "trigger": "session start (SOP step 1)",
+   "evidence": {
+    "t": 1.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=1.0s, hands are moving toward the cell-culture plate on the table, indicating the start of an action.",
+    "unclear": []
+   },
+   "technique": "Tilt the plate and aspirate spent medium from the side of the well. Do not scrape the monolayer. Discard that tip; it is now contaminated with medium.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "belief": {
+    "map": 0,
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard the tip immediately after use.",
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 21.0,
+   "kind": "next_step",
+   "step_index": 1,
+   "step": "add_pbs",
+   "label": "add pbs",
+   "trigger": "P(reached add_pbs)=0.67",
+   "evidence": {
+    "t": 21.0,
+    "coarse": "pipette_at_plate",
+    "guess": "add_cell_lystate",
+    "text": "At t=21.0s, the pipette is positioned over a well in the cell-culture plate, and the microtube is held in the other hand, indicating the final dispensing of liquid into the plate.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Dispense PBS down the wall of the well, not onto the cells. Use a fresh tip. Say which wash this is (first or second) from the step index.",
+   "preconditions": {},
+   "p_reached": 0.67,
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.634
+     ],
+     [
+      0,
+      0.33
+     ],
+     [
+      3,
+      0.025
+     ]
+    ],
+    "entropy": 0.8
+   },
+   "text": "Dispense PBS down the wall of the well using a fresh tip. This is the first wash; proceed to incubate.",
+   "hit": false
+  },
+  {
+   "t": 30.0,
+   "kind": "next_step",
+   "step_index": 2,
+   "step": "shake_plate",
+   "label": "shake plate (#1 of 2)",
+   "trigger": "P(reached shake_plate)=0.80",
+   "evidence": {
+    "t": 30.0,
+    "coarse": "holding_plate",
+    "guess": "add_pbs",
+    "text": "At t=30.0s, both hands are holding the cell-culture plate, which has been recently pipetted into, indicating the action of adding PBS is finishing.",
+    "unclear": [
+     "which reagent is in the pipette"
+    ]
+   },
+   "technique": "Rock the closed plate gently so the liquid covers the monolayer. Do not swirl hard enough to splash or detach cells. If this shake follows lysis buffer, say it is to spread lysis buffer, not PBS.",
+   "preconditions": {},
+   "p_reached": 0.797,
+   "belief": {
+    "map": 2,
+    "top": [
+     [
+      2,
+      0.777
+     ],
+     [
+      1,
+      0.182
+     ],
+     [
+      0,
+      0.021
+     ]
+    ],
+    "entropy": 0.685
+   },
+   "text": "Shake plate 1: Gently rock the closed plate to spread the lysis buffer evenly without splashing or detaching cells.",
+   "hit": false
+  },
+  {
+   "t": 41.0,
+   "kind": "next_step",
+   "step_index": 3,
+   "step": "aspirate_pbs",
+   "label": "aspirate pbs",
+   "trigger": "P(reached aspirate_pbs)=0.86",
+   "evidence": {
+    "t": 41.0,
+    "coarse": "pipette_at_reagent",
+    "guess": "add_pbs",
+    "text": "At t=41.0s, the right hand holds a pipette poised above a blue reagent bottle, indicating the start of a reagent transfer.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "technique": "Aspirate PBS from the edge until the well is dry. Residual PBS dilutes the lysis buffer. Discard the tip.",
+   "preconditions": {},
+   "p_reached": 0.861,
+   "belief": {
+    "map": 3,
+    "top": [
+     [
+      3,
+      0.844
+     ],
+     [
+      2,
+      0.139
+     ],
+     [
+      4,
+      0.007
+     ]
+    ],
+    "entropy": 0.501
+   },
+   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip after each well.",
+   "hit": true,
+   "gt_index": 3
+  },
+  {
+   "t": 57.0,
+   "kind": "next_step",
+   "step_index": 4,
+   "step": "add_cell_lystate",
+   "label": "add cell lystate",
+   "trigger": "P(reached add_cell_lystate)=0.50",
+   "evidence": {
+    "t": 57.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=57.0s, the person's right hand is reaching toward the blue tube rack, while the left hand is resting on the table near the cell-culture plate; no pipette action is occurring.",
+    "unclear": []
+   },
+   "technique": "The dataset name 'cell lystate' means cell lysis buffer. Add enough to cover the monolayer, with a fresh tip. Do not return unused buffer to the stock.",
+   "preconditions": {},
+   "p_reached": 0.501,
+   "belief": {
+    "map": 3,
+    "top": [
+     [
+      3,
+      0.499
+     ],
+     [
+      4,
+      0.453
+     ],
+     [
+      5,
+      0.028
+     ]
+    ],
+    "entropy": 0.889
+   },
+   "text": "Add cell lystate to cover the monolayer using a fresh tip. Do not return unused buffer to the stock.",
+   "hit": true,
+   "gt_index": 4
+  },
+  {
+   "t": 72.0,
+   "kind": "next_step",
+   "step_index": 5,
+   "step": "shake_plate",
+   "label": "shake plate (#2 of 2)",
+   "trigger": "P(reached shake_plate)=0.83",
+   "evidence": {
+    "t": 72.0,
+    "coarse": "holding_plate",
+    "guess": "add_pbs",
+    "text": "At t=72.0s, both hands are holding the cell-culture plate, preparing to move or position it, with the pipette nearby.",
+    "unclear": [
+     "which reagent is in the yellow bottle",
+     "whether the pipette tip is fresh"
+    ]
+   },
+   "technique": "Rock the closed plate gently so the liquid covers the monolayer. Do not swirl hard enough to splash or detach cells. If this shake follows lysis buffer, say it is to spread lysis buffer, not PBS.",
+   "preconditions": {},
+   "p_reached": 0.831,
+   "belief": {
+    "map": 5,
+    "top": [
+     [
+      5,
+      0.821
+     ],
+     [
+      4,
+      0.167
+     ],
+     [
+      6,
+      0.01
+     ]
+    ],
+    "entropy": 0.523
+   },
+   "text": "Shake plate #2: Rock the closed plate gently to spread the lysis buffer evenly without splashing or detaching cells.",
+   "hit": true,
+   "gt_index": 5
+  },
+  {
+   "t": 82.0,
+   "kind": "next_step",
+   "step_index": 6,
+   "step": "transfer_cell_lystate_to_tube",
+   "label": "transfer cell lystate to tube",
+   "trigger": "P(reached transfer_cell_lystate_to_tube)=0.73",
+   "evidence": {
+    "t": 82.0,
+    "coarse": "pipette_at_plate",
+    "guess": "add_pbs",
+    "text": "At t=82.0s, the pipette tip is positioned over a well in the cell-culture plate, ready to dispense liquid.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ]
+   },
+   "technique": "Transfer the entire lysate into a labeled microcentrifuge tube. Tilt the plate and chase residual liquid; do not leave lysate in the well.",
+   "preconditions": {},
+   "p_reached": 0.729,
+   "belief": {
+    "map": 6,
+    "top": [
+     [
+      6,
+      0.729
+     ],
+     [
+      5,
+      0.271
+     ],
+     [
+      7,
+      0.001
+     ]
+    ],
+    "entropy": 0.589
+   },
+   "text": "Transfer the entire lysate into the labeled tube. Tilt the plate to chase all liquid\u2014don\u2019t leave any in the well.",
+   "hit": true,
+   "gt_index": 6
+  },
+  {
+   "t": 110.0,
+   "kind": "next_step",
+   "step_index": 7,
+   "step": "spindown",
+   "label": "spindown",
+   "trigger": "P(reached spindown)=0.98",
+   "evidence": {
+    "t": 110.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=110.0s, the gloved hand is pressing the lid of the centrifuge, which has a teal rotor, indicating the centrifuge is being closed after a spin.",
+    "unclear": []
+   },
+   "technique": "Close the tube, balance the rotor with a tube of equal volume opposite, close the centrifuge lid, then start. Do not open the lid until the rotor has stopped. This brief spin collects liquid off the cap.",
+   "preconditions": {
+    "cap_closed": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Tube / strip caps are fully closed"
+    },
+    "rotor_balanced": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor is balanced with a tube of equal volume opposite"
+    }
+   },
+   "p_reached": 0.985,
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      0.983
+     ],
+     [
+      6,
+      0.015
+     ],
+     [
+      8,
+      0.002
+     ]
+    ],
+    "entropy": 0.091
+   },
+   "text": "Close the tube cap, balance rotor with equal volume opposite, then start the centrifuge.",
+   "hit": true,
+   "gt_index": 7
+  },
+  {
+   "t": 112.0,
+   "kind": "precondition",
+   "step_index": 7,
+   "step": "spindown",
+   "label": "spindown",
+   "trigger": "cap_closed unknown (not asked)",
+   "evidence": {
+    "t": 112.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=112.0s, the gloved hand is pressing down on the lid of the centrifuge, which is already closed and appears to be running, indicating the action is finishing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "precondition": "cap_closed",
+   "status": "unknown",
+   "source": "none",
+   "silent": true,
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      1.0
+     ],
+     [
+      8,
+      0.0
+     ],
+     [
+      6,
+      0.0
+     ]
+    ],
+    "entropy": 0.003
+   }
+  },
+  {
+   "t": 112.0,
+   "kind": "precondition",
+   "step_index": 7,
+   "step": "spindown",
+   "label": "spindown",
+   "trigger": "rotor_balanced unknown (not asked)",
+   "evidence": {
+    "t": 112.0,
+    "coarse": "centrifuge",
+    "guess": "spindown",
+    "text": "At t=112.0s, the gloved hand is pressing down on the lid of the centrifuge, which is already closed and appears to be running, indicating the action is finishing.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "precondition": "rotor_balanced",
+   "status": "unknown",
+   "source": "none",
+   "silent": true,
+   "belief": {
+    "map": 7,
+    "top": [
+     [
+      7,
+      1.0
+     ],
+     [
+      8,
+      0.0
+     ],
+     [
+      6,
+      0.0
+     ]
+    ],
+    "entropy": 0.003
+   }
+  },
+  {
+   "t": 117.0,
+   "kind": "next_step",
+   "step_index": 8,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant",
+   "trigger": "P(reached aspirate_supernatant)=0.68",
+   "evidence": {
+    "t": 117.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=117.0s, the person is holding the yellow box with Chinese characters, having just removed it from the table, while the cell-culture plate and microtube rack remain on the table.",
+    "unclear": []
+   },
+   "technique": "Wait until the rotor has stopped. Take the supernatant and leave any pellet or debris undisturbed. For the final lysate step, this tube is the collected sample.",
+   "preconditions": {
+    "rotor_stopped": {
+     "status": "unknown",
+     "source": "sop",
+     "text": "Centrifuge rotor has fully stopped before the lid is opened"
+    }
+   },
+   "p_reached": 0.684,
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      0.684
+     ],
+     [
+      7,
+      0.316
+     ],
+     [
+      6,
+      0.0
+     ]
+    ],
+    "entropy": 0.624
+   },
+   "text": "Aspirate supernatant. Wait until rotor has fully stopped before opening lid.",
+   "hit": true,
+   "gt_index": 8
+  },
+  {
+   "t": 119.0,
+   "kind": "precondition",
+   "step_index": 8,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant",
+   "trigger": "rotor_stopped unknown (not asked)",
+   "evidence": {
+    "t": 119.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=119.0s, the person is holding a small tube with both hands, not performing any pipetting or other protocol action.",
+    "unclear": []
+   },
+   "precondition": "rotor_stopped",
+   "status": "unknown",
+   "source": "none",
+   "silent": true,
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      0.92
+     ],
+     [
+      7,
+      0.08
+     ],
+     [
+      6,
+      0.0
+     ]
+    ],
+    "entropy": 0.278
+   }
+  },
+  {
+   "t": 135.03,
+   "kind": "done",
+   "step_index": 8,
+   "step": "aspirate_supernatant",
+   "label": "aspirate supernatant",
+   "trigger": "end of recording",
+   "evidence": {
+    "t": 135.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=135.0s, the person's hands are clasped together on the table, not interacting with any objects.",
+    "unclear": []
+   },
+   "text_hint": "Cap and label the lysate tube and keep it cold. The collected sample is the liquid in that tube.",
+   "belief": {
+    "map": 8,
+    "top": [
+     [
+      8,
+      1.0
+     ],
+     [
+      7,
+      0.0
+     ],
+     [
+      6,
+      0.0
+     ]
+    ],
+    "entropy": 0.0
+   },
+   "text": "Cap and label the lysate tube. Keep it cold.",
+   "hit": true,
+   "gt_index": 9
+  }
+ ],
+ "questions": [],
+ "metrics": {
+  "n_gt": 10,
+  "n_cues": 10,
+  "hits": 8,
+  "recall": 0.8,
+  "precision": 0.8,
+  "timing_recall": 0.8,
+  "useless_cues": 2,
+  "useless_per_min": 0.86,
+  "interruptions": 10,
+  "non_hit_interruptions": 2,
+  "mean_delay": 1.8,
+  "by_kind": {
+   "next_step": {
+    "n": 9,
+    "hit": 7
+   },
+   "deviation": {
+    "n": 0,
+    "hit": 0
+   },
+   "done": {
+    "n": 1,
+    "hit": 1
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 1.0,
+    "delay": 0.0
+   },
+   {
+    "gt": 1,
+    "hit": false,
+    "nearest_same_step_cue_t": 21.0
+   },
+   {
+    "gt": 2,
+    "hit": false,
+    "nearest_same_step_cue_t": 30.0
+   },
+   {
+    "gt": 3,
+    "hit": true,
+    "cue_t": 41.0,
+    "delay": 3.34
+   },
+   {
+    "gt": 4,
+    "hit": true,
+    "cue_t": 57.0,
+    "delay": 4.62
+   },
+   {
+    "gt": 5,
+    "hit": true,
+    "cue_t": 72.0,
+    "delay": 0.26
+   },
+   {
+    "gt": 6,
+    "hit": true,
+    "cue_t": 82.0,
+    "delay": 0.97
+   },
+   {
+    "gt": 7,
+    "hit": true,
+    "cue_t": 110.0,
+    "delay": 3.63
+   },
+   {
+    "gt": 8,
+    "hit": true,
+    "cue_t": 117.0,
+    "delay": 0.58
+   },
+   {
+    "gt": 9,
+    "hit": true,
+    "cue_t": 135.03,
+    "delay": 1.01
+   }
+  ],
+  "questions": 0,
+  "questions_by_kind": {},
+  "questions_pending": 0
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "remove_culture_medium",
+   "text": "Tilt the plate and aspirate the spent medium from the side of the well. Discard that tip.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 14.99,
+   "kind": "next_step",
+   "step": "add_pbs",
+   "text": "Dispense PBS down the wall of the well using a fresh tip. This is the first wash.",
+   "best_time_sec": 14.99,
+   "window_start_sec": 14.99,
+   "window_end_sec": 19.99,
+   "nominal_end_sec": 19.99
+  },
+  {
+   "time_sec": 30.98,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Rock the closed plate gently so the PBS covers the monolayer without splashing.",
+   "best_time_sec": 30.98,
+   "window_start_sec": 30.98,
+   "window_end_sec": 35.98,
+   "nominal_end_sec": 35.98
+  },
+  {
+   "time_sec": 37.66,
+   "kind": "next_step",
+   "step": "aspirate_pbs",
+   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip.",
+   "best_time_sec": 37.66,
+   "window_start_sec": 37.66,
+   "window_end_sec": 42.66,
+   "nominal_end_sec": 42.66
+  },
+  {
+   "time_sec": 52.38,
+   "kind": "next_step",
+   "step": "add_cell_lystate",
+   "text": "Add cell lystate to cover the monolayer using a fresh tip.",
+   "best_time_sec": 52.38,
+   "window_start_sec": 52.38,
+   "window_end_sec": 57.38,
+   "nominal_end_sec": 57.38
+  },
+  {
+   "time_sec": 71.74,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Gently rock the closed plate to spread the lystate without splashing.",
+   "best_time_sec": 71.74,
+   "window_start_sec": 71.74,
+   "window_end_sec": 76.74,
+   "nominal_end_sec": 76.74
+  },
+  {
+   "time_sec": 81.03,
+   "kind": "next_step",
+   "step": "transfer_cell_lystate_to_tube",
+   "text": "Transfer all the lysate into a labeled microtube, leaving no residue in the well.",
+   "best_time_sec": 81.03,
+   "window_start_sec": 81.03,
+   "window_end_sec": 86.03,
+   "nominal_end_sec": 86.03
+  },
+  {
+   "time_sec": 106.37,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close and balance the microtube in the centrifuge, then start the spin.",
+   "best_time_sec": 106.37,
+   "window_start_sec": 106.37,
+   "window_end_sec": 111.37,
+   "nominal_end_sec": 111.37
+  },
+  {
+   "time_sec": 116.42,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait for the rotor to stop completely. Carefully aspirate the supernatant without disturbing the pellet.",
+   "best_time_sec": 116.42,
+   "window_start_sec": 116.42,
+   "window_end_sec": 121.42,
+   "nominal_end_sec": 121.42
+  },
+  {
+   "time_sec": 134.02,
+   "kind": "done",
+   "step": "aspirate_supernatant",
+   "text": "Cap and label the lysate tube containing your collected sample, and keep it cold.",
+   "best_time_sec": 134.02,
+   "window_start_sec": 134.02,
+   "window_end_sec": 139.02,
+   "nominal_end_sec": 139.02
+  }
+ ]
+}

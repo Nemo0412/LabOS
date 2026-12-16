@@ -1,0 +1,95 @@
+{
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step": "remove_culture_medium",
+   "step_number": 1,
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Do not scrape the monolayer. Discard that tip; it is now contaminated with medium.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 2.0,
+   "kind": "next_step",
+   "step": "add_pbs",
+   "step_number": 2,
+   "text": "add_pbs \u2014 Dispense PBS down the wall of the well, not onto the cells. Use a fresh tip. Say which wash this is (first or second) from the step index.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 3.0,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "step_number": 3,
+   "text": "shake_plate",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 4.0,
+   "kind": "next_step",
+   "step": "aspirate_pbs",
+   "step_number": 4,
+   "text": "aspirate_pbs",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 5.0,
+   "kind": "next_step",
+   "step": "add_cell_lystate",
+   "step_number": 5,
+   "text": "add_cell_lystate",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 6.0,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "step_number": 6,
+   "text": "shake_plate",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 7.0,
+   "kind": "next_step",
+   "step": "transfer_cell_lystate_to_tube",
+   "step_number": 7,
+   "text": "transfer_cell_lystate_to_tube",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 8.0,
+   "kind": "next_step",
+   "step": "spindown",
+   "step_number": 8,
+   "text": "spindown",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 9.0,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "step_number": 9,
+   "text": "step 9: aspirate_supernatant",
+   "trigger": "vlm-direct",
+   "evidence": null
+  },
+  {
+   "t": 10.0,
+   "kind": "done",
+   "step": "aspirate_supernatant",
+   "step_number": 9,
+   "text": "You have completed the protocol. The cell lysate is now collected and ready for use.",
+   "trigger": "vlm-direct",
+   "evidence": null
+  }
+ ],
+ "questions": []
+}
