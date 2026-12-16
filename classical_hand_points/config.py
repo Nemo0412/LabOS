@@ -40,3 +40,13 @@ def frames_path(vid: str) -> Path:
 
 def ref_path(vid: str) -> Path:
     return WORK / "ref" / f"{vid}.pkl"
+
+
+def objref_path(vid: str) -> Path:
+    """SAM 3 object masks near the SAM 3 hands (reference_objects.py)."""
+    return WORK / "objref" / f"{vid}.pkl"
+
+
+def carried_path(vid: str) -> Path:
+    """Carried-object reference per decided hand (reference_objects.py)."""
+    return WORK / "carried" / f"{vid}.pkl"

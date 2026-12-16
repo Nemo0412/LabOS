@@ -155,6 +155,7 @@ class HandPoints:
         hands = []
         for j in ids:
             h = self.hand(lab == j)
+            h["blob"] = lab == j                                                # hand pixels at the working size
             h["confidence"] = float(min(1.0, score[j] / max(1, st[j, 4]) / 4.0))
             h["side"] = "right" if h["u"][0] + (h["palm"][0] - 320) / 320 > 0 else "left"
             hands.append(h)
