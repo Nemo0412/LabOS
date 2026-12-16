@@ -62,7 +62,8 @@ def index():
 
 @app.get("/api/overview")
 def overview():
-    out = {"active_model": MODEL, "models": {}, "conditions": pipeline.CONDITIONS}
+    out = {"active_model": MODEL, "models": {}, "conditions": pipeline.CONDITIONS,
+           "experiment_conditions": pipeline.EXPERIMENT_CONDITIONS}
     for m in models():
         rows = []
         for tdir in sorted(p for p in (RUNS_ROOT / m).iterdir() if p.is_dir()):
@@ -73,7 +74,9 @@ def overview():
                     mt = {k: v for k, v in r["metrics"].items() if k != "per_gt"}
                     pending = sum(1 for q in r["questions"] if q.get("status") == "pending")
                     rows.append({"trial": tdir.name, "condition": cond, "protocol": r["protocol"]["name"],
-                                 "metrics": mt, "pending": pending, "views": r.get("views", ["ego"])})
+                                 "metrics": mt, "pending": pending, "views": r.get("views", ["ego"]),
+                                 "halted": r.get("halted"),
+                                 "n_answered": sum(1 for q in r["questions"] if q.get("status") == "answered")})
         if rows:
             out["models"][m] = rows
     with db() as c:
@@ -88,7 +91,7 @@ def run(model: str, trial: str, cond: str):
     for q in r["questions"]:
         q["web_answer"] = wa.get(q["qid"])
     r["model"] = model
-    r["editable"] = model == MODEL and cond == "agent_ask"
+    r["editable"] = model == MODEL and cond in ("agent_ask", "agent_interactive")
     return r
 
 
@@ -100,11 +103,12 @@ def questions(model: str | None = None):
     if not mdir.exists():
         return {"model": model, "questions": []}
     for tdir in sorted(p for p in mdir.iterdir() if p.is_dir()):
-        f = tdir / "agent_ask.json"
+      for cond in ("agent_interactive", "agent_ask"):
+        f = tdir / f"{cond}.json"
         if not f.exists():
             continue
         r = json.loads(f.read_text())
-        wa = web_answers(model, tdir.name, "agent_ask")
+        wa = web_answers(model, tdir.name, cond)
         for q in r["questions"]:
             q = dict(q)
             q["web_answer"] = wa.get(q["qid"])
@@ -144,6 +148,16 @@ def clear_answer(qid: str):
         c.execute("DELETE FROM answers WHERE qid=?", (qid,))
     with _lock:
         pipeline.run_condition(trial, cond, web_answers(MODEL, trial, cond))
+    return {"ok": True}
+
+
+@app.post("/api/reset/{trial}/{cond}")
+def reset(trial: str, cond: str):
+    """Start an interactive session over: drop every human answer for it and re-run."""
+    with db() as c:
+        c.execute("DELETE FROM answers WHERE model=? AND trial=? AND condition=?", (MODEL, trial, cond))
+    with _lock:
+        pipeline.run_condition(trial, cond, {})
     return {"ok": True}
 
 

@@ -1,0 +1,345 @@
+{
+ "trial": "P07_01_01",
+ "condition": "agent_interactive",
+ "condition_desc": "Same agent, every question goes to a person on the website; generation stops at the first unanswered question and continues after the answer",
+ "protocol": {
+  "id": 1,
+  "name": "Cell lysate collection (single PBS wash)",
+  "steps": [
+   "remove_culture_medium",
+   "add_pbs",
+   "shake_plate",
+   "aspirate_pbs",
+   "add_cell_lystate",
+   "shake_plate",
+   "transfer_cell_lystate_to_tube",
+   "spindown",
+   "aspirate_supernatant"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step_index": 0,
+   "step": "remove_culture_medium",
+   "label": "remove culture medium",
+   "trigger": "session start (SOP step 1)",
+   "evidence": {
+    "t": 1.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=1.0s, hands are moving toward the cell-culture plate on the table, indicating the start of an action.",
+    "unclear": []
+   },
+   "technique": "Tilt the plate and aspirate spent medium from the side of the well. Do not scrape the monolayer. Discard that tip; it is now contaminated with medium.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "belief": {
+    "map": 0,
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard the tip immediately after use.",
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 21.0,
+   "kind": "question",
+   "step_index": 1,
+   "step": "add_pbs",
+   "label": "add pbs",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 21.0,
+    "coarse": "pipette_at_plate",
+    "guess": "add_cell_lystate",
+    "text": "At t=21.0s, the pipette is positioned over a well in the cell-culture plate, and the microtube is held in the other hand, indicating the final dispensing of liquid into the plate.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P07_01_01|agent_interactive|confirm_cue|1|21.0",
+   "text": "Starting 'add pbs'?",
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.634
+     ],
+     [
+      0,
+      0.33
+     ],
+     [
+      3,
+      0.025
+     ]
+    ],
+    "entropy": 0.8
+   }
+  }
+ ],
+ "questions": [
+  {
+   "qid": "P07_01_01|agent_interactive|confirm_cue|1|21.0",
+   "trial": "P07_01_01",
+   "condition": "agent_interactive",
+   "t": 21.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'add pbs'?",
+   "options": [
+    {
+     "id": "s1",
+     "label": "On add pbs",
+     "canon_index": 1
+    },
+    {
+     "id": "s0",
+     "label": "On remove culture medium",
+     "canon_index": 0
+    },
+    {
+     "id": "s2",
+     "label": "On shake plate (#1 of 2)",
+     "canon_index": 2
+    }
+   ],
+   "context": {
+    "cue_index": 1,
+    "p_reached": 0.67
+   },
+   "status": "pending",
+   "frame_t": 21.0,
+   "blocking": true,
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.634
+     ],
+     [
+      0,
+      0.33
+     ],
+     [
+      3,
+      0.025
+     ]
+    ],
+    "entropy": 0.8
+   }
+  }
+ ],
+ "metrics": {
+  "n_gt": 10,
+  "n_cues": 1,
+  "hits": 1,
+  "recall": 0.1,
+  "precision": 1.0,
+  "timing_recall": 0.1,
+  "useless_cues": 0,
+  "useless_per_min": 0.0,
+  "interruptions": 2,
+  "extra_utterances": 1,
+  "non_hit_interruptions": 1,
+  "mean_delay": 0.0,
+  "by_kind": {
+   "next_step": {
+    "n": 9,
+    "hit": 1
+   },
+   "deviation": {
+    "n": 0,
+    "hit": 0
+   },
+   "done": {
+    "n": 1,
+    "hit": 0
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 1.0,
+    "delay": 0.0
+   },
+   {
+    "gt": 1,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 2,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 3,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 4,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 5,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 6,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 7,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 8,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 9,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   }
+  ],
+  "questions": 1,
+  "questions_by_kind": {
+   "confirm_cue": 1
+  },
+  "questions_pending": 1
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "remove_culture_medium",
+   "text": "Tilt the plate and aspirate the spent medium from the side of the well. Discard that tip.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 14.99,
+   "kind": "next_step",
+   "step": "add_pbs",
+   "text": "Dispense PBS down the wall of the well using a fresh tip. This is the first wash.",
+   "best_time_sec": 14.99,
+   "window_start_sec": 14.99,
+   "window_end_sec": 19.99,
+   "nominal_end_sec": 19.99
+  },
+  {
+   "time_sec": 30.98,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Rock the closed plate gently so the PBS covers the monolayer without splashing.",
+   "best_time_sec": 30.98,
+   "window_start_sec": 30.98,
+   "window_end_sec": 35.98,
+   "nominal_end_sec": 35.98
+  },
+  {
+   "time_sec": 37.66,
+   "kind": "next_step",
+   "step": "aspirate_pbs",
+   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip.",
+   "best_time_sec": 37.66,
+   "window_start_sec": 37.66,
+   "window_end_sec": 42.66,
+   "nominal_end_sec": 42.66
+  },
+  {
+   "time_sec": 52.38,
+   "kind": "next_step",
+   "step": "add_cell_lystate",
+   "text": "Add cell lystate to cover the monolayer using a fresh tip.",
+   "best_time_sec": 52.38,
+   "window_start_sec": 52.38,
+   "window_end_sec": 57.38,
+   "nominal_end_sec": 57.38
+  },
+  {
+   "time_sec": 71.74,
+   "kind": "next_step",
+   "step": "shake_plate",
+   "text": "Gently rock the closed plate to spread the lystate without splashing.",
+   "best_time_sec": 71.74,
+   "window_start_sec": 71.74,
+   "window_end_sec": 76.74,
+   "nominal_end_sec": 76.74
+  },
+  {
+   "time_sec": 81.03,
+   "kind": "next_step",
+   "step": "transfer_cell_lystate_to_tube",
+   "text": "Transfer all the lysate into a labeled microtube, leaving no residue in the well.",
+   "best_time_sec": 81.03,
+   "window_start_sec": 81.03,
+   "window_end_sec": 86.03,
+   "nominal_end_sec": 86.03
+  },
+  {
+   "time_sec": 106.37,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close and balance the microtube in the centrifuge, then start the spin.",
+   "best_time_sec": 106.37,
+   "window_start_sec": 106.37,
+   "window_end_sec": 111.37,
+   "nominal_end_sec": 111.37
+  },
+  {
+   "time_sec": 116.42,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait for the rotor to stop completely. Carefully aspirate the supernatant without disturbing the pellet.",
+   "best_time_sec": 116.42,
+   "window_start_sec": 116.42,
+   "window_end_sec": 121.42,
+   "nominal_end_sec": 121.42
+  },
+  {
+   "time_sec": 134.02,
+   "kind": "done",
+   "step": "aspirate_supernatant",
+   "text": "Cap and label the lysate tube containing your collected sample, and keep it cold.",
+   "best_time_sec": 134.02,
+   "window_start_sec": 134.02,
+   "window_end_sec": 139.02,
+   "nominal_end_sec": 139.02
+  }
+ ],
+ "halted": {
+  "qid": "P07_01_01|agent_interactive|confirm_cue|1|21.0",
+  "t": 21.0
+ }
+}

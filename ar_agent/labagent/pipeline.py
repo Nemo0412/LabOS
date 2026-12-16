@@ -24,7 +24,10 @@ CONDITIONS = {
     "agent_noask": "Evidence-state agent, never asks: acts on the best visual guess",
     "agent_ask": "Evidence-state agent, asks when the decision depends on something vision cannot settle "
                  "(step questions answered by a GT-simulated operator, precondition questions by the website human)",
+    "agent_interactive": "Same agent, every question goes to a person on the website; generation stops at the first "
+                         "unanswered question and continues after the answer",
 }
+EXPERIMENT_CONDITIONS = ["vlm_direct", "agent_noask", "agent_ask"]
 
 
 def trial_config(trial_id: str, extra_views: dict[str, str] | None = None) -> dict:
@@ -111,6 +114,7 @@ def finalize(cfg, cond: str, res: dict, with_video: bool = True) -> dict:
         "events": res["events"], "questions": res["questions"],
         "metrics": evaluate(res["events"], cfg["gt"]),
         "gt": cfg["gt"]["interrupts"],
+        "halted": res.get("halted"),
     }
     q = res["questions"]
     out["metrics"]["questions"] = len(q)
@@ -130,6 +134,9 @@ def run_condition(trial_id: str, cond: str, web_answers: dict[str, str] | None =
     em = emission_model()
     if cond == "agent_noask":
         agent = Agent(cfg["protocol"], stats, em, mode="noask", trial_id=trial_id, condition=cond)
+    elif cond == "agent_interactive":
+        agent = Agent(cfg["protocol"], stats, em, mode="ask", human=CombinedHuman(web_answers or {}, None),
+                      trial_id=trial_id, condition=cond, halt_on_unanswered=True)
     else:
         human = CombinedHuman(web_answers or {}, OracleHuman(cfg["gt"], [s["type"] for s in cfg["protocol"]["steps"]]))
         agent = Agent(cfg["protocol"], stats, em, mode="ask", human=human, trial_id=trial_id, condition=cond)

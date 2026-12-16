@@ -118,7 +118,8 @@ class State:
 
 class Agent:
     def __init__(self, protocol: dict, stats: dict, emis: EmissionModel, mode: str = "ask",
-                 human: Human | None = None, params: Params | None = None, trial_id: str = "", condition: str = ""):
+                 human: Human | None = None, params: Params | None = None, trial_id: str = "", condition: str = "",
+                 halt_on_unanswered: bool = False):
         assert mode in ("ask", "noask")
         self.p, self.steps, self.stats, self.mode = protocol, protocol["steps"], stats, mode
         self.types = [s["type"] for s in self.steps]
@@ -129,6 +130,9 @@ class Agent:
         self.trial, self.cond = trial_id, condition
         self.events: list[dict] = []
         self.questions: list[dict] = []
+        # interactive mode: an unanswered question stops generation until a person answers
+        self.halt_on_unanswered = halt_on_unanswered
+        self.halted: dict | None = None
 
     # ---- helpers
     def _label(self, j):
@@ -180,6 +184,8 @@ class Agent:
             q["answer"], q["answered_by"] = ans
             q["answer_t"] = round(t + ANSWER_LATENCY, 2)
             q["status"] = "answered"
+        elif self.halt_on_unanswered and self.halted is None:
+            self.halted = q
         if kind != "precondition":
             st.last_q_t = t
         if blocking:
@@ -307,7 +313,7 @@ class Agent:
         f = SOPFilter(self.types, self.stats, self.emis)
         for idx, o in enumerate(obs):
             t = o["t"]
-            if st.done:
+            if st.done or self.halted is not None:
                 break
             # answers that have arrived by now
             for q in list(st.pending):
@@ -324,6 +330,8 @@ class Agent:
 
             window = [x for x in obs[max(0, idx - 6): idx + 1]]
             self.check_preconditions(t, window, st, o, f)
+            if self.halted is not None:
+                break
             # non-blocking precondition questions answered by now are applied above via pending
             for q in self.questions:
                 if q["kind"] == "precondition" and q["status"] == "answered" and q not in st.pending \
@@ -403,8 +411,9 @@ class Agent:
                 if since >= self._dur(last, "p50") and st.away >= P.done_away_ticks:
                     self.emit(t, "done", last, "last step looks finished", o, f, text_hint=self.p["done_fact"])
                     st.done = True
-        if not st.done and st.u >= N and obs:
+        if not st.done and st.u >= N and obs and self.halted is None:
             self.emit(end_t or obs[-1]["t"], "done", N - 1, "end of recording", obs[-1], f, text_hint=self.p["done_fact"])
         for q in self.questions:
             q.pop("_applied", None)
-        return {"events": self.events, "questions": self.questions}
+        return {"events": self.events, "questions": self.questions,
+                "halted": ({"qid": self.halted["qid"], "t": self.halted["t"]} if self.halted else None)}

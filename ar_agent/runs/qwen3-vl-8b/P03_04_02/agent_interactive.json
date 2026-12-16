@@ -1,0 +1,682 @@
+{
+ "trial": "P03_04_02",
+ "condition": "agent_interactive",
+ "condition_desc": "Same agent, every question goes to a person on the website; generation stops at the first unanswered question and continues after the answer",
+ "protocol": {
+  "id": 4,
+  "name": "Magnetic-bead DNA extraction (double ethanol wash)",
+  "steps": [
+   "add_magnetic_beads",
+   "pipetting",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_wash_buffer",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_70pct_ethanol",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "aspirate_supernatant",
+   "add_sterile_water",
+   "pipetting",
+   "vortex",
+   "spindown",
+   "place_in_magnetic_rack",
+   "transfer_supernatant_to_empty_tube"
+  ]
+ },
+ "views": [
+  "ego"
+ ],
+ "events": [
+  {
+   "t": 1.0,
+   "kind": "next_step",
+   "step_index": 0,
+   "step": "add_magnetic_beads",
+   "label": "add magnetic beads",
+   "trigger": "session start (SOP step 1)",
+   "evidence": {
+    "t": 1.0,
+    "coarse": "idle_or_reaching",
+    "guess": "none",
+    "text": "At t=1.0s, the person's right hand is reaching toward a yellow container on the right side of the bench, while the left hand is resting on the table.",
+    "unclear": []
+   },
+   "technique": "Resuspend the bead stock before pipetting. Add beads into the sample tube. Beads settle quickly; do not let the pellet dry.",
+   "preconditions": {},
+   "p_reached": 1.0,
+   "belief": {
+    "map": 0,
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ]
+    ],
+    "entropy": -0.0
+   },
+   "text": "Resuspend the magnetic bead stock, then add beads to the sample tube. Don't let the pellet dry out.",
+   "hit": true,
+   "gt_index": 0
+  },
+  {
+   "t": 8.0,
+   "kind": "question",
+   "step_index": 1,
+   "step": "pipetting",
+   "label": "pipetting (#1 of 6)",
+   "trigger": "confirm_cue",
+   "evidence": {
+    "t": 8.0,
+    "coarse": "pipette_at_tube",
+    "guess": "add_70pct_ethanol",
+    "text": "At t=8.0s, the person is holding a microtube with a pipette tip inside it, suggesting the final dispensing of ethanol into the tube.",
+    "unclear": [
+     "reagent identity"
+    ]
+   },
+   "qid": "P03_04_02|agent_interactive|confirm_cue|1|8.0",
+   "text": "Starting 'pipetting (#1 of 6)'?",
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.58
+     ],
+     [
+      0,
+      0.402
+     ],
+     [
+      2,
+      0.018
+     ]
+    ],
+    "entropy": 0.755
+   }
+  }
+ ],
+ "questions": [
+  {
+   "qid": "P03_04_02|agent_interactive|confirm_cue|1|8.0",
+   "trial": "P03_04_02",
+   "condition": "agent_interactive",
+   "t": 8.0,
+   "kind": "confirm_cue",
+   "text": "Starting 'pipetting (#1 of 6)'?",
+   "options": [
+    {
+     "id": "s1",
+     "label": "On pipetting (#1 of 6)",
+     "canon_index": 1
+    },
+    {
+     "id": "s0",
+     "label": "On add magnetic beads",
+     "canon_index": 0
+    },
+    {
+     "id": "s2",
+     "label": "On pipetting (#2 of 6)",
+     "canon_index": 2
+    }
+   ],
+   "context": {
+    "cue_index": 1,
+    "p_reached": 0.598
+   },
+   "status": "pending",
+   "frame_t": 8.0,
+   "blocking": true,
+   "belief": {
+    "map": 1,
+    "top": [
+     [
+      1,
+      0.58
+     ],
+     [
+      0,
+      0.402
+     ],
+     [
+      2,
+      0.018
+     ]
+    ],
+    "entropy": 0.755
+   }
+  }
+ ],
+ "metrics": {
+  "n_gt": 31,
+  "n_cues": 1,
+  "hits": 1,
+  "recall": 0.032,
+  "precision": 1.0,
+  "timing_recall": 0.032,
+  "useless_cues": 0,
+  "useless_per_min": 0.0,
+  "interruptions": 2,
+  "extra_utterances": 1,
+  "non_hit_interruptions": 1,
+  "mean_delay": 0.0,
+  "by_kind": {
+   "next_step": {
+    "n": 29,
+    "hit": 1
+   },
+   "deviation": {
+    "n": 1,
+    "hit": 0
+   },
+   "done": {
+    "n": 1,
+    "hit": 0
+   }
+  },
+  "per_gt": [
+   {
+    "gt": 0,
+    "hit": true,
+    "cue_t": 1.0,
+    "delay": 0.0
+   },
+   {
+    "gt": 1,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 2,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 3,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 4,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 5,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 6,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 7,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 8,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 9,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 10,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 11,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 12,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 13,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 14,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 15,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 16,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 17,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 18,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 19,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 20,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 21,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 22,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 23,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 24,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 25,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 26,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 27,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 28,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 29,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   },
+   {
+    "gt": 30,
+    "hit": false,
+    "nearest_same_step_cue_t": null
+   }
+  ],
+  "questions": 1,
+  "questions_by_kind": {
+   "confirm_cue": 1
+  },
+  "questions_pending": 1
+ },
+ "gt": [
+  {
+   "time_sec": 1.0,
+   "kind": "next_step",
+   "step": "add_magnetic_beads",
+   "text": "Resuspend the bead stock and add beads into the sample tube. Keep the beads from settling.",
+   "best_time_sec": 1.0,
+   "window_start_sec": 1.0,
+   "window_end_sec": 6.0,
+   "nominal_end_sec": 6.0
+  },
+  {
+   "time_sec": 13.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the beads by slow pipetting until the suspension looks uniform, keeping the tip under the liquid.",
+   "best_time_sec": 13.55,
+   "window_start_sec": 13.55,
+   "window_end_sec": 18.55,
+   "nominal_end_sec": 18.55
+  },
+  {
+   "time_sec": 25.91,
+   "kind": "deviation",
+   "step": "vortex",
+   "text": "The protocol requires pipetting, but you're vortexing. Ensure the cap is fully closed and do a short vortex without leaking.",
+   "best_time_sec": 25.91,
+   "window_start_sec": 25.91,
+   "window_end_sec": 30.91,
+   "nominal_end_sec": 30.91
+  },
+  {
+   "time_sec": 31.08,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Close the tube, balance the rotor, and start the brief spin to collect liquid off the cap.",
+   "best_time_sec": 31.08,
+   "window_start_sec": 31.08,
+   "window_end_sec": 35.01,
+   "nominal_end_sec": 36.08
+  },
+  {
+   "time_sec": 35.01,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 35.01,
+   "window_start_sec": 35.01,
+   "window_end_sec": 39.13,
+   "nominal_end_sec": 40.01
+  },
+  {
+   "time_sec": 39.13,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Wait until the rotor stops. Aspirate the supernatant carefully, leaving any pellet behind.",
+   "best_time_sec": 39.13,
+   "window_start_sec": 39.13,
+   "window_end_sec": 44.13,
+   "nominal_end_sec": 44.13
+  },
+  {
+   "time_sec": 53.8,
+   "kind": "next_step",
+   "step": "add_wash_buffer",
+   "text": "Add wash buffer directly to the beads using a fresh tip.",
+   "best_time_sec": 53.8,
+   "window_start_sec": 53.8,
+   "window_end_sec": 58.8,
+   "nominal_end_sec": 58.8
+  },
+  {
+   "time_sec": 77.55,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the wash buffer by slow pipetting until it looks uniform.",
+   "best_time_sec": 77.55,
+   "window_start_sec": 77.55,
+   "window_end_sec": 82.55,
+   "nominal_end_sec": 82.55
+  },
+  {
+   "time_sec": 95.24,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly, making sure the cap is tightly closed.",
+   "best_time_sec": 95.24,
+   "window_start_sec": 95.24,
+   "window_end_sec": 99.06,
+   "nominal_end_sec": 100.24
+  },
+  {
+   "time_sec": 99.06,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap.",
+   "best_time_sec": 99.06,
+   "window_start_sec": 99.06,
+   "window_end_sec": 104.06,
+   "nominal_end_sec": 104.06
+  },
+  {
+   "time_sec": 104.25,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube in the magnetic rack and wait for the supernatant to clear.",
+   "best_time_sec": 104.25,
+   "window_start_sec": 104.25,
+   "window_end_sec": 106.41,
+   "nominal_end_sec": 109.25
+  },
+  {
+   "time_sec": 106.41,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 106.41,
+   "window_start_sec": 106.41,
+   "window_end_sec": 111.41,
+   "nominal_end_sec": 111.41
+  },
+  {
+   "time_sec": 124.4,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Pipette 70% ethanol onto the membrane in the column. Keep it away from heat sources.",
+   "best_time_sec": 124.4,
+   "window_start_sec": 124.4,
+   "window_end_sec": 129.4,
+   "nominal_end_sec": 129.4
+  },
+  {
+   "time_sec": 136.36,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol slowly with the pipette tip under the liquid to avoid aerosols.",
+   "best_time_sec": 136.36,
+   "window_start_sec": 136.36,
+   "window_end_sec": 141.36,
+   "nominal_end_sec": 141.36
+  },
+  {
+   "time_sec": 150.53,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 150.53,
+   "window_start_sec": 150.53,
+   "window_end_sec": 154.26,
+   "nominal_end_sec": 155.53
+  },
+  {
+   "time_sec": 154.26,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube in the centrifuge to collect any liquid off the cap.",
+   "best_time_sec": 154.26,
+   "window_start_sec": 154.26,
+   "window_end_sec": 159.26,
+   "nominal_end_sec": 159.26
+  },
+  {
+   "time_sec": 159.43,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 159.43,
+   "window_start_sec": 159.43,
+   "window_end_sec": 163.14,
+   "nominal_end_sec": 164.43
+  },
+  {
+   "time_sec": 163.14,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving any pellet or debris behind.",
+   "best_time_sec": 163.14,
+   "window_start_sec": 163.14,
+   "window_end_sec": 168.14,
+   "nominal_end_sec": 168.14
+  },
+  {
+   "time_sec": 177.01,
+   "kind": "next_step",
+   "step": "add_70pct_ethanol",
+   "text": "Add 70% ethanol using a fresh tip, keeping it away from heat sources.",
+   "best_time_sec": 177.01,
+   "window_start_sec": 177.01,
+   "window_end_sec": 182.01,
+   "nominal_end_sec": 182.01
+  },
+  {
+   "time_sec": 187.22,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the ethanol by slow pipetting until the suspension looks uniform.",
+   "best_time_sec": 187.22,
+   "window_start_sec": 187.22,
+   "window_end_sec": 192.22,
+   "nominal_end_sec": 192.22
+  },
+  {
+   "time_sec": 204.94,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube gently but thoroughly. Make sure the cap is tightly closed.",
+   "best_time_sec": 204.94,
+   "window_start_sec": 204.94,
+   "window_end_sec": 209.8,
+   "nominal_end_sec": 209.94
+  },
+  {
+   "time_sec": 209.8,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube briefly to collect any liquid from the cap. Balance the rotor properly.",
+   "best_time_sec": 209.8,
+   "window_start_sec": 209.8,
+   "window_end_sec": 214.8,
+   "nominal_end_sec": 214.8
+  },
+  {
+   "time_sec": 214.95,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Place the tube on the magnetic rack and wait for the supernatant to clear completely.",
+   "best_time_sec": 214.95,
+   "window_start_sec": 214.95,
+   "window_end_sec": 218.25,
+   "nominal_end_sec": 219.95
+  },
+  {
+   "time_sec": 218.25,
+   "kind": "next_step",
+   "step": "aspirate_supernatant",
+   "text": "Aspirate the supernatant carefully, leaving the pellet undisturbed.",
+   "best_time_sec": 218.25,
+   "window_start_sec": 218.25,
+   "window_end_sec": 223.25,
+   "nominal_end_sec": 223.25
+  },
+  {
+   "time_sec": 239.24,
+   "kind": "next_step",
+   "step": "add_sterile_water",
+   "text": "Add sterile water to the cleared beads for the elution.",
+   "best_time_sec": 239.24,
+   "window_start_sec": 239.24,
+   "window_end_sec": 244.24,
+   "nominal_end_sec": 244.24
+  },
+  {
+   "time_sec": 252.5,
+   "kind": "next_step",
+   "step": "pipetting",
+   "text": "Mix the water slowly by pipetting under the liquid to avoid aerosols.",
+   "best_time_sec": 252.5,
+   "window_start_sec": 252.5,
+   "window_end_sec": 257.5,
+   "nominal_end_sec": 257.5
+  },
+  {
+   "time_sec": 267.12,
+   "kind": "next_step",
+   "step": "vortex",
+   "text": "Vortex the tube briefly with the cap fully closed.",
+   "best_time_sec": 267.12,
+   "window_start_sec": 267.12,
+   "window_end_sec": 272.12,
+   "nominal_end_sec": 272.12
+  },
+  {
+   "time_sec": 273.09,
+   "kind": "next_step",
+   "step": "spindown",
+   "text": "Spin down the tube to collect any liquid off the cap.",
+   "best_time_sec": 273.09,
+   "window_start_sec": 273.09,
+   "window_end_sec": 277.23,
+   "nominal_end_sec": 278.09
+  },
+  {
+   "time_sec": 277.23,
+   "kind": "next_step",
+   "step": "place_in_magnetic_rack",
+   "text": "Seat the tube on the magnet and wait until the supernatant is clear.",
+   "best_time_sec": 277.23,
+   "window_start_sec": 277.23,
+   "window_end_sec": 282.23,
+   "nominal_end_sec": 282.23
+  },
+  {
+   "time_sec": 283.08,
+   "kind": "next_step",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Transfer the clear supernatant to a new labeled tube, leaving the bead pellet behind.",
+   "best_time_sec": 283.08,
+   "window_start_sec": 283.08,
+   "window_end_sec": 288.08,
+   "nominal_end_sec": 288.08
+  },
+  {
+   "time_sec": 305.19,
+   "kind": "done",
+   "step": "transfer_supernatant_to_empty_tube",
+   "text": "Keep the clear supernatant containing the nucleic acid in the new tube.",
+   "best_time_sec": 305.19,
+   "window_start_sec": 305.19,
+   "window_end_sec": 310.19,
+   "nominal_end_sec": 310.19
+  }
+ ],
+ "halted": {
+  "qid": "P03_04_02|agent_interactive|confirm_cue|1|8.0",
+  "t": 8.0
+ }
+}

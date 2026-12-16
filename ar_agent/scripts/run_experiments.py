@@ -4,7 +4,7 @@ sys.path.insert(0, "/home/ubuntu/labos_agent")
 from labagent import pipeline
 
 TRIALS = sys.argv[1].split(",") if len(sys.argv) > 1 else ["P07_01_01", "P03_04_02"]
-CONDS = sys.argv[2].split(",") if len(sys.argv) > 2 else list(pipeline.CONDITIONS)
+CONDS = sys.argv[2].split(",") if len(sys.argv) > 2 else pipeline.EXPERIMENT_CONDITIONS
 rows = []
 for t in TRIALS:
     for c in CONDS:
