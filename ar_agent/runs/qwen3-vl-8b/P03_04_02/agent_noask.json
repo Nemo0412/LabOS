@@ -78,7 +78,7 @@
     ],
     "entropy": -0.0
    },
-   "text": "Resuspend the magnetic bead stock, then add beads to the sample tube. Don't let the pellet dry out.",
+   "text": "Resuspend the magnetic beads and add them to the sample tube. Don't let the pellet dry.",
    "hit": true,
    "gt_index": 0
   },
@@ -119,7 +119,7 @@
     ],
     "entropy": 0.755
    },
-   "text": "Pipette the first aliquot of lysis buffer. Keep tip submerged to avoid aerosols and change tips between reagents.",
+   "text": "Pipette the magnetic beads. Keep tip submerged to avoid aerosols and change tips between reagents.",
    "hit": false
   },
   {
@@ -159,7 +159,7 @@
     ],
     "entropy": 0.715
    },
-   "text": "Pipette the bead suspension gently. Keep tip submerged to avoid aerosols and change tips between reagents.",
+   "text": "Second pipetting: mix by slow pipetting with tip under liquid. Change tip before adding next reagent.",
    "hit": false
   },
   {
@@ -203,7 +203,7 @@
     ],
     "entropy": 0.825
    },
-   "text": "Vortex bead tube. This is occurrence 1 of 5. Cap must be fully closed.",
+   "text": "Vortex the tube gently. Cap must be fully closed to prevent leaks.",
    "hit": false
   },
   {
@@ -289,7 +289,7 @@
     ],
     "entropy": 0.683
    },
-   "text": "Start spindown. Do not open lid until rotor stops.",
+   "text": "Start the first spindown. Keep the lid closed until the rotor stops.",
    "hit": false
   },
   {
@@ -403,7 +403,7 @@
     ],
     "entropy": 1.095
    },
-   "text": "Place tube in magnetic rack. Wait for beads to pellet \u2014 do not aspirate until supernatant is clear.",
+   "text": "Place the tube in the magnetic rack. Wait until the beads pellet and supernatant clears \u2014 do not aspirate while cloudy. This is the first step.",
    "hit": true,
    "gt_index": 4
   },
@@ -530,7 +530,7 @@
     ],
     "entropy": 0.736
    },
-   "text": "Add wash buffer. Use a fresh tip and avoid touching the bead pellet with the pipette.",
+   "text": "Add wash buffer. Use a fresh tip and dispense only onto the beads or column membrane.",
    "hit": true,
    "gt_index": 6
   },
@@ -571,7 +571,7 @@
     ],
     "entropy": 0.851
    },
-   "text": "Pipette the sample gently to mix. This is step 3 of 6; keep tip submerged to avoid aerosols.",
+   "text": "Third pipetting: mix by slow pipetting with tip submerged. Wash buffer was last added; change tip before next reagent.",
    "hit": false
   },
   {
@@ -618,7 +618,7 @@
     ],
     "entropy": 0.748
    },
-   "text": "Vortex tube 2 of 5. Cap must be fully closed.",
+   "text": "Vortex the tube. Cap must be fully closed.",
    "hit": false
   },
   {
@@ -704,7 +704,7 @@
     ],
     "entropy": 0.82
    },
-   "text": "Start spindown. Do not open lid until rotor stops.",
+   "text": "Second spindown: close tube cap, balance rotor, close lid, start spin. Do not open lid until rotor stops.",
    "hit": false
   },
   {
@@ -816,7 +816,7 @@
     ],
     "entropy": 0.714
    },
-   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "text": "Place the tube in the magnetic rack. Wait until the beads pellet and supernatant is clear \u2014 do not aspirate while it\u2019s still cloudy.",
    "hit": false
   },
   {
@@ -862,7 +862,7 @@
     ],
     "entropy": 0.825
    },
-   "text": "Aspirate supernatant. Wait for rotor to stop and leave pellet undisturbed.",
+   "text": "Aspirate supernatant. Wait until rotor stops and leave pellet undisturbed.",
    "hit": true,
    "gt_index": 11
   },
@@ -942,7 +942,7 @@
     ],
     "entropy": 1.135
    },
-   "text": "Add 70% ethanol using a fresh tip. This is occurrence 1 of 2; keep ethanol away from flames.",
+   "text": "Add 70% ethanol now. Keep it away from flames and heat sources.",
    "hit": true,
    "gt_index": 12
   },
@@ -983,7 +983,7 @@
     ],
     "entropy": 0.747
    },
-   "text": "Pipette the suspension gently with tip submerged. This is step 4 of 6; continue mixing until uniform.",
+   "text": "Fourth pipetting: add 70% ethanol. Keep tip submerged to avoid aerosols.",
    "hit": false
   },
   {
@@ -1027,7 +1027,7 @@
     ],
     "entropy": 0.863
    },
-   "text": "Vortex tube 3 of 5. Cap must be fully closed.",
+   "text": "Vortex the tube. Cap must be fully closed.",
    "hit": false
   },
   {
@@ -1113,7 +1113,7 @@
     ],
     "entropy": 0.674
    },
-   "text": "Start the centrifuge. Do not open the lid until the rotor has stopped.",
+   "text": "Third spindown. Close the lid and start \u2014 do not open until rotor stops.",
    "hit": true,
    "gt_index": 15
   },
@@ -1226,7 +1226,7 @@
     ],
     "entropy": 0.751
    },
-   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "text": "Place the tube in the magnetic rack. Wait until the beads pellet and supernatant clears \u2014 do not aspirate while it\u2019s still cloudy. Third.",
    "hit": true,
    "gt_index": 16
   },
@@ -1273,7 +1273,7 @@
     ],
     "entropy": 0.516
    },
-   "text": "Aspirate supernatant \u2014 this is step 3 of 4. Wait until rotor stops before proceeding.",
+   "text": "Aspirate supernatant. Wait until rotor stops and leave pellet undisturbed.",
    "hit": true,
    "gt_index": 17
   },
@@ -1353,7 +1353,7 @@
     ],
     "entropy": 0.952
    },
-   "text": "Add 70% ethanol to the membrane on the column. This is step 2 of 2.",
+   "text": "Add 70% ethanol now. Keep it away from flames and heat sources.",
    "hit": true,
    "gt_index": 18
   },
@@ -1394,7 +1394,7 @@
     ],
     "entropy": 0.741
    },
-   "text": "Pipette the reagent slowly with tip submerged. This is step 5 of 6; change tip before next reagent.",
+   "text": "Fifth pipetting: add 70% ethanol. Keep tip submerged to avoid aerosols.",
    "hit": false
   },
   {
@@ -1438,7 +1438,7 @@
     ],
     "entropy": 0.587
    },
-   "text": "Vortex tube 4 of 5. Cap must be fully closed.",
+   "text": "Vortex the tube. Cap must be fully closed.",
    "hit": true,
    "gt_index": 20
   },
@@ -1527,7 +1527,7 @@
     ],
     "entropy": 0.664
    },
-   "text": "Start spindown. Do not open lid until rotor stops.",
+   "text": "Fourth spindown. Close the lid and start \u2014 do not open until rotor stops.",
    "hit": true,
    "gt_index": 21
   },
@@ -1640,7 +1640,7 @@
     ],
     "entropy": 0.737
    },
-   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "text": "Place the tube in the magnetic rack. Wait until the beads pellet and supernatant is clear before aspirating. This is the fourth step.",
    "hit": true,
    "gt_index": 22
   },
@@ -1687,7 +1687,7 @@
     ],
     "entropy": 0.766
    },
-   "text": "Aspirate supernatant from tube 4. Do not disturb the pellet.",
+   "text": "Aspirate supernatant. Wait until rotor stops and ensure beads are pelleted on magnet.",
    "hit": true,
    "gt_index": 23
   },
@@ -1767,7 +1767,7 @@
     ],
     "entropy": 1.064
    },
-   "text": "Add sterile water to the beads. Keep the magnet on to retain the pellet.",
+   "text": "Add sterile water to the beads. Keep the tube upright to avoid disturbing the pellet.",
    "hit": false
   },
   {
@@ -1807,7 +1807,7 @@
     ],
     "entropy": 1.343
    },
-   "text": "Pipette the final mix. Keep tip submerged to avoid aerosols and change tips between reagents.",
+   "text": "Sixth pipetting: mix gently with tip submerged. Use sterile water as the reagent.",
    "hit": true,
    "gt_index": 25
   },
@@ -1940,7 +1940,7 @@
     ],
     "entropy": 1.153
    },
-   "text": "Start the centrifuge. Do not open the lid until the rotor has stopped.",
+   "text": "Fifth spindown. Close tube cap, balance rotor with equal volume opposite, then start centrifuge.",
    "hit": false
   },
   {
@@ -2052,7 +2052,7 @@
     ],
     "entropy": 0.75
    },
-   "text": "Place tube in magnetic rack. Wait until beads pellet and supernatant clears before aspirating.",
+   "text": "Place the tube in the magnetic rack. Wait until the beads pellet and supernatant is clear \u2014 do not aspirate while it\u2019s still cloudy.",
    "hit": true,
    "gt_index": 28
   },
@@ -2093,7 +2093,7 @@
     ],
     "entropy": 0.56
    },
-   "text": "Transfer supernatant to empty tube. Keep tube on magnet and avoid disturbing the pellet.",
+   "text": "Transfer the supernatant using sterile water. Keep the tube on the magnet and leave the pellet behind.",
    "hit": false
   },
   {
@@ -2129,7 +2129,7 @@
     ],
     "entropy": 0.0
    },
-   "text": "Final step: Leave the bead pellet on the magnet. Do not disturb the supernatant.",
+   "text": "Step complete: Transfer supernatant to new tube. Keep bead pellet on magnet.",
    "hit": false
   }
  ],

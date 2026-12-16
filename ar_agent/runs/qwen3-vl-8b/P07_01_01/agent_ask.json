@@ -56,7 +56,7 @@
     ],
     "entropy": -0.0
    },
-   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard the tip immediately after use.",
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard that tip; it is now contaminated.",
    "hit": true,
    "gt_index": 0
   },
@@ -95,7 +95,8 @@
      ]
     ],
     "entropy": 0.8
-   }
+   },
+   "instruction": "Add PBS for wash one. Dispense down the well wall using a fresh tip."
   },
   {
    "t": 21.0,
@@ -136,7 +137,7 @@
     ],
     "entropy": -0.0
    },
-   "text": "Dispense PBS down the wall of the well using a fresh tip. This is the first wash; proceed to incubate.",
+   "text": "Add PBS for wash one. Dispense down the well wall using a fresh tip.",
    "hit": false
   },
   {
@@ -193,7 +194,8 @@
      ]
     ],
     "entropy": 0.452
-   }
+   },
+   "instruction": "Gently rock the plate to spread PBS over the monolayer. This is the first shake."
   },
   {
    "t": 33.0,
@@ -285,7 +287,7 @@
     ],
     "entropy": 0.087
    },
-   "text": "Shake plate 1: Gently rock the closed plate to spread the lysis buffer evenly without splashing or detaching cells.",
+   "text": "Gently rock the plate to spread PBS over the monolayer. This is the first shake.",
    "hit": true,
    "gt_index": 2
   },
@@ -324,7 +326,8 @@
      ]
     ],
     "entropy": 0.494
-   }
+   },
+   "instruction": "Aspirate PBS from the edge until the well is dry. Discard the tip."
   },
   {
    "t": 41.0,
@@ -365,7 +368,7 @@
     ],
     "entropy": 0.0
    },
-   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip after each well.",
+   "text": "Aspirate PBS from the edge until the well is dry. Discard the tip.",
    "hit": true,
    "gt_index": 3
   },
@@ -421,7 +424,8 @@
      ]
     ],
     "entropy": 0.783
-   }
+   },
+   "instruction": "Add cell lysis buffer to cover the monolayer. Use a fresh tip and do not return unused buffer to the stock."
   },
   {
    "t": 57.0,
@@ -462,7 +466,7 @@
     ],
     "entropy": 0.0
    },
-   "text": "Add cell lystate to cover the monolayer using a fresh tip. Do not return unused buffer to the stock.",
+   "text": "Add cell lysis buffer to cover the monolayer. Use a fresh tip and do not return unused buffer to the stock.",
    "hit": true,
    "gt_index": 4
   },
@@ -523,7 +527,7 @@
     ],
     "entropy": 0.382
    },
-   "text": "Shake plate #2: Rock the closed plate gently to spread the lysis buffer evenly without splashing or detaching cells.",
+   "text": "Shake the plate gently to spread the lysis buffer. This is the second shake.",
    "hit": true,
    "gt_index": 5
   },
@@ -562,7 +566,8 @@
      ]
     ],
     "entropy": 0.589
-   }
+   },
+   "instruction": "Transfer the entire lysate into a labeled microcentrifuge tube. Tilt the plate and chase residual liquid; do not leave lysate in the well."
   },
   {
    "t": 82.0,
@@ -603,7 +608,7 @@
     ],
     "entropy": 0.0
    },
-   "text": "Transfer the entire lysate into the labeled tube. Tilt the plate to chase all liquid\u2014don\u2019t leave any in the well.",
+   "text": "Transfer the entire lysate into a labeled microcentrifuge tube. Tilt the plate and chase residual liquid; do not leave lysate in the well.",
    "hit": true,
    "gt_index": 6
   },
@@ -672,7 +677,7 @@
     ],
     "entropy": 0.09
    },
-   "text": "Close the tube cap, balance rotor with equal volume opposite, then start the centrifuge.",
+   "text": "Spindown: close the tube, balance rotor with equal volume opposite, then start. Do not open lid until rotor stops.",
    "hit": true,
    "gt_index": 7
   },
@@ -785,7 +790,8 @@
      ]
     ],
     "entropy": 0.624
-   }
+   },
+   "instruction": "Aspirate supernatant now. Keep the pellet undisturbed and use only the cell lysis buffer in this tube."
   },
   {
    "t": 117.0,
@@ -833,7 +839,7 @@
     ],
     "entropy": 0.0
    },
-   "text": "Aspirate supernatant. Wait until rotor has fully stopped before opening lid.",
+   "text": "Aspirate supernatant now. Do not disturb the pellet or debris.",
    "hit": true,
    "gt_index": 8
   },

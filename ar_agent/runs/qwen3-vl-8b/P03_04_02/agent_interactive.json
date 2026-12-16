@@ -78,7 +78,7 @@
     ],
     "entropy": -0.0
    },
-   "text": "Resuspend the magnetic bead stock, then add beads to the sample tube. Don't let the pellet dry out.",
+   "text": "Resuspend the magnetic beads and add them to the sample tube. Don't let the pellet dry.",
    "hit": true,
    "gt_index": 0
   },
@@ -117,7 +117,8 @@
      ]
     ],
     "entropy": 0.755
-   }
+   },
+   "instruction": "Pipette the magnetic beads. Keep tip submerged to avoid aerosols and change tips between reagents."
   }
  ],
  "questions": [

@@ -828,6 +828,7 @@
   "useless_cues": 74,
   "useless_per_min": 14.31,
   "interruptions": 77,
+  "extra_utterances": 0,
   "non_hit_interruptions": 74,
   "mean_delay": 2.48,
   "by_kind": {
@@ -1319,5 +1320,7 @@
    "window_end_sec": 310.19,
    "nominal_end_sec": 310.19
   }
- ]
+ ],
+ "halted": null,
+ "trace": []
 }

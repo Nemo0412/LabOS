@@ -89,6 +89,8 @@ table.kv td{padding:3px 10px 3px 0;border:none;white-space:normal;font-size:13px
 .jump{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 .modcard ul{margin:4px 0;padding-left:20px;font-size:13px;line-height:1.55}
 .halt{margin-top:8px;padding:9px 12px;border-radius:8px;background:#f3ecff;color:#4b2a8a;font-size:13px;border:1px solid #d9c8fb}
+.bub .instr{margin-top:4px;font-size:13.5px;color:#334;background:#f3f6ff;border-radius:6px;padding:5px 8px}
+.ar .cap.now{background:rgba(12,16,24,.88)}
 .ackq{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--q);background:var(--q);color:#fff;cursor:pointer;margin-left:6px}
 .halt.done{background:#ecf8f1;color:#1f6b3f;border-color:#bfe5cf}
 .notyet{position:absolute;top:0;bottom:16px;right:0;background:repeating-linear-gradient(45deg,rgba(240,242,245,.92),rgba(240,242,245,.92) 6px,rgba(226,230,235,.92) 6px,rgba(226,230,235,.92) 12px);border-left:2px solid var(--q)}
@@ -250,7 +252,7 @@ async function viewRun(model, trial, cond){
       <p class=muted style="font-size:12px;margin:2px 0 8px">What the agent holds in memory at the current video time — follows playback.</p>
       <div id=memory></div></div></div>
    </div>`;
-  drawMetrics(); drawLanes(DUR); drawHalt(); renderStream(0, true); MEM_T=-1; renderMemory(0);
+  drawMetrics(); drawLanes(DUR); drawHalt(); renderStream(0, true); MEM_T=-1; renderMemory(0); renderAR(0);
   $("#allev").onchange = () => renderStream($("#v").currentTime, true);
   const v = $("#v"); v.ontimeupdate = () => tick(v.currentTime);
   v.onseeked = () => { enforceGate(v.currentTime); renderStream(v.currentTime, true) };
@@ -326,7 +328,7 @@ function bubble(e){
   const cls = e.kind==="question" ? (GATE && GATE.qid===e.qid ? "b-q open" : "b-q") : `b-${e.kind}`;
   return `<div class="bub ${cls}" data-t="${e.t}">
     <div class=bh><span class=t>${e.t.toFixed(1)}s</span><span class="pill k-${q?q.kind:e.kind}">${(q?q.kind:e.kind).replace("_"," ")}</span> <b>${esc(e.label||"")}</b>${hm}</div>
-    ${evText(e)?`<div class=txt>${esc(evText(e))}</div>`:""}${qhtml}
+    ${evText(e)?`<div class=txt>${esc(evText(e))}</div>`:""}${e.instruction?`<div class=instr>→ ${esc(e.instruction)}</div>`:""}${qhtml}
     <div class=why>why: ${esc(e.trigger)}${det?` · <a href="#" class=det>evidence</a>`:""}</div>${det?`<div class=detail hidden>${det}</div>`:""}</div>`;
 }
 function renderStream(t, force){
@@ -346,8 +348,7 @@ function tick(t){
   $("#ph").style.left = pct(t,DUR);
   renderMemory(t);
   renderStream(t, false);
-  const recent = RUN.events.filter(e=>["next_step","deviation","warning","done","question","correction","retract","escalate"].includes(e.kind) && e.t<=t && t-e.t<6 && evText(e)).slice(-2);
-  $("#ar").innerHTML = recent.map(e=>`<div class="cap ${e.kind}"><small>${e.kind.replace("_"," ")}${e.label?" · "+esc(e.label):""}</small>${esc(evText(e))}</div>`).join("");
+  renderAR(t);
   // every question stops the video until a person answers it
   GATE = firstGate();
   if(GATE && t >= GATE.t){
@@ -357,6 +358,22 @@ function tick(t){
     renderStream(GATE.t, true); drawHalt();
   }
 }
+// "Assistant now": the instruction in force stays on screen until the next one replaces it;
+// an open question (or a recent alert) is shown above it.
+function renderAR(t){
+  const past = RUN.events.filter(e=>e.t<=t+0.05);
+  const cur = [...past].reverse().find(e=>["next_step","deviation","done"].includes(e.kind) && evText(e));
+  const gate = GATE && GATE.t<=t+0.05 ? GATE : null;
+  const alert = gate || [...past].reverse().find(e=>["question","warning","correction","retract","escalate"].includes(e.kind) && t-e.t<6);
+  let html = "";
+  if(alert){
+    const txt = evText(alert) + (alert.instruction ? `  → ${alert.instruction}` : "");
+    html += `<div class="cap ${alert.kind}"><small>${alert.kind==="question"?(gate?"question · waiting for an answer":"question"):alert.kind}${alert.label?" · "+esc(alert.label):""}</small>${esc(txt)}</div>`;
+  }
+  html += cur ? `<div class="cap now ${cur.kind}"><small>assistant now · ${cur.kind.replace("_"," ")}${cur.label?" · "+esc(cur.label):""} · since ${cur.t.toFixed(1)}s</small>${esc(evText(cur))}</div>`
+              : `<div class="cap now"><small>assistant now</small>Waiting for the protocol to start…</div>`;
+  $("#ar").innerHTML = html;
+}
 async function answerInline(qid, id, btn){
   btn.closest(".opts").querySelectorAll("button").forEach(b=>b.disabled=true);
   btn.textContent = "Re-running the agent with your answer…";
@@ -364,7 +381,7 @@ async function answerInline(qid, id, btn){
   try{
     const r = await api("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({qid,answer:id,who:localStorage.getItem("who")||""})});
     await loadRun(ROUTE.model, ROUTE.trial, ROUTE.cond);
-    GATE = firstGate(); drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true); MEM_T=-1; renderMemory(t);
+    GATE = firstGate(); drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true); MEM_T=-1; renderMemory(t); renderAR(t);
     toast(RUN.halted ? `Got it. The agent continued to ${RUN.halted.t.toFixed(1)}s and has a new question.` : `Got it. Agent updated.`); refreshBadge();
     v.play();
   }catch(e){toast("Error: "+e.message); renderStream(t, true)}

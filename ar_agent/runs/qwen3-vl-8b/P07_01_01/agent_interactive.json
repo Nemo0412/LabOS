@@ -56,7 +56,7 @@
     ],
     "entropy": -0.0
    },
-   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard the tip immediately after use.",
+   "text": "Tilt the plate and aspirate spent medium from the side of the well. Discard that tip; it is now contaminated.",
    "hit": true,
    "gt_index": 0
   },
@@ -95,7 +95,8 @@
      ]
     ],
     "entropy": 0.8
-   }
+   },
+   "instruction": "Add PBS for wash one. Dispense down the well wall using a fresh tip."
   }
  ],
  "questions": [

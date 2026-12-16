@@ -19,14 +19,23 @@ Reply as JSON: {"text": "..."}"""
 SCHEMA = {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}
 
 
+REAGENT = {"add_magnetic_beads": "magnetic beads", "add_wash_buffer": "wash buffer", "add_70pct_ethanol": "70% ethanol",
+           "add_sterile_water": "sterile water", "add_pbs": "PBS", "add_cell_lystate": "cell lysis buffer",
+           "add_binding_buffer": "binding buffer", "add_extract": "elution buffer"}
+
+
 def _prompt(ev: dict, protocol: dict) -> str:
     k = ev["kind"]
     if k == "next_step":
         s = protocol["steps"][ev["step_index"]]
-        occ = f" This is occurrence {s['occurrence']} of {s['n_occurrences']} of this step; say which one." if s["n_occurrences"] > 1 else ""
+        ordinal = ["first", "second", "third", "fourth", "fifth", "sixth"][min(s["occurrence"], 6) - 1]
+        occ = f" This is the {ordinal} {s['type'].replace('_', ' ')} of the protocol (say '{ordinal}')." if s["n_occurrences"] > 1 else ""
         unk = [PRECONDITIONS[p]["text"] for p, v in (ev.get("preconditions") or {}).items() if v["status"] != "confirmed"]
         pre = f" Before it, the person must make sure: {'; '.join(unk)}." if unk else ""
-        return f"Next step: {s['type']}. Technique note: {s['technique']}{occ}{pre} Tell the person what to do now."
+        added = next((REAGENT[x["type"]] for x in reversed(protocol["steps"][:ev["step_index"] + 1]) if x["type"] in REAGENT), None)
+        ctx = (f" The liquid most recently added to the tube/well is {added}; if you name a reagent, it must be this one."
+               if added else " Do not name any reagent the step name does not state.")
+        return f"Next step: {s['type']}. Technique note: {s['technique']}{occ}{pre}{ctx} Tell the person what to do now."
     if k == "deviation":
         exp = ", ".join(ev.get("expected") or [])
         return (f"The protocol expects '{exp}' next, but the person appears to be doing '{ev.get('observed')}'. "
@@ -39,7 +48,7 @@ def _prompt(ev: dict, protocol: dict) -> str:
 
 
 def key(trial: str, ev: dict) -> str:
-    raw = json.dumps([trial, ev["kind"], ev.get("step_index"), ev.get("expected"), ev.get("observed"),
+    raw = json.dumps(["v3", trial, ev["kind"], ev.get("step_index"), ev.get("expected"), ev.get("observed"),
                       ev.get("precondition"), sorted((ev.get("preconditions") or {}).keys()),
                       [v["status"] for v in (ev.get("preconditions") or {}).values()]], sort_keys=True)
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
@@ -49,6 +58,17 @@ async def write_texts(trial: str, protocol: dict, events: list[dict], mv: MultiV
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     todo = []
     for ev in events:
+        # a confirm-cue question ("Starting X?") carries the instruction for X
+        if ev["kind"] == "question" and ev.get("trigger") == "confirm_cue" and ev.get("step_index") is not None \
+                and not ev.get("instruction"):
+            pseudo = {"kind": "next_step", "step_index": ev["step_index"], "preconditions": {}, "t": ev["t"]}
+            kk = key(trial, pseudo)
+            if kk in cache:
+                ev["instruction"] = cache[kk]
+            else:
+                todo.append((kk, pseudo))
+                pseudo["_target"] = ev
+            continue
         if ev["kind"] not in ("next_step", "deviation", "warning", "done") or ev.get("text"):
             continue
         kk = key(trial, ev)
@@ -67,6 +87,9 @@ async def write_texts(trial: str, protocol: dict, events: list[dict], mv: MultiV
         return kk, ev, (o.get("text") or "").strip()
 
     for kk, ev, txt in await gather_limited([one(kk, ev) for kk, ev in todo], 32):
-        ev["text"] = txt
+        if "_target" in ev:
+            ev.pop("_target")["instruction"] = txt
+        else:
+            ev["text"] = txt
         cache[kk] = txt
     cache_path.write_text(json.dumps(cache, indent=0))
