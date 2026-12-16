@@ -1,5 +1,7 @@
 # LabAgent — when should a lab AR assistant speak, and when should it ask?
 
+![architecture](docs/architecture.png)
+
 Input: FineBio video (one or more views) + the approved protocol (SOP).
 Output: an online timeline of AR assistant events — **when** to speak, **what** to say — and a
 **question to a person** whenever the right decision depends on something the video cannot settle.

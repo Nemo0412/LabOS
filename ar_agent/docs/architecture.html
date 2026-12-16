@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 1800px 1080px; margin: 0 }
+  * { box-sizing: border-box }
+  html, body { margin: 0; padding: 0 }
+  body { width: 1800px; height: 1080px; background: #fff; font-family: "WenQuanYi Zen Hei", "Helvetica Neue", Arial, sans-serif; color: #1b1f24; position: relative; overflow: hidden }
+  .title { position: absolute; left: 40px; top: 26px; font-size: 30px; font-weight: 700; letter-spacing: .5px }
+  .subtitle { position: absolute; left: 40px; top: 68px; font-size: 16px; color: #5f6b7a }
+  .box { position: absolute; border-radius: 14px; padding: 14px 16px; border: 2px solid; background: #fff }
+  .box h3 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 8px }
+  .box h3 .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 16px; align-items: center; justify-content: center; flex: none }
+  .box .file { font-family: Menlo, monospace; font-size: 12px; color: #5f6b7a; font-weight: 400; margin-left: auto }
+  .box ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55 }
+  .box li { margin: 1px 0 }
+  .box p { margin: 0; font-size: 14px; line-height: 1.5 }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 8px; margin: 2px 3px 0 0; border: 1px solid currentColor }
+  .in   { border-color: #7d8794; background: #f7f8fa }
+  .m1   { border-color: #2f6fe4; background: #f3f7ff } .m1 .n { background: #2f6fe4 }
+  .m2   { border-color: #0f8b7a; background: #f0faf8 } .m2 .n { background: #0f8b7a }
+  .m3   { border-color: #c26a12; background: #fff8ef } .m3 .n { background: #c26a12 }
+  .m4   { border-color: #6b5bd6; background: #f6f4ff } .m4 .n { background: #6b5bd6 }
+  .hum  { border-color: #b8326a; background: #fff3f7 }
+  .out  { border-color: #1b1f24; background: #fff }
+  .cal  { border-color: #9aa3ad; border-style: dashed; background: #fafbfc }
+  .web  { border-color: #1b1f24; background: #f7f8fa }
+  .ev   { font-size: 13px; line-height: 1.5; font-family: Menlo, "WenQuanYi Zen Hei Mono", monospace }
+  .ev b { display: inline-block; min-width: 92px; font-weight: 700 }
+  .k1 { color: #2f6fe4 } .k2 { color: #c2413a } .k3 { color: #b7791f } .k4 { color: #7a3fd1 } .k5 { color: #1f8a4c } .k6 { color: #b8326a }
+  .rule { display: grid; grid-template-columns: 128px 1fr; gap: 3px 8px; font-size: 13.5px; line-height: 1.4 }
+  .rule .c { color: #5f6b7a }
+  .lbl { position: absolute; font-size: 13px; background: #fff; padding: 1px 6px; border-radius: 6px; white-space: nowrap }
+  .legend { position: absolute; left: 40px; bottom: 26px; font-size: 13px; color: #5f6b7a; display: flex; gap: 26px; align-items: center }
+  .legend svg { vertical-align: middle; margin-right: 6px }
+  .causal { position: absolute; font-size: 12.5px; color: #c2413a }
+  svg.arrows { position: absolute; left: 0; top: 0; pointer-events: none }
+</style>
+</head>
+<body>
+<div class="title">LabAgent：会提问的实验室 AR 助手 · 架构</div>
+<div class="subtitle">输入 FineBio 多视角视频 + 批准的 SOP，在线输出：什么时候说、说什么；视频无法确定且影响决策时，问人。</div>
+
+<!-- ============ INPUTS ============ -->
+<div class="box in" style="left:40px; top:118px; width:250px; height:190px">
+  <h3>多视角视频</h3>
+  <ul>
+    <li>ego（第一视角）</li>
+    <li>side / top（第三视角，可选）</li>
+    <li>每秒取过去 4 秒 × 8 帧 / 视角</li>
+  </ul>
+  <p style="margin-top:8px;font-size:12.5px;color:#c2413a">只用 ≤ 当前时刻 t 的画面（在线、因果）</p>
+</div>
+
+<div class="box in" style="left:40px; top:340px; width:250px; height:250px">
+  <h3>Protocol / SOP</h3>
+  <ul>
+    <li>步骤顺序（如 31 步磁珠提取）</li>
+    <li>每步操作要点</li>
+    <li>关键前置条件<br><span style="font-size:12.5px;color:#5f6b7a">盖子已盖紧 · 离心机已配平 · 上清已澄清 · 转子已停 …</span></li>
+    <li>与 FineBio 标签同一份 SOP</li>
+  </ul>
+</div>
+
+<!-- ============ MODULE 1 ============ -->
+<div class="box m1" style="left:350px; top:118px; width:300px; height:330px">
+  <h3><span class="n">1</span>视频 → 观察<span class="file">perception.py</span></h3>
+  <p style="margin-bottom:6px">Qwen3-VL（本地 vLLM），只报<b>看得到的</b>：</p>
+  <ul>
+    <li><b>粗动作</b>（不猜试剂）<br>
+      <span class="tag">移液器@板</span><span class="tag">@试剂瓶</span><span class="tag">@管</span><span class="tag">拿板</span><span class="tag">涡旋</span><span class="tag">离心</span><span class="tag">磁力架</span>…</li>
+    <li>步骤猜测 + 证据句子（带时间）</li>
+    <li>看不清的事 <span style="color:#5f6b7a">unclear</span></li>
+    <li>检查项：yes / no / unclear<br><span style="font-size:12.5px;color:#5f6b7a">盖子关了？对面有配平管？</span></li>
+  </ul>
+</div>
+
+<!-- ============ MODULE 2 ============ -->
+<div class="box m2" style="left:710px; top:118px; width:340px; height:330px">
+  <h3><span class="n">2</span>SOP → 证据状态<span class="file">hmm.py</span></h3>
+  <p style="margin-bottom:6px">显式时长 HMM，逐秒更新：</p>
+  <ul>
+    <li><b>P(做到第 k 步)</b> — SOP 位置的后验</li>
+    <li><b>P(跳过了某步)</b> — 偏差的依据</li>
+    <li><b>前置条件状态</b><br>
+      <span style="color:#1f8a4c;font-weight:700">已确认</span> / <span style="color:#c2413a;font-weight:700">冲突</span> / <span style="color:#b7791f;font-weight:700">未知</span>
+      <br><span style="font-size:12.5px;color:#5f6b7a">每个值带来源：video@32s · human@37s</span></li>
+  </ul>
+  <p style="margin-top:8px;font-size:12.5px;color:#5f6b7a">"看到了什么"与"SOP 说该做什么"分开；<br>试剂身份靠 SOP 顺序 + 状态推断，不靠 VLM 猜。</p>
+</div>
+
+<!-- ============ MODULE 3 ============ -->
+<div class="box m3" style="left:1110px; top:118px; width:330px; height:330px">
+  <h3><span class="n">3</span>状态 → 要不要打断<span class="file">agent.py</span></h3>
+  <div class="rule">
+    <span class="c">P(到第 u 步) ≥ 0.85</span><span>直接提示下一步</span>
+    <span class="c">0.5 – 0.85</span><span>确认式提示："开始 X 了吗？"</span>
+    <span class="c">P(跳步) ≥ 0.15</span><span>问："你做了 Y 吗？"</span>
+    <span class="c">长时间模糊 / 停滞</span><span>问在哪一步</span>
+    <span class="c">前置条件冲突</span><span>警告</span>
+    <span class="c">关键条件未知</span><span>请人确认</span>
+    <span class="c">回答"否"</span><span>暂停，交给负责人</span>
+  </div>
+  <p style="margin-top:8px;font-size:12.5px;color:#5f6b7a">简单规则作为强基线；以后可换成学习出的介入策略。</p>
+</div>
+
+<!-- ============ MODULE 4 ============ -->
+<div class="box m4" style="left:1500px; top:118px; width:260px; height:150px">
+  <h3><span class="n">4</span>话术生成<span class="file">writer.py</span></h3>
+  <p>VLM 根据当前帧 + <b>SOP 操作要点</b> + 前置条件状态，写成 1–2 句耳机里能听的话。不编造体积、时间、转速。</p>
+</div>
+
+<!-- ============ OUTPUT ============ -->
+<div class="box out" style="left:1500px; top:300px; width:260px; height:420px">
+  <h3>输出：assistant 事件流</h3>
+  <div class="ev">
+    <div><b class="k1">next_step</b>提示下一步</div>
+    <div><b class="k2">deviation</b>偏离 SOP</div>
+    <div><b class="k3">warning</b>前置条件冲突</div>
+    <div><b class="k4">question</b>问人</div>
+    <div><b class="k3">retract</b>撤回 / 纠正</div>
+    <div><b class="k6">escalate</b>交给负责人</div>
+    <div><b class="k5">done</b>流程结束</div>
+  </div>
+  <p style="margin-top:10px;font-size:13px">每条都带：<br>时间 · 内容 · 触发原因 · 视频证据 · 当时的步骤概率 · 前置条件及来源</p>
+  <p style="margin-top:10px;font-size:12.5px;color:#5f6b7a">例：29.0s <span style="color:#c2413a">deviation</span><br>"You're vortexing — the protocol requires pipetting next."</p>
+</div>
+
+<!-- ============ HUMAN ============ -->
+<div class="box hum" style="left:1110px; top:560px; width:330px; height:180px">
+  <h3>人</h3>
+  <ul>
+    <li><b>网站上的真人</b>：答问题，或改模拟答案</li>
+    <li><b>模拟操作员</b>（实验用）：按 FineBio 标注回答步骤问题；前置条件问题标注里没有，只能等真人</li>
+    <li>回答 → 作为确定证据回到 ②</li>
+  </ul>
+</div>
+
+<!-- ============ CALIBRATION ============ -->
+<div class="box cal" style="left:710px; top:560px; width:340px; height:180px">
+  <h3 style="color:#5f6b7a">离线标定（FineBio 训练集）</h3>
+  <ul>
+    <li>每类步骤的时长分布（对数正态拟合）</li>
+    <li>P(观察 | 步骤)：在 8 个训练视频上跑 ① 后统计</li>
+    <li>测试视频来自 val 集，不参与标定</li>
+  </ul>
+</div>
+
+<!-- ============ WEBSITE + EVAL ============ -->
+<div class="box web" style="left:1110px; top:800px; width:330px; height:170px">
+  <h3>网站（FastAPI）</h3>
+  <ul>
+    <li>右：视频 + AR 字幕 + 时间轴</li>
+    <li>左：assistant 消息随播放出现</li>
+    <li>遇到待答问题自动暂停，作答后 agent 带着回答重跑</li>
+  </ul>
+</div>
+<div class="box web" style="left:1500px; top:800px; width:260px; height:170px">
+  <h3>评测</h3>
+  <ul>
+    <li>对比 FineBio 的 5 秒窗口</li>
+    <li>召回率 · 精确率 · 无效提示</li>
+    <li>提问次数 · 平均延迟</li>
+    <li>是否抓到偏差</li>
+  </ul>
+</div>
+
+<!-- ============ ARROWS ============ -->
+<svg class="arrows" width="1800" height="1080">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a434e"/></marker>
+    <marker id="aq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fd1"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8326a"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker>
+  </defs>
+  <g fill="none" stroke-width="2.4">
+    <!-- video -> M1 -->
+    <path d="M290,210 L346,210" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- SOP -> M1 (step vocabulary) -->
+    <path d="M290,400 L320,400 L320,330 L346,330" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- SOP -> M2 (steps + preconditions) -->
+    <path d="M290,470 L680,470 L680,400 L706,400" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- SOP -> M4 (technique notes) -->
+    <!-- M1 -> M2 -->
+    <path d="M650,250 L706,250" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- M2 -> M3 -->
+    <path d="M1050,250 L1106,250" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- M3 -> M4 (cue) -->
+    <path d="M1440,190 L1496,190" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- M4 -> Output -->
+    <path d="M1630,268 L1630,296" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- M3 -> Output (questions / retract / escalate) -->
+    <path d="M1440,400 L1496,400" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- M3 -> Human : question -->
+    <path d="M1240,448 L1240,556" stroke="#7a3fd1" marker-end="url(#aq)"/>
+    <!-- Human -> M2 : answer as evidence -->
+    <path d="M1320,556 L1320,500 L960,500 L960,452" stroke="#b8326a" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+    <!-- Calibration -> M2 -->
+    <path d="M880,560 L880,452" stroke="#9aa3ad" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+    <!-- Output -> Website, Eval -->
+    <path d="M1630,720 L1630,796" stroke="#3a434e" marker-end="url(#a)"/>
+    <path d="M1560,720 L1560,760 L1380,760 L1380,796" stroke="#3a434e" marker-end="url(#a)"/>
+    <!-- Website <-> Human -->
+    <path d="M1200,796 L1200,744" stroke="#b8326a" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+  </g>
+</svg>
+
+<!-- arrow labels -->
+<div class="lbl" style="left:292px; top:186px">clip</div>
+<div class="lbl" style="left:656px; top:226px">观察/秒</div>
+<div class="lbl" style="left:1056px; top:226px">状态</div>
+<div class="lbl" style="left:1446px; top:166px">提示</div>
+<div class="lbl" style="left:1444px; top:376px">事件</div>
+<div class="lbl" style="left:420px; top:458px;color:#5f6b7a">步骤 + 前置条件</div>
+<div class="lbl" style="left:1250px; top:522px;color:#7a3fd1">提问</div>
+<div class="lbl" style="left:968px; top:470px;color:#b8326a">回答 = 确定证据：确认 · 撤回 · 回滚重提 · 转交负责人</div>
+<div class="lbl" style="left:888px; top:520px;color:#7d8794">先验 / 似然</div>
+<div class="lbl" style="left:1208px; top:762px;color:#b8326a">真人作答</div>
+
+<div class="legend">
+  <span><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#3a434e" stroke-width="2.4"/></svg>在线数据流（每秒）</span>
+  <span><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#7a3fd1" stroke-width="2.4"/></svg>问人</span>
+  <span><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#b8326a" stroke-width="2.4" stroke-dasharray="7 5"/></svg>人的反馈</span>
+  <span><svg width="40" height="10"><line x1="0" y1="5" x2="40" y2="5" stroke="#9aa3ad" stroke-width="2.4" stroke-dasharray="7 5"/></svg>离线标定</span>
+</div>
+</body>
+</html>
