@@ -161,6 +161,94 @@ def reset(trial: str, cond: str):
     return {"ok": True}
 
 
+@app.get("/docs/{name}")
+def docs(name: str):
+    p = ROOT / "docs" / name
+    if not p.exists() or p.parent != ROOT / "docs":
+        raise HTTPException(404)
+    return FileResponse(p)
+
+
+@app.get("/api/prompts")
+def prompts():
+    """The prompts each module actually sends, read from the code (with a filled-in example)."""
+    import dataclasses
+    from labagent import baseline, perception, writer
+    from labagent.agent import ANSWER_LATENCY, Params
+    from labagent.hmm import D_MAX
+    from labagent.protocols import COARSE_ACTIONS, PRECONDITIONS, load_protocol
+
+    proto = load_protocol(4)
+    checks = sorted({c for st in proto["steps"] for c in st["preconditions"]})
+    fake = {"ego": [(28.0 + 0.57 * i, b"") for i in range(8)]}
+    content = perception.build_prompt(proto, fake, 32.0, checks)
+    user_lines = []
+    for c in content:
+        if c["type"] == "image_url":
+            user_lines[-1] += "  [image 640×480]"
+        else:
+            user_lines.append(c["text"])
+    perception_user = "\n".join(user_lines)
+
+    ex_next = {"kind": "next_step", "step_index": 4,
+               "preconditions": {"cap_closed": {"status": "confirmed"}, "rotor_balanced": {"status": "unknown"}}}
+    ex_dev = {"kind": "deviation", "expected": ["pipetting"], "observed": "vortex",
+              "technique": proto["steps"][3]["technique"]}
+    ex_warn = {"kind": "warning", "step": "vortex", "text_hint": PRECONDITIONS["cap_closed"]["text"]}
+    ex_done = {"kind": "done", "text_hint": proto["done_fact"]}
+    sop = "\n".join(f"{x['index'] + 1}. {x['type']} — {x['technique']}" for x in proto["steps"][:3]) + "\n…"
+
+    return {
+        "model": MODEL,
+        "example_protocol": proto["name"],
+        "modules": [
+            {"id": "perception", "name": "① Video → observation (Perception)", "file": "labagent/perception.py",
+             "model": MODEL, "llm": True, "when": "every second, on the last 4 s of every view (8 frames / view)",
+             "settings": {"temperature": 0.0, "max_tokens": 350, "output": "JSON, enforced by schema (vLLM structured outputs)"},
+             "system": perception.SYSTEM, "user": perception_user,
+             "schema": perception.schema(proto["step_types"], checks)},
+            {"id": "state", "name": "② SOP → evidence state (State Tracking / Memory)", "file": "labagent/hmm.py + agent.py",
+             "model": "no LLM — explicit-duration HMM (numpy) + precondition memory", "llm": False,
+             "when": "every second, after each observation and each human answer",
+             "settings": {"eps_skip": 0.03, "emission_temper": 0.8, "max_tracked_seconds_per_step": D_MAX,
+                          "durations": "lognormal fit per step type, FineBio training split",
+                          "emissions": "P(coarse_action | step), P(step_guess | step) counted on 8 training-split trials"},
+             "memory": ["P(person is at SOP step k) for every k", "P(arrived by skipping a step)",
+                        "which steps were cued, when, or skipped",
+                        "every precondition: confirmed / conflict / unknown + source (video@t / human@t)",
+                        "conditions a person confirmed once (e.g. rotor balanced)", "open questions"]},
+            {"id": "policy", "name": "③ State → interrupt? (Policy)", "file": "labagent/agent.py",
+             "model": "no LLM — rules on the state", "llm": False, "when": "every second",
+             "settings": {**dataclasses.asdict(Params()), "answer_latency_s": ANSWER_LATENCY},
+             "rules": [
+                 "P(reached next step u) ≥ cue_thr (0.5) and ≥ confirm_hi (0.85) → speak the cue",
+                 "cue_thr ≤ P < confirm_hi → speak it as a check: \"Starting X?\"; 'not yet' → retract and wait reconfirm_gap",
+                 "P(skip) ≥ skip_ask_lo (0.15) → ask \"Did you do Y first?\"; without a person act only if P(skip) ≥ 0.5",
+                 "P in [amb_lo, cue_thr) for amb_ticks seconds → ask \"Have you started X yet?\"",
+                 "on a step longer than stall_factor × p90 → ask \"Are you still on X?\"",
+                 "precondition: ≥2 'no' from video → warning; still unknown and critical → ask a person; 'no' → hold, hand over",
+                 "an answer showing the agent was ahead → correction, roll back, re-cue later"],
+             "question_templates": [
+                 "Starting '{step}'?", "Have you started '{step}' yet?", "Are you still on '{step}'?",
+                 "It looks like you moved on to '{next+1}'. Did you do '{next}' first?",
+                 *[f"{k}: {v['ask']}  (ask_policy={v['ask_policy']})" for k, v in PRECONDITIONS.items()]]},
+            {"id": "writer", "name": "④ Cue wording (Writer)", "file": "labagent/writer.py",
+             "model": MODEL, "llm": True, "when": "only when ③ decides to speak a cue",
+             "settings": {"temperature": 0.2, "max_tokens": 120, "input": "current frame + one of the prompts below"},
+             "system": writer.SYSTEM,
+             "user_examples": {"next_step": writer._prompt(ex_next, proto), "deviation": writer._prompt(ex_dev, proto),
+                               "warning": writer._prompt(ex_warn, proto), "done": writer._prompt(ex_done, proto)}},
+            {"id": "baseline", "name": "Baseline: VLM decides directly (no state)", "file": "labagent/baseline.py",
+             "model": MODEL, "llm": True, "when": "every second (comparison condition only)",
+             "settings": {"temperature": 0.0, "max_tokens": 200},
+             "system": baseline.SYSTEM,
+             "user": "[8 frames with timestamps]\nProtocol: " + proto["name"] + "\n" + sop +
+                     "\n\nCues you already gave:\nt=1.0s [next_step] step 1: add_magnetic_beads\n\nCurrent time t=12.0s. Decide now.",
+             "schema": baseline.schema(proto["step_types"])},
+        ],
+    }
+
+
 @app.get("/video/{trial}.mp4")
 def video(trial: str):
     p = pipeline.DATA / "videos" / f"{trial}.mp4"

@@ -341,5 +341,831 @@
  "halted": {
   "qid": "P07_01_01|agent_interactive|confirm_cue|1|21.0",
   "t": 21.0
- }
+ },
+ "trace": [
+  {
+   "t": 1.0,
+   "belief": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": -0.0,
+   "next_to_cue": 1,
+   "p_reached_next": 0.0,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "starting",
+    "evidence": "At t=1.0s, hands are moving toward the cell-culture plate on the table, indicating the start of an action.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 2.0,
+   "belief": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.002,
+   "next_to_cue": 1,
+   "p_reached_next": 0.0,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "holding_plate",
+    "step_guess": "none",
+    "phase": "starting",
+    "evidence": "At t=2.0s, both hands are holding the cell-culture plate, preparing to manipulate it.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 3.0,
+   "belief": [
+    0.998,
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.015,
+   "next_to_cue": 1,
+   "p_reached_next": 0.002,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "holding_plate",
+    "step_guess": "none",
+    "phase": "in_progress",
+    "evidence": "At t=3.0s, both hands are holding the 6-well plate, with fingers on its edges, suggesting it is being tilted or rocked.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 4.0,
+   "belief": [
+    0.959,
+    0.0,
+    0.04,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.172,
+   "next_to_cue": 1,
+   "p_reached_next": 0.041,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "holding_plate",
+    "step_guess": "none",
+    "phase": "finishing",
+    "evidence": "At t=4.0s, both hands are holding the cell-culture plate, and the person is in the process of separating the plate from its lid.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 5.0,
+   "belief": [
+    0.926,
+    0.0,
+    0.073,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.274,
+   "next_to_cue": 1,
+   "p_reached_next": 0.074,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "between_steps",
+    "evidence": "At t=5.0s, the person's right hand is reaching toward a blue container on the right side of the bench, while the left hand is resting on the table near the cell-culture plate.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 6.0,
+   "belief": [
+    0.873,
+    0.0,
+    0.117,
+    0.01,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.417,
+   "next_to_cue": 1,
+   "p_reached_next": 0.127,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "starting",
+    "evidence": "At t=6.0s, the person's right hand is reaching toward a blue box on the bench, while the left hand holds a pipette; no action is being performed on any object.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 7.0,
+   "belief": [
+    0.802,
+    0.0,
+    0.168,
+    0.03,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.587,
+   "next_to_cue": 1,
+   "p_reached_next": 0.198,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "starting",
+    "evidence": "At t=7.0s, the person is holding the pipette and reaching toward the blue storage box, not yet performing a pipetting action.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 8.0,
+   "belief": [
+    0.881,
+    0.0,
+    0.026,
+    0.092,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.433,
+   "next_to_cue": 1,
+   "p_reached_next": 0.119,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_reagent",
+    "step_guess": "add_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=8.0s, the pipette is positioned over the blue reagent bottle, with the tip inside it, indicating reagent is being drawn.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 9.0,
+   "belief": [
+    0.865,
+    0.0,
+    0.035,
+    0.099,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.482,
+   "next_to_cue": 1,
+   "p_reached_next": 0.135,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "between_steps",
+    "evidence": "At t=9.0s, the person's left hand is resting on the cell-culture plate, and the right hand is holding the pipette away from any object, indicating no active pipetting or handling.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 10.0,
+   "belief": [
+    0.897,
+    0.003,
+    0.003,
+    0.095,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.367,
+   "next_to_cue": 1,
+   "p_reached_next": 0.103,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=10.0s, the pipette tip is inside a well of the cell-culture plate, and the person is holding the plate with one hand while pipetting with the other.",
+    "unclear": [
+     "which reagent is in the pipette"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 11.0,
+   "belief": [
+    0.907,
+    0.009,
+    0.0,
+    0.082,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.349,
+   "next_to_cue": 1,
+   "p_reached_next": 0.093,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=11.0s, the pipette tip is inside a well of the cell-culture plate, and the person is holding the plate steady with their left hand while dispensing liquid with the pipette in their right hand.",
+    "unclear": [
+     "which reagent is being dispensed"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 12.0,
+   "belief": [
+    0.909,
+    0.019,
+    0.0,
+    0.069,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.361,
+   "next_to_cue": 1,
+   "p_reached_next": 0.091,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=12.0s, the pipette tip is inside a well of the cell-culture plate, and the person is holding the plate steady with their left hand while pipetting.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 13.0,
+   "belief": [
+    0.892,
+    0.033,
+    0.0,
+    0.072,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.42,
+   "next_to_cue": 1,
+   "p_reached_next": 0.108,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "add_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=13.0s, the pipette tip is inside a well of the cell-culture plate, dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 14.0,
+   "belief": [
+    0.88,
+    0.056,
+    0.0,
+    0.061,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.465,
+   "next_to_cue": 1,
+   "p_reached_next": 0.12,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "finishing",
+    "evidence": "At t=14.0s, the pipette is still inside the cell-culture plate, and the person is moving the pipette away from the plate, indicating the aspiration is finishing.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 15.0,
+   "belief": [
+    0.857,
+    0.088,
+    0.0,
+    0.051,
+    0.005,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.524,
+   "next_to_cue": 1,
+   "p_reached_next": 0.143,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=15.0s, the pipette tip is inside a well of the cell-culture plate, and the person is actively dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 16.0,
+   "belief": [
+    0.823,
+    0.128,
+    0.0,
+    0.042,
+    0.007,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.59,
+   "next_to_cue": 1,
+   "p_reached_next": 0.177,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "aspirate_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=16.0s, the pipette tip is inside a well of the cell-culture plate, and the person is actively dispensing liquid.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 17.0,
+   "belief": [
+    0.867,
+    0.077,
+    0.003,
+    0.045,
+    0.007,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.516,
+   "next_to_cue": 1,
+   "p_reached_next": 0.133,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "idle_or_reaching",
+    "step_guess": "none",
+    "phase": "between_steps",
+    "evidence": "At t=17.0s, the person is holding the yellow reagent bottle with their left hand, while the pipette is in their right hand and not in use, indicating a pause between steps.",
+    "unclear": [],
+    "checks": {
+     "cap_closed": "n/a",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 18.0,
+   "belief": [
+    0.867,
+    0.073,
+    0.001,
+    0.055,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.501,
+   "next_to_cue": 1,
+   "p_reached_next": 0.133,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_reagent",
+    "step_guess": "add_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=18.0s, the person is holding a yellow reagent bottle with one hand and a pipette with the other, appearing to draw liquid from the bottle.",
+    "unclear": [
+     "identity of the reagent in the yellow bottle"
+    ],
+    "checks": {
+     "cap_closed": "unclear",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 19.0,
+   "belief": [
+    0.713,
+    0.232,
+    0.0,
+    0.048,
+    0.006,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.76,
+   "next_to_cue": 1,
+   "p_reached_next": 0.287,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_tube",
+    "step_guess": "add_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=19.0s, the pipette tip is inside the yellow tube, and the person is holding the tube with the other hand, indicating liquid is being drawn or dispensed.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "unclear",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 20.0,
+   "belief": [
+    0.506,
+    0.45,
+    0.0,
+    0.036,
+    0.008,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 0,
+   "entropy": 0.863,
+   "next_to_cue": 1,
+   "p_reached_next": 0.494,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [],
+   "blocked_by": null,
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_tube",
+    "step_guess": "add_pbs",
+    "phase": "in_progress",
+    "evidence": "At t=20.0s, the pipette tip is inside the yellow tube, and the person is dispensing liquid from it into a well of a cell-culture plate.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "unclear",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  },
+  {
+   "t": 21.0,
+   "belief": [
+    0.33,
+    0.634,
+    0.0,
+    0.025,
+    0.011,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "map": 1,
+   "entropy": 0.8,
+   "next_to_cue": 1,
+   "p_reached_next": 0.67,
+   "cued": {
+    "0": 1.0
+   },
+   "preconditions": [],
+   "human_confirmed": {},
+   "open_questions": [
+    "P07_01_01|agent_interactive|confirm_cue|1|21.0"
+   ],
+   "blocked_by": "P07_01_01|agent_interactive|confirm_cue|1|21.0",
+   "done": false,
+   "obs": {
+    "coarse_action": "pipette_at_plate",
+    "step_guess": "add_cell_lystate",
+    "phase": "finishing",
+    "evidence": "At t=21.0s, the pipette is positioned over a well in the cell-culture plate, and the microtube is held in the other hand, indicating the final dispensing of liquid into the plate.",
+    "unclear": [
+     "reagent identity"
+    ],
+    "checks": {
+     "cap_closed": "unclear",
+     "rotor_balanced": "n/a",
+     "rotor_stopped": "n/a"
+    }
+   }
+  }
+ ]
 }

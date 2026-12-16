@@ -114,6 +114,7 @@ class State:
     done: bool = False
     away: int = 0
     conf_no: dict = field(default_factory=dict)  # step -> time of last "not yet"
+    pre: dict = field(default_factory=dict)      # "j|pid" -> {step, pid, status, source, text}
 
 
 class Agent:
@@ -133,6 +134,7 @@ class Agent:
         # interactive mode: an unanswered question stops generation until a person answers
         self.halt_on_unanswered = halt_on_unanswered
         self.halted: dict | None = None
+        self.trace: list[dict] = []  # per-tick snapshot of the state tracking memory
 
     # ---- helpers
     def _label(self, j):
@@ -169,6 +171,8 @@ class Agent:
         for pid, src in st.human_confirmed.items():
             if pid in pre and PRECONDITIONS[pid]["ask_policy"] == "once":
                 pre[pid] = {"status": "confirmed", "source": src, "text": PRECONDITIONS[pid]["text"]}
+        for pid, v in pre.items():
+            self._mem(st, j, pid, v["status"], v["source"])
         self.emit(t, "next_step", j, trigger, o, f, technique=self.steps[j]["technique"], preconditions=pre,
                   p_reached=round(f.p_ge(j), 3), **extra)
 
@@ -206,6 +210,29 @@ class Agent:
                 opts.append({"id": f"s{j}", "label": f"On {self._label(j)}", "canon_index": j})
         return opts
 
+    # ---- memory (state tracking) helpers
+    def _mem(self, st: State, j, pid, status, source):
+        st.pre[f"{j}|{pid}"] = {"step": j, "label": self._label(j), "pid": pid, "text": PRECONDITIONS[pid]["text"],
+                                "status": status, "source": source}
+
+    def _snap(self, t, st: State, f: SOPFilter, o: dict):
+        p = f.p_index()
+        u = st.u
+        self.trace.append({
+            "t": t,
+            "belief": [round(float(x), 3) for x in p],
+            "map": int(p.argmax()), "entropy": round(f.entropy(), 3),
+            "next_to_cue": u if u < self.N else None,
+            "p_reached_next": round(f.p_ge(u), 3) if u < self.N else None,
+            "cued": {str(j): (None if v is None else round(v, 2)) for j, v in st.cue_t.items()},
+            "preconditions": list(st.pre.values()),
+            "human_confirmed": dict(st.human_confirmed),
+            "open_questions": [q["qid"] for q in self.questions if q["status"] == "pending"],
+            "blocked_by": st.blocked_by,
+            "done": st.done,
+            "obs": {k: o.get(k) for k in ("coarse_action", "step_guess", "phase", "evidence", "unclear", "checks")},
+        })
+
     # ---- answers
     def apply_answer(self, t, q, st: State, o, f: SOPFilter):
         a = q["answer"]
@@ -213,6 +240,7 @@ class Agent:
         if q["kind"] == "precondition":
             pid = q["context"]["precondition"]
             src = f"{q['answered_by']}@{q['answer_t']:.1f}s"
+            self._mem(st, q["context"]["step_index"], pid, "confirmed" if a == "yes" else "conflict", src)
             if a == "yes":
                 st.human_confirmed[pid] = src
             else:
@@ -285,12 +313,15 @@ class Agent:
             yes = [ts for ts, v in vals if v == "yes"]
             no = [ts for ts, v in vals if v == "no"]
             if len(no) >= 2 and not yes:
+                self._mem(st, j, pid, "conflict", f"video@{no[-1]:.1f}s")
                 self.emit(t, "warning", j, f"precondition conflict: {pid}", o, f, precondition=pid,
                           status="conflict", source=f"video@{no[-1]:.1f}s", text_hint=spec["text"])
             elif yes:
+                self._mem(st, j, pid, "confirmed", f"video@{yes[-1]:.1f}s")
                 self.emit(t, "precondition", j, f"{pid} confirmed by video", o, f, precondition=pid,
                           status="confirmed", source=f"video@{yes[-1]:.1f}s", silent=True)
             elif pid in st.human_confirmed and spec["ask_policy"] == "once":
+                self._mem(st, j, pid, "confirmed", st.human_confirmed[pid])
                 self.emit(t, "precondition", j, f"{pid} confirmed earlier", o, f, precondition=pid,
                           status="confirmed", source=st.human_confirmed[pid], silent=True)
             elif self.mode == "ask" and spec["ask_policy"] == "once" and \
@@ -298,11 +329,13 @@ class Agent:
                 self.emit(t, "precondition", j, f"{pid}: awaiting earlier confirmation", o, f, precondition=pid,
                           status="unknown", source="pending question", silent=True)
             elif self.mode == "ask" and spec["ask_policy"] != "never":
+                self._mem(st, j, pid, "unknown", "asked a person")
                 self.ask(t, "precondition", spec["ask"], [
                     {"id": "yes", "label": "Yes, confirmed"},
                     {"id": "no", "label": "No / not sure — hold and hand over to the supervisor"},
                 ], st, o, f, {"precondition": pid, "step": self.types[j], "step_index": j}, blocking=False)
             else:
+                self._mem(st, j, pid, "unknown", "video unclear")
                 self.emit(t, "precondition", j, f"{pid} unknown (not asked)", o, f, precondition=pid,
                           status="unknown", source="none", silent=True)
 
@@ -311,10 +344,15 @@ class Agent:
         P, N = self.P, self.N
         st = State()
         f = SOPFilter(self.types, self.stats, self.emis)
+        prev = None
         for idx, o in enumerate(obs):
             t = o["t"]
+            if prev is not None:
+                self._snap(prev["t"], st, f, prev)  # memory after the previous tick
             if st.done or self.halted is not None:
+                prev = None
                 break
+            prev = o
             # answers that have arrived by now
             for q in list(st.pending):
                 if q["status"] == "answered" and q["answer_t"] <= t:
@@ -411,9 +449,11 @@ class Agent:
                 if since >= self._dur(last, "p50") and st.away >= P.done_away_ticks:
                     self.emit(t, "done", last, "last step looks finished", o, f, text_hint=self.p["done_fact"])
                     st.done = True
+        if prev is not None:
+            self._snap(prev["t"], st, f, prev)
         if not st.done and st.u >= N and obs and self.halted is None:
             self.emit(end_t or obs[-1]["t"], "done", N - 1, "end of recording", obs[-1], f, text_hint=self.p["done_fact"])
         for q in self.questions:
             q.pop("_applied", None)
-        return {"events": self.events, "questions": self.questions,
+        return {"events": self.events, "questions": self.questions, "trace": self.trace,
                 "halted": ({"qid": self.halted["qid"], "t": self.halted["t"]} if self.halted else None)}

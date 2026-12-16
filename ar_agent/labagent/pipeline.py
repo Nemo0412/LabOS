@@ -115,6 +115,7 @@ def finalize(cfg, cond: str, res: dict, with_video: bool = True) -> dict:
         "metrics": evaluate(res["events"], cfg["gt"]),
         "gt": cfg["gt"]["interrupts"],
         "halted": res.get("halted"),
+        "trace": res.get("trace", []),
     }
     q = res["questions"]
     out["metrics"]["questions"] = len(q)

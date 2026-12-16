@@ -73,7 +73,21 @@ tr.click{cursor:pointer} tr.click:hover{background:#f2f5fb}
 .b-deviation,.b-escalate{border-left-color:var(--bad)}.b-warning,.b-correction,.b-retract{border-left-color:var(--warn)}
 .b-done{border-left-color:var(--ok)}.b-q{border-left-color:var(--q);background:#faf7ff}
 .b-q.open{box-shadow:0 0 0 2px rgba(122,63,209,.35)}
-.runwrap .card .vid{position:sticky;top:70px}
+.rightcol{display:flex;flex-direction:column}
+.memhead{margin-bottom:8px}
+.memcard .pre td{white-space:normal}
+.memgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;font-size:13px}
+.memgrid>div{min-width:0}
+.mlist{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.mrow{display:grid;grid-template-columns:22px minmax(0,1fr) 96px;gap:2px 6px;padding:4px 8px;border-bottom:1px solid #f0f2f5;font-size:12.5px;align-items:center}
+.mrow .mi{color:var(--muted);font-family:var(--mono)} .mrow .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mrow .ms{grid-column:2 / 4;font-size:11px;color:var(--muted)}
+.mrow .mb{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+.m-cued{background:#f4fbf6} .m-skip{background:#fff6f5} .m-next{background:#fff8ec} .m-next .ms{color:#a5620f;font-weight:600}
+.m-map{outline:2px solid var(--accent);outline-offset:-2px} .m-map .ms{color:var(--accent)}
+pre.code{background:#0f1720;color:#e6edf3;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;margin:4px 0}
+table.kv td{padding:3px 10px 3px 0;border:none;white-space:normal;font-size:13px} table.kv td:first-child{color:var(--muted);width:200px}
+.jump{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.modcard ul{margin:4px 0;padding-left:20px;font-size:13px;line-height:1.55}
 .halt{margin-top:8px;padding:9px 12px;border-radius:8px;background:#f3ecff;color:#4b2a8a;font-size:13px;border:1px solid #d9c8fb}
 .halt.done{background:#ecf8f1;color:#1f6b3f;border-color:#bfe5cf}
 .notyet{position:absolute;top:0;bottom:16px;right:0;background:repeating-linear-gradient(45deg,rgba(240,242,245,.92),rgba(240,242,245,.92) 6px,rgba(226,230,235,.92) 6px,rgba(226,230,235,.92) 12px);border-left:2px solid var(--q)}
@@ -117,7 +131,7 @@ code{font-family:var(--mono);font-size:12px;background:#f0f2f5;padding:1px 4px;b
 <body>
 <header>
   <h1>LabAgent · AR bench assistant</h1>
-  <nav><a href="#/" id="nav-home">Overview</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
+  <nav><a href="#/" id="nav-home">Overview</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
   <div class="sp"></div>
   <span class="muted" style="font-size:12px">model</span>
   <select id="model"></select>
@@ -151,6 +165,8 @@ function route(){
   $("#nav-home").classList.toggle("on", h==="/"); $("#nav-q").classList.toggle("on", h.startsWith("/questions"));
   refreshBadge();
   if(h.startsWith("/run/")){const [,, m, t, c] = h.split("/"); return viewRun(m,t,c)}
+  $("#nav-pipe").classList.toggle("on", h.startsWith("/pipeline"));
+  if(h.startsWith("/pipeline")) return viewPipeline();
   if(h.startsWith("/questions")) return viewQuestions();
   return viewHome();
 }
@@ -224,13 +240,16 @@ async function viewRun(model, trial, cond){
       <div class=stream id=stream></div>
       <div id=haltbar></div>
     </div>
-    <div class=card>
+    <div class=rightcol><div class=card>
       <div class=vid><video id=v src="/video/${trial}.mp4" controls preload=auto></video><div class=viewtag>ego</div><div class=ar id=ar></div></div>
       <div class=lanes id=lanes></div>
       <p class=muted style="font-size:12px;margin:8px 0 0">Ground-truth 5-s windows (blue next step · red deviation · green done) · assistant cues (<span style="color:var(--ok)">■</span> correct · <span style="color:var(--bad)">■</span> wrong step/time) · questions (<span style="color:var(--q)">■</span>) · corrections (<span style="color:var(--warn)">■</span>). Click to seek.</p>
     </div>
+    <div class="card memcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">State Tracking (Memory)</h2><a href="#/pipeline" style="font-size:12px">pipeline &amp; prompts →</a></div>
+      <p class=muted style="font-size:12px;margin:2px 0 8px">What the agent holds in memory at the current video time — follows playback.</p>
+      <div id=memory></div></div></div>
    </div>`;
-  drawMetrics(); drawLanes(DUR); drawHalt(); renderStream(0, true);
+  drawMetrics(); drawLanes(DUR); drawHalt(); renderStream(0, true); MEM_T=-1; renderMemory(0);
   $("#allev").onchange = () => renderStream($("#v").currentTime, true);
   const v = $("#v"); v.ontimeupdate = () => tick(v.currentTime);
   v.onseeked = () => { SEEN_PAUSE = new Set([...SEEN_PAUSE].filter(id => (RUN.qmap[id]?.t ?? 0) < v.currentTime)); renderStream(v.currentTime, true) };
@@ -304,6 +323,7 @@ function renderStream(t, force){
 }
 function tick(t){
   $("#ph").style.left = pct(t,DUR);
+  renderMemory(t);
   renderStream(t, false);
   const recent = RUN.events.filter(e=>["next_step","deviation","warning","done","question","correction","retract","escalate"].includes(e.kind) && e.t<=t && t-e.t<6 && evText(e)).slice(-2);
   $("#ar").innerHTML = recent.map(e=>`<div class="cap ${e.kind}"><small>${e.kind.replace("_"," ")}${e.label?" · "+esc(e.label):""}</small>${esc(evText(e))}</div>`).join("");
@@ -321,10 +341,80 @@ async function answerInline(qid, id, btn){
   try{
     const r = await api("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({qid,answer:id,who:localStorage.getItem("who")||""})});
     await loadRun(ROUTE.model, ROUTE.trial, ROUTE.cond);
-    drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true);
+    drawMetrics(); drawLanes(DUR); drawHalt(); LASTN=-1; renderStream(t, true); MEM_T=-1; renderMemory(t);
     toast(RUN.halted ? `Got it. The agent continued to ${RUN.halted.t.toFixed(1)}s and has a new question.` : `Got it. Agent updated.`); refreshBadge();
     v.play();
   }catch(e){toast("Error: "+e.message); renderStream(t, true)}
+}
+
+// ------------------------------------------------------------------ pipeline page
+async function viewPipeline(){
+  const d = await api("/api/prompts");
+  const pre = (txt) => `<pre class=code>${esc(txt)}</pre>`;
+  const mod = m => `
+   <div class="card modcard" id="mod-${m.id}">
+     <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${esc(m.name)}</h2>
+       <span class="pill ${m.llm?'k-next_step':'k-done'}">${m.llm?'LLM':'no LLM'}</span><code>${esc(m.file)}</code></div>
+     <table class=kv style="margin-top:8px"><tr><td>Model</td><td><b>${esc(m.model)}</b></td></tr><tr><td>When</td><td>${esc(m.when)}</td></tr>
+       ${Object.entries(m.settings||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(typeof v==='object'?JSON.stringify(v):v)}</td></tr>`).join("")}</table>
+     ${m.memory?`<h3 style="margin-top:12px">What it keeps in memory</h3><ul>${m.memory.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+     ${m.rules?`<h3 style="margin-top:12px">Rules</h3><ul>${m.rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+     ${m.question_templates?`<h3 style="margin-top:12px">Question templates (no LLM)</h3>${pre(m.question_templates.join("\n"))}`:""}
+     ${m.system?`<h3 style="margin-top:12px">System prompt</h3>${pre(m.system)}`:""}
+     ${m.user?`<h3 style="margin-top:12px">User prompt <span class=muted style="text-transform:none;font-weight:400">(filled-in example: ${esc(d.example_protocol)})</span></h3>${pre(m.user)}`:""}
+     ${m.user_examples?`<h3 style="margin-top:12px">User prompt per event <span class=muted style="text-transform:none;font-weight:400">(+ the current frame)</span></h3>${Object.entries(m.user_examples).map(([k,v])=>`<div style="margin:6px 0 2px"><span class="pill k-${k}">${k}</span></div>${pre(v)}`).join("")}`:""}
+     ${m.schema?`<details style="margin-top:10px"><summary>Output JSON schema</summary>${pre(JSON.stringify(m.schema,null,2))}</details>`:""}
+   </div>`;
+  $("#app").innerHTML = `
+   <div class=card><h2>Pipeline</h2>
+     <p class=muted style="margin-top:0">Only ① and ④ call a model (the same local VLM, <b>${esc(d.model)}</b>). ② State Tracking (Memory) and ③ Policy are plain code, so the state and every decision can be inspected. Prompts below are read live from the code.</p>
+     <div class=jump>${d.modules.map(m=>`<a href="#" data-id="${m.id}">${esc(m.name)}</a>`).join("")}</div>
+     <a href="/docs/architecture.pdf" target=_blank><img src="/docs/architecture.png" alt="architecture" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px"></a>
+     <p class=muted style="font-size:12px;margin:6px 0 0">Click the diagram for the PDF.</p></div>
+   ${d.modules.map(mod).join("")}`;
+  document.querySelectorAll(".jump a").forEach(a=>a.onclick=ev=>{ev.preventDefault(); $("#mod-"+a.dataset.id).scrollIntoView({behavior:"smooth"})});
+}
+
+// ------------------------------------------------------------------ memory panel
+function snapAt(t){
+  const tr = RUN.trace || []; let lo=0, hi=tr.length-1, best=null;
+  while(lo<=hi){const mid=(lo+hi)>>1; if(tr[mid].t<=t+0.05){best=tr[mid]; lo=mid+1} else hi=mid-1}
+  return best;
+}
+let MEM_T = -1;
+function renderMemory(t){
+  const el = $("#memory"); if(!el) return;
+  const s = snapAt(t);
+  if(!s){ el.innerHTML = `<p class=muted>Memory is empty before the first second.</p>`; MEM_T=-1; return }
+  if(s.t === MEM_T) return; MEM_T = s.t;
+  const steps = RUN.protocol.steps;
+  const rows = steps.map((name,j)=>{
+    const p = s.belief[j]||0, c = s.cued[String(j)];
+    let st = "", cls = "";
+    if(c !== undefined && c !== null) { st = `cued ${c.toFixed(1)}s`; cls="m-cued" }
+    else if(c === null) { st = "skipped / unseen"; cls="m-skip" }
+    if(j === s.next_to_cue) { st = `next to cue · P(reached)=${(s.p_reached_next*100).toFixed(0)}%`; cls="m-next" }
+    return `<div class="mrow ${cls} ${j===s.map?'m-map':''}" ${j===s.map?'id=mapRow':''}><span class=mi>${j+1}</span><span class=mn>${esc(name)}</span>
+      <span class=mb><span class=bar style="width:${Math.max(1,p*90)}px"></span>${(p*100).toFixed(0)}%</span><span class=ms>${st}${j===s.map?' ◀ most likely now':''}</span></div>`}).join("");
+  const pre = s.preconditions.length ? `<table class=pre>${s.preconditions.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.text)}</td><td class="st-${x.status}">${x.status}</td><td class=muted>${esc(x.source)}</td></tr>`).join("")}</table>` : `<span class=muted>none yet</span>`;
+  const qs = s.open_questions.length ? s.open_questions.map(id=>{const q=RUN.qmap[id]; return `<div>• ${esc(q?q.text:id)} <span class=muted>(${q?q.t.toFixed(1)+"s":""}${s.blocked_by===id?", blocking cues":""})</span></div>`}).join("") : `<span class=muted>none</span>`;
+  const o = s.obs || {};
+  const chk = Object.entries(o.checks||{}).filter(([k,v])=>v!=="n/a").map(([k,v])=>`${k}=${v}`).join(" · ");
+  el.innerHTML = `
+    <div class=memhead><b>@ ${s.t.toFixed(1)}s</b> <span class=muted>uncertainty (entropy) ${s.entropy.toFixed(2)}${s.done?" · protocol done":""}</span></div>
+    <div class=memgrid>
+      <div><h3>① Perception saw (last 4 s)</h3>
+        <div><span class=pill style="color:var(--accent)">${esc(o.coarse_action)}</span> guess <b>${esc(o.step_guess)}</b> · ${esc(o.phase)}</div>
+        <div class=muted style="margin-top:4px">${esc(o.evidence)}</div>
+        ${o.unclear&&o.unclear.length?`<div style="margin-top:4px"><b>can't see:</b> ${esc(o.unclear.join("; "))}</div>`:""}
+        ${chk?`<div style="margin-top:4px"><b>checks:</b> ${esc(chk)}</div>`:""}
+        <h3 style="margin-top:12px">Preconditions</h3>${pre}
+        <h3 style="margin-top:12px">Open questions</h3>${qs}
+        ${Object.keys(s.human_confirmed).length?`<h3 style="margin-top:12px">Confirmed by a person</h3>${Object.entries(s.human_confirmed).map(([k,v])=>`<div>${esc(k)} <span class=muted>${esc(v)}</span></div>`).join("")}`:""}
+      </div>
+      <div><h3>② Where in the SOP</h3><div class=mlist id=mlist>${rows}</div></div>
+    </div>`;
+  const m = $("#mapRow"), L = $("#mlist"); if(m && L) L.scrollTop = m.offsetTop - L.offsetTop - 60;
 }
 
 // ------------------------------------------------------------------ questions
