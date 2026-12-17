@@ -7,7 +7,7 @@ the head motion), 1.3 ms/frame on one CPU core in Python + OpenCV (Ryzen 9 9950X
 
 `held_object.py` adds, per hand, the **object it is holding**: a rough mask, its box and a hand+object box that grows
 to take in the object when the hand looks like it is holding something (the region to crop for a VLM). Same rules:
-classical, no setup. Hands + held object: 3.7 ms/frame.
+classical, no setup. Hands + held object: 6.1 ms/frame.
 
 Builds on the idea in `imu_hand_pipeline/` (separate hand motion from head motion). Neural networks (SAM 3, MediaPipe)
 are used only offline, in `reference.py`, to score the method.
@@ -84,26 +84,29 @@ two greyscale side cameras could add 3D); needs the RGB camera, while Aria's own
 
 ## Held object
 
-A held object moves with the hand. Every 3rd frame the step compares the frame with the one 9 frames (0.3 s) earlier,
-at the same 160x120 working size:
+A held object moves with the hand. The step groups tracked points by their motion over time (the idea behind
+GenMatter, done with classical parts):
 
-1. *Two motions*: head motion (the hand method's corner + RANSAC homography fit) and the hand's own motion (a
-   move + turn + scale transform fitted with RANSAC to dense optical flow (DIS) on the hand blob).
-2. *Regions*: the picture is cut into small regions that follow edges (watershed from seeds 4 px apart).
-3. *Votes*: each region within 4 palm radii of the hand, on the finger side of the wrist, is predicted from the old
-   frame both ways. Hand prediction clearly better (mean error < 0.85 x scene error - 1 grey level): "held";
-   the reverse: "scene"; else no vote. Deciding per region instead of per pixel is what makes this work: single pixels
-   are too noisy.
-4. *Memory*: votes go into a map per hand that moves with the palm and fades (x0.85 per step, ~1 s). Object = net "held"
-   regions touching the hand. Between steps the last mask moves with the palm.
-5. *Holding or empty*: step 4 finds "something" next to most moving hands (the hand's own outline, its shadow, what it
-   is reaching for). A hand curled around an object is less solid (blob area / convex hull area: median 0.83 holding,
-   0.92 empty), leaves gaps inside its hull, and its object reaches further. `held_score` = sum of the three, each
-   centred and scaled by its median and spread on tuning clips A; `holding` = object found and `held_score` >= -0.49
-   (keeps 80% of carrying hands on A). Only then does `grasp_box` grow past the hand.
+1. *Points*: corners are tracked frame to frame at 320x240 (pyramidal Lucas-Kanade; a point is kept only if tracking
+   it back lands within 0.5 px), topped up every 3rd frame to 1500 points.
+2. *Two motions*, every 3rd frame over the last 9 frames (0.3 s): head motion = homography (RANSAC) fitted to all
+   points alive over that time; hand motion = move + turn + scale fitted with RANSAC to dense optical flow (DIS) on the
+   hand blob at 160x120 (gloves have too few corners to fit it from points).
+3. *Point scores*: each point within 8 palm radii of the hand, on the finger side of the wrist, is predicted back 0.3 s
+   both ways. Where the two predictions differ by >= 2 px: score = (scene error - hand error) / (scene error + hand
+   error + 0.5): near +1 for a point that moved with the hand, near -1 for one that stayed with the scene. Each point
+   keeps a fading mean of its scores (x0.8 per step), so the evidence travels with the point and stays when the hand
+   stops.
+4. *Object region*: points with mean score > 0.1 are object points. The region is the convex hull of the object points
+   that chain to the hand (each within 2 palm radii of the blob or of a point already in), plus the blob pixels near
+   them, minus the blob. Between steps the last region moves with the palm.
+5. *Holding or empty*: `held_score` = how many object points there are (log, centred and scaled) + a hand-shape term (a
+   hand curled around something is less solid, leaves gaps inside its convex hull, and its object reaches further).
+   Constants are means and spreads on tuning clips A; `holding` = object found and `held_score` >= -0.21 (keeps 80% of
+   carrying hands on A). Only then does `grasp_box` grow past the hand.
 
-Output per hand: `holding`, `held_score`, `object_mask` (160x120), `object_box`, `grasp_box` (hand + object when holding,
-else the hand's box), in 640x480 pixels.
+Output per hand: `holding`, `held_score`, `points`, `object_mask` (160x120, a rough region), `object_box`, `grasp_box`
+(hand + object when holding, else the hand's box), in 640x480 pixels. `HeldObjects.step` takes the 640x480 frame.
 
 **Reference** (`reference_objects.py`, offline): SAM 3 masks for 19 lab-object prompts (pipette, tube, plate, ...).
 A SAM 3 hand *carries* an object when the object touches it and, while the hand moves (>= 12 px in 0.3 s after head
@@ -111,46 +114,64 @@ motion is removed), the object's mask moves with the hand rather than staying pu
 object it touches stayed put; other cases are not scored. Objects merely touched (a plate under a resting hand) are not
 "carried": motion cannot see them and they are not what the hand is working with.
 
-"any object" = every object step 4 finds; "holding" = the default output (step 5).
+"any object" = every object step 4 finds; "holding" = the default output (step 5). Previous version = region votes
+(below), shown for the default output.
 
 | Clips | method | object found | object box IoU | hand+object box IoU | object inside hand+object box | object reported on an empty hand |
 |---|---|---|---|---|---|---|
 | tuning A | hand box only | - | - | 0.40 | 0.42 | - |
-| tuning A | any object | 0.98 | 0.27 | 0.54 | 0.76 | 0.91 |
-| tuning A | **holding** | 0.78 | 0.22 | 0.52 | 0.70 | 0.45 |
+| tuning A | any object | 0.95 | 0.28 | 0.53 | 0.73 | 0.76 |
+| tuning A | **holding** | 0.78 | 0.24 | 0.52 | 0.71 | 0.31 |
+| tuning A | previous version | 0.78 | 0.22 | 0.52 | 0.70 | 0.45 |
 | tuning B | hand box only | - | - | 0.44 | 0.36 | - |
-| tuning B | any object | 0.91 | 0.21 | 0.47 | 0.72 | 0.85 |
-| tuning B | **holding** | 0.78 | 0.18 | 0.44 | 0.65 | 0.50 |
+| tuning B | any object | 0.90 | 0.23 | 0.52 | 0.69 | 0.82 |
+| tuning B | **holding** | 0.86 | 0.22 | 0.51 | 0.68 | 0.35 |
+| tuning B | previous version | 0.78 | 0.18 | 0.44 | 0.65 | 0.50 |
 | test (8, never tuned on) | hand box only | - | - | 0.55 | 0.59 | - |
-| test (8, never tuned on) | any object | 0.92 | 0.21 | 0.52 | 0.80 | 0.88 |
-| test (8, never tuned on) | **holding** | 0.69 | 0.15 | 0.52 | 0.75 | 0.33 |
+| test (8, never tuned on) | any object | 0.90 | 0.24 | 0.55 | 0.79 | 0.83 |
+| test (8, never tuned on) | **holding** | 0.70 | 0.18 | 0.54 | 0.76 | 0.30 |
+| test (8, never tuned on) | previous version | 0.69 | 0.15 | 0.52 | 0.75 | 0.33 |
 
 What this means, on the test clips: when a hand carries something, the hand+object box contains 3/4 of it instead of
-3/5, so a crop sent to a VLM shows more of what the hand is working with; an empty moving hand gets a (false) object a
-third of the time instead of almost always. The box also takes in some spill, so its overlap with the true hand+object
-box does not improve (0.52 vs 0.55). The object's own box is rough (IoU 0.15-0.27): thin pipette tips (1-2 px at
-160x120) and plain plastic give few votes, and nearby things that move with the hand (sleeve, parts of the hand the
-colour blob missed) get some. Holding vs empty is the weakest part: the three shape/reach cues separate them with AUC
-0.71 (A) / 0.73 (B); no other cue tried did better (object size, vote strength, stability over time, contrast with
-the bench, fingertip count: AUC 0.49-0.63).
+3/5, so a crop sent to a VLM shows more of what the hand is working with; an empty moving hand gets a (false) object 30%
+of the time. Against the previous version every column moves the right way, but on test only a little (object box IoU
+0.15 -> 0.18, false objects 0.33 -> 0.30); on B more (hand+object box IoU 0.44 -> 0.51, false objects 0.50 -> 0.35).
+The box still takes in some spill, so its overlap with the true hand+object box is no better than the hand's own box
+(0.54 vs 0.55). As a mask (A+B carrying hands): 28% of our object pixels are on the object (previous 24%) and we mark
+53% of the object (previous 30%). Holding vs empty: AUC 0.78 (A) / 0.85 (B), previous 0.71 / 0.73.
 
-What was tried (tuning clips A, carried objects, object box IoU / hand+object box IoU, unless noted):
+What was tried. Per-region cues, carrying hands of A+B, AUC of object regions vs scene regions (vs hand parts the colour
+blob missed):
 
-| Approach | Result |
+| Cue | AUC |
 |---|---|
-| hand box stretched toward the fingers | 0.22 / 0.46 |
-| change mask next to the hand (frame differencing after head motion) | ~0.05 (touched objects) |
-| dense flow per pixel, residual = hand motion | 0.23 / 0.51; floods plain areas |
-| + flow only on edges, + move/turn/scale hand motion | same |
-| colour (even the object's true colours, from SAM 3) | mask IoU 0.13: transparent plates show the bench, white pipettes match paper and coats |
-| edge regions (perfectly chosen) | 0.26 at 160x120 |
-| **regions + two-motion votes (final)** | **0.27 / 0.54** |
-| + closeness, brightness, finger-side terms | no better on B |
-| all settings (reach, gap, memory, thresholds, seeds) | flat within 0.01 |
+| one step's motion vote, grey error (previous version) | 0.75 (0.49) |
+| same, averaged over 0.1, 0.3, 0.6 s | 0.78 (0.48) |
+| structural similarity (SSIM) instead of grey error | 0.73 (0.46) |
+| gradient direction agreement | 0.68 |
+| edges that move with the hand (chamfer, 160x120; per edge pixel at 320x240 with orientation: 0.64) | 0.61 |
+| spectral-residual saliency (Hou & Zhang 2007) on a crop around the hand | 0.67 (0.75) |
+| frequency-tuned saliency / colour contrast with the bench | 0.41 / 0.48 |
+| edge density | 0.67 |
+| the hand method's YCrCb colour table (objects are 1% hand-coloured, the scene 3%) | 0.50 |
+| distance to the hand / hand-relative position (palm radii along and across the fingers) | 0.79 / 0.78 |
+| sum of motion, distance, position, saliency | 0.85, but boxes no better (object box IoU A 0.25, B 0.18) |
+| **tracked points whose 0.3 s path follows the hand (final)** | **0.89 per point (0.65)** |
 
-Ceilings: our hand blob + a perfect object gives hand+object box IoU 0.81; perfectly chosen regions give object box IoU
-0.78 at 160x120 (0.91 at 320x240). The loss is in deciding which regions are held: one step's motion score separates
-object regions from the scene with AUC 0.73 and from leftover hand regions not at all (0.45).
+Other attempts: an object colour table like the hand's (YCrCb bins more common on the object than around it) gives mask
+IoU 0.13 even when built from the object's true pixels in the same frame, 0.06 from the previous second (transparent
+plates show the bench, white pipettes match paper and coats). Chaining hand motion frame by frame from tracked points
+separates better (0.93) but breaks on 55% of hands (gloves have few corners), hence dense flow for the hand. Turning
+object points into a mask: a watershed flood from the points spills over plain coat and bench (no corners there to stop
+it); superpixels holding object points miss too much; the hull was best. Keeping region votes where points confirm them
+adds little. Moving the arm cut from the wrist toward the palm changes nothing: the wrong pixels sit in the same
+hand-relative area as real objects. Lighter tracking (9 px window, 10 iterations) and a 400-point homography fit cost
+nothing in accuracy.
+
+Ceilings: our hand blob + a perfect object gives hand+object box IoU 0.81. Half of the carried objects reach more than
+4 palm radii from the blob (median 3.8, 90th percentile 7), mostly pipettes. Remaining loss: scene points right next to
+the hand that slide along its edge (where the hand covers the background) score as moving with it: in one step a
+quarter of the scene points within 2 palm radii score above 0.3, against 4% further out.
 
 **UMI** (Universal Manipulation Interface: 6 public demo videos from real.stanford.edu, a GoPro with a fisheye lens
 fixed to a handheld gripper, pick a cup and place it on a saucer):
@@ -159,12 +180,12 @@ fixed to a handheld gripper, pick a cup and place it on a saucer):
   is bolted to the gripper, whose ArUco tags give the strongest corners, so the head-motion fit follows the gripper and
   the table gets learned as "hand". The fisheye lens also breaks the homography until the frames are undistorted
   (UMI's published GoPro calibration, `cv2.fisheye`; a headset ships its own calibration).
-- *Held-object step, given the gripper* (SAM 3 mask, prompt "robotic arm"; head motion fitted outside it; frames
-  undistorted; cup carried = touches the gripper and stays put in the picture while the scene moves; 60 carrying /
-  122 empty decided frames; "any object" mode, since the holding score is built for hands): hand+object box contains
-  **0.97** of the carried cup (gripper box alone 0.61), box IoU 0.93 vs 0.88. The object's own box is unusable
-  (IoU 0.05): votes also land on the table seen between the fingers and on gripper edges the SAM 3 mask misses, and an
-  object is reported on 0.98 of empty grippers.
+- *Held-object step, given the gripper* (SAM 3 mask, prompt "robotic arm"; head motion from points off the gripper;
+  frames undistorted; cup carried = touches the gripper and stays put in the picture while the scene moves; 60 carrying
+  / 122 empty decided frames): hand+object box contains **all** of the carried cup (cover 1.00; gripper box alone
+  0.61), box IoU 0.93 vs 0.88. The object's own box is unusable (IoU 0.05): everything fixed to the camera moves "with
+  the hand", including gripper parts the SAM 3 mask misses, so an object is reported on 0.98 of empty grippers (0.88
+  with the holding score, which is built for hands).
 
 Test scripts and data: `D:\labos\umi` (not in this folder: one-off harness).
 
@@ -173,7 +194,7 @@ Test scripts and data: `D:\labos\umi` (not in this folder: one-off harness).
 | File | What |
 |---|---|
 | `hand_points.py` | the method (`HandPoints.step(frame)`), Aria-style record, operation count; `python hand_points.py video.mp4 out.jsonl` |
-| `held_object.py` | held object per hand (`HeldObjects.step(small, hands, t)`); `python held_object.py video.mp4 out.jsonl` |
+| `held_object.py` | held object per hand (`HeldObjects.step(frame, hands, t)`); `python held_object.py video.mp4 out.jsonl` |
 | `config.py` | paths (environment variables) and the clip lists |
 | `reference.py` | offline reference: clip frames, SAM 3 masks, MediaPipe points (install notes inside) |
 | `reference_objects.py` | offline held-object reference: SAM 3 object masks, carried / empty hands |

@@ -73,7 +73,7 @@ def run_clip(vid):
     for t in range(len(F)):
         f = np.array(F[t])
         hands = hp.step(f)
-        objs = ho.step(f[hp.o::hp.c["step"], hp.o::hp.c["step"]], hands, t)
+        objs = ho.step(f, hands, t)
         if t % C.SCORE_EVERY == 0:
             ours[t] = [dict(palm=h["palm"], object_box=o["object_box"], grasp_box=o["grasp_box"], holding=o["holding"],
                             grasp_any=ho.full_box(box_of(h["blob"] if o["object_mask"] is None else h["blob"] | o["object_mask"])),

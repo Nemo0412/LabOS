@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Side-by-side held-object videos per clip: left = ours (blue hand outline, cyan held object when the hand is judged to
-be holding something, yellow hand+object box),
+"""Side-by-side held-object videos per clip: left = ours (blue hand outline, green dots = tracked points that move with
+the hand, cyan held object when the hand is judged to be holding something, yellow hand+object box),
 right = SAM 3 (green hands, red = the object each hand touches most), 30 fps, 20 s from a cold start. The reference
 exists every 3rd frame and is held between. Needs reference_objects.py first.
 
@@ -48,9 +48,17 @@ def touched(hands, objs, p=HELD):
     return H, out
 
 
-def ours(frame, hands, objs):
+def ours(frame, hands, objs, ho):
     v = frame.copy()
     for h, o in zip(hands, objs):
+        if h["side"] in ho.ev and len(ho.pts):
+            cnt = ho.cnt[h["side"]]
+            on = (cnt > 0) & (ho.ev[h["side"]] > ho.c["thr"] * np.maximum(cnt, 1e-9))
+            R = cv2.resize(ho.region(h).astype(np.uint8), (640, 480), interpolation=cv2.INTER_NEAREST) > 0
+            for p in ho.pts[on]:
+                x, y = int(2 * p[0] + 1), int(2 * p[1] + 1)
+                if 0 <= x < 640 and 0 <= y < 480 and R[y, x]:
+                    cv2.circle(v, (x, y), 2, GREEN, -1, cv2.LINE_AA)
         if o["holding"]:
             m = cv2.resize(o["object_mask"].astype(np.uint8), (640, 480), interpolation=cv2.INTER_NEAREST) > 0
             v[m] = (v[m] * 0.45 + np.array(CYAN) * 0.55).astype(np.uint8)
@@ -59,7 +67,7 @@ def ours(frame, hands, objs):
         cv2.drawContours(v, cs, -1, BLUE, 2, cv2.LINE_AA)
         g = o["grasp_box"]
         cv2.rectangle(v, g[:2], g[2:], YELLOW, 2)
-    _label(v, "Ours: blue hand, cyan held object, yellow box", (255, 230, 120))
+    _label(v, "Ours: blue hand, green points move with it, cyan object, yellow box", (255, 230, 120))
     return v
 
 
@@ -84,11 +92,11 @@ def render(args):
     for k in range(len(F)):
         f = np.array(F[k])
         hands = hp.step(f)
-        objs = ho.step(f[hp.o::hp.c["step"], hp.o::hp.c["step"]], hands, k)
+        objs = ho.step(f, hands, k)
         if k in ob:
             last = reference(f, *touched(hm[k], ob[k]))
         im = np.full((480, 1280 + GAP, 3), 255, np.uint8)
-        im[:, :640] = ours(f, hands, objs)
+        im[:, :640] = ours(f, hands, objs, ho)
         im[:, 640 + GAP:] = last if last is not None else f
         w.write(im)
     w.close()
