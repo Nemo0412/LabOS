@@ -169,9 +169,13 @@ hand-relative area as real objects. Lighter tracking (9 px window, 10 iterations
 nothing in accuracy.
 
 Ceilings: our hand blob + a perfect object gives hand+object box IoU 0.81. Half of the carried objects reach more than
-4 palm radii from the blob (median 3.8, 90th percentile 7), mostly pipettes. Remaining loss: scene points right next to
-the hand that slide along its edge (where the hand covers the background) score as moving with it: in one step a
-quarter of the scene points within 2 palm radii score above 0.3, against 4% further out.
+4 palm radii from the blob (median 3.8, 90th percentile 7), mostly pipettes. Remaining loss: about 6 in 10 object
+points lie on the scene (A+B carrying hands). Scene points near the hand are the most likely to score as moving with it
+(in one step a quarter of those within 2 palm radii score above 0.3, against 4% further out), but there are many more
+scene points further out, so false object points sit at a median 1.85 palm radii from the blob (true ones 0.63).
+Two explanations tested and ruled out: points sliding along the hand's edge (their tracking error is lower than true
+object points', median 13 vs 21, so filtering on it removes object points) and a flat-scene head-motion model
+(fitting the scene motion locally around each hand instead of one homography for the frame changes nothing).
 
 **UMI** (Universal Manipulation Interface: 6 public demo videos from real.stanford.edu, a GoPro with a fisheye lens
 fixed to a handheld gripper, pick a cup and place it on a saucer):
