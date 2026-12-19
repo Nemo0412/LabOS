@@ -251,6 +251,60 @@ def prompts():
     }
 
 
+CONTENT = pipeline.DATA / "content"
+
+
+def _attach_cues(steps: list[dict], interrupts: list[dict]) -> None:
+    """Give every step the assistant cue (FineBio interrupt label) that announces it."""
+    for s in steps:
+        s["assistant"] = []
+    if not steps:
+        return
+    for it in interrupts:
+        if it["kind"] == "done":
+            steps[-1]["assistant"].append(it)
+            continue
+        cands = [s for s in steps if s["step"] == it["step"]] or steps
+        best = min(cands, key=lambda s: abs(s["start_sec"] - it.get("best_time_sec", it["time_sec"])))
+        best["assistant"].append(it)
+
+
+_content_rows: dict[str, dict] = {}
+
+
+@app.get("/api/content")
+def content_list():
+    rows = []
+    for p in sorted(CONTENT.glob("*.json")) if CONTENT.exists() else []:
+        if p.stem not in _content_rows:
+            r = json.loads(p.read_text())
+            _content_rows[p.stem] = {"trial": r["trial_id"], "protocol_id": r["protocol_id"],
+                                     "protocol": r["protocol_name"], "n_steps": len(r["steps"]),
+                                     "captioner": r.get("captioner_vlm")}
+        rows.append(_content_rows[p.stem])
+    total = len(list((pipeline.DATA / "annotations").glob("*.json")))
+    return {"trials": rows, "total_trials": total}
+
+
+@app.get("/api/content/{trial}")
+def content_trial(trial: str):
+    p = CONTENT / f"{trial}.json"
+    if not p.exists():
+        raise HTTPException(404, "no content captions for this trial yet")
+    r = json.loads(p.read_text())
+    gt = json.loads((pipeline.DATA / "annotations" / f"{trial}.json").read_text())
+    _attach_cues(r["steps"], gt["interrupts"])
+    return r
+
+
+@app.get("/content_thumb/{trial}/{step}/{k}.jpg")
+def content_thumb(trial: str, step: int, k: int, t: float = 0.0):
+    p = CONTENT / "thumbs" / trial / f"{step:03d}_{k}.jpg"
+    if p.exists():
+        return FileResponse(p, media_type="image/jpeg")
+    return frame(trial, t)
+
+
 @app.get("/video/{trial}.mp4")
 def video(trial: str):
     p = pipeline.DATA / "videos" / f"{trial}.mp4"

@@ -128,13 +128,37 @@ table.kv td{padding:3px 10px 3px 0;border:none;white-space:normal;font-size:13px
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;opacity:0;transition:opacity .3s;max-width:420px}
 .toast.show{opacity:1}
 code{font-family:var(--mono);font-size:12px;background:#f0f2f5;padding:1px 4px;border-radius:4px}
-@media (max-width:1000px){.runwrap,.mods{grid-template-columns:1fr}}
+/* step content */
+.cwrap{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.cwrap .left{position:sticky;top:64px}
+.segbar{position:relative;height:30px;margin-top:10px;border-radius:6px;overflow:hidden;background:#eef0f3;cursor:pointer}
+.seg{position:absolute;top:0;bottom:0;border-right:1px solid #fff;font-size:10px;color:#fff;overflow:hidden;white-space:nowrap;padding:8px 3px 0;text-overflow:ellipsis}
+.seg.on{outline:3px solid var(--ink);outline-offset:-3px;z-index:1}
+.steps{height:calc(100vh - 150px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.stc{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;background:#fff;padding:10px 12px;cursor:pointer}
+.stc.on{box-shadow:0 0 0 2px rgba(35,87,217,.35);background:#f7f9ff}
+.stc .sh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.stc .sh b{font-size:14px}.stc .t{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.stc .cap{margin-top:6px;font-size:14px}
+.stc .hands{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin-top:6px;font-size:12.5px}
+.stc .hands span:nth-child(odd){color:var(--muted)}
+.stc .objs{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.stc .objs span{font-size:11px;background:#f0f2f5;border-radius:10px;padding:1px 8px}
+.stc .asst{margin-top:8px;font-size:13px;background:#f3f6ff;border-radius:6px;padding:6px 8px}
+.stc .asst small{color:var(--accent);font-weight:600;margin-right:6px}
+.stc .thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:8px}
+.stc .thumbs img{width:100%;border-radius:3px;display:block}
+.stc details{margin-top:6px;font-size:12px}
+.stc details div{font-family:var(--mono);font-size:11.5px;color:#334}
+.ccur{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:14px}
+.ccur small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+@media (max-width:1000px){.runwrap,.mods,.cwrap{grid-template-columns:1fr}.cwrap .left{position:static}}
 </style>
 </head>
 <body>
 <header>
   <h1>LabAgent · AR bench assistant</h1>
-  <nav><a href="#/" id="nav-home">Overview</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
+  <nav><a href="#/" id="nav-home">Overview</a><a href="#/content" id="nav-content">Step content</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
   <div class="sp"></div>
   <span class="muted" style="font-size:12px">model</span>
   <select id="model"></select>
@@ -167,6 +191,9 @@ function route(){
   const h = location.hash.slice(1) || "/";
   $("#nav-home").classList.toggle("on", h==="/"); $("#nav-q").classList.toggle("on", h.startsWith("/questions"));
   refreshBadge();
+  $("#nav-content").classList.toggle("on", h.startsWith("/content"));
+  if(h.startsWith("/content/")) return viewContent(h.split("/")[2]);
+  if(h.startsWith("/content")) return viewContentList();
   if(h.startsWith("/run/")){const [,, m, t, c] = h.split("/"); return viewRun(m,t,c)}
   $("#nav-pipe").classList.toggle("on", h.startsWith("/pipeline"));
   if(h.startsWith("/pipeline")) return viewPipeline();
@@ -501,6 +528,75 @@ async function submit(qid, id, btn){
     toast(`Saved. Agent re-run: recall ${r.metrics.recall}, ${r.metrics.questions} questions, ${r.pending} still waiting.`);
   }catch(e){toast("Error: "+e.message)}
   viewQuestions(); refreshBadge();
+}
+// ------------------------------------------------------------------ step content
+const SEG_COLORS = ["#2357d9","#1f8a4c","#b7791f","#7a3fd1","#c2413a","#0e7c86","#8a5a2b","#4f5d75","#d04f8f","#3a7d44"];
+function fmtT(t){const m=Math.floor(t/60), s=(t%60).toFixed(1).padStart(4,"0"); return `${m}:${s}`}
+async function viewContentList(){
+  const d = await api("/api/content");
+  const byP = {};
+  d.trials.forEach(r => (byP[r.protocol_id] ??= {name:r.protocol, rows:[]}).rows.push(r));
+  const cap = d.trials[0] ? d.trials[0].captioner : "";
+  let html = `<div class=card><h2>Step content captions</h2>
+    <div class=muted>For every FineBio step: what is visibly done, by which hand, with which objects — next to the assistant cue that announces the step.
+    ${d.trials.length} / ${d.total_trials} trials captioned${cap?` · captioner <code>${esc(cap)}</code>`:""}.</div></div>`;
+  for(const pid of Object.keys(byP).sort()){
+    const g = byP[pid];
+    html += `<div class=card><h3>Protocol ${pid} · ${esc(g.name)} (${g.rows.length})</h3><table><tr><th>trial</th><th class=num>steps</th></tr>
+      ${g.rows.map(r=>`<tr class=click onclick="location.hash='#/content/${r.trial}'"><td>${r.trial}</td><td class=num>${r.n_steps}</td></tr>`).join("")}</table></div>`;
+  }
+  $("#app").innerHTML = html;
+}
+let CT = null;
+async function viewContent(trial){
+  CT = await api(`/api/content/${trial}`);
+  const steps = CT.steps;
+  const types = [...new Set(steps.map(s=>s.step))];
+  const col = s => SEG_COLORS[types.indexOf(s.step) % SEG_COLORS.length];
+  const v0 = steps.length ? steps[0].start_sec : 0, v1 = steps.length ? steps[steps.length-1].end_sec : 1;
+  const span = Math.max(v1 - v0, 1);
+  $("#app").innerHTML = `
+  <div class=card style="padding:10px 16px"><a href="#/content">← all trials</a> &nbsp; <b>${CT.trial_id}</b> · ${esc(CT.protocol_name)} · ${steps.length} steps
+    <span class=muted> · captioner <code>${esc(CT.captioner_vlm)}</code>, ${CT.frames_per_step} frames / step</span></div>
+  <div class=cwrap>
+    <div class=left>
+      <div class=vid><video id=cv controls preload=metadata src="/video/${CT.trial_id}.mp4"></video></div>
+      <div class=segbar id=segbar>${steps.map((s,i)=>`<div class=seg data-i=${i} title="${esc(s.step)}" style="left:${100*(s.start_sec-v0)/span}%;width:${100*(s.end_sec-s.start_sec)/span}%;background:${col(s)}">${esc(s.step)}</div>`).join("")}</div>
+      <div class=ccur id=ccur><small>now</small>Play the video or click a step.</div>
+    </div>
+    <div class=steps id=steps>${steps.map((s,i)=>stepCard(s,i,col(s))).join("")}</div>
+  </div>`;
+  const v = $("#cv");
+  const seek = i => {v.currentTime = steps[i].start_sec + 0.05; v.play().catch(()=>{})};
+  document.querySelectorAll(".seg").forEach(el => el.onclick = e => {e.stopPropagation(); seek(+el.dataset.i)});
+  document.querySelectorAll(".stc").forEach(el => el.onclick = e => {if(e.target.closest("details")) return; seek(+el.dataset.i)});
+  let last = -2;
+  v.ontimeupdate = () => {
+    const t = v.currentTime;
+    const i = steps.findIndex(s => t >= s.start_sec && t < s.end_sec);
+    if(i === last) return; last = i;
+    document.querySelectorAll(".seg,.stc").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
+    const s = steps[i];
+    $("#ccur").innerHTML = s ? `<small>now · step ${i+1} · ${esc(s.step)}</small>${esc(s.caption||"")}` :
+      `<small>now · ${fmtT(t)}</small><span class=muted>between steps</span>`;
+    if(s) document.querySelector(`.stc[data-i="${i}"]`).scrollIntoView({block:"nearest", behavior:"smooth"});
+  };
+}
+function stepCard(s, i, color){
+  const asst = (s.assistant||[]).map(a=>`<div class=asst><small>assistant · ${esc(a.kind.replace("_"," "))} @ ${a.time_sec.toFixed(1)}s</small>${esc(a.text)}</div>`).join("");
+  const objs = (s.objects||[]).map(o=>`<span>${esc(o)}</span>`).join("");
+  const atom = (s.atomic||[]).map(a=>`<div>${a.start.toFixed(1)}–${a.end.toFixed(1)}s ${esc(a.hand)}: ${esc(a.verb)} ${esc(a.manip)}${a.affected?" → "+esc(a.affected):""}</div>`).join("");
+  return `<div class=stc data-i=${i} style="border-left-color:${color}">
+    <div class=sh><span class=t>#${i+1}</span><b>${esc(s.step)}</b>${s.occurrence>1?`<span class=muted>(${s.occurrence}${["","st","nd","rd"][s.occurrence]||"th"} time)</span>`:""}
+      <span class=t>${fmtT(s.start_sec)} – ${fmtT(s.end_sec)} · ${(s.end_sec-s.start_sec).toFixed(1)}s</span></div>
+    <div class=cap>${esc(s.caption||"")}</div>
+    <div class=hands><span>left hand</span><span>${esc(s.left_hand||"—")}</span><span>right hand</span><span>${esc(s.right_hand||"—")}</span>
+      <span>end state</span><span>${esc(s.end_state||"—")}</span></div>
+    ${objs?`<div class=objs>${objs}</div>`:""}
+    ${asst}
+    <div class=thumbs>${(s.frame_times||[]).map((t,k)=>`<img loading=lazy src="/content_thumb/${CT.trial_id}/${i}/${k}.jpg?t=${t}" title="${t}s">`).join("")}</div>
+    <details><summary>FineBio hand operations (${(s.atomic||[]).length})</summary>${atom||"<div>none labeled</div>"}</details>
+  </div>`;
 }
 boot();
 </script>
