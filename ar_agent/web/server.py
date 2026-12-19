@@ -34,6 +34,7 @@ def db():
                  answer TEXT, note TEXT, who TEXT, ts REAL)""")
     c.execute("""CREATE TABLE IF NOT EXISTS reruns(id INTEGER PRIMARY KEY AUTOINCREMENT, model TEXT, trial TEXT,
                  condition TEXT, ts REAL, recall REAL, n_questions INTEGER)""")
+    c.execute("""CREATE TABLE IF NOT EXISTS edits(trial TEXT, key TEXT, value TEXT, ts REAL, PRIMARY KEY(trial, key))""")
     return c
 
 
@@ -270,31 +271,110 @@ def _attach_cues(steps: list[dict], interrupts: list[dict]) -> None:
 
 
 _content_rows: dict[str, dict] = {}
+INTERACTIVE = "agent_interactive"
+
+
+def _content_trials() -> list[str]:
+    """Trials shown on the content page: captioned and with an interactive agent session."""
+    if not CONTENT.exists():
+        return []
+    return [p.stem for p in sorted(CONTENT.glob("*.json")) if (RUNS_ROOT / MODEL / p.stem / f"{INTERACTIVE}.json").exists()]
+
+
+@app.on_event("startup")
+def _warm_up():
+    """Load perception, emission model and video handles so the first answer re-runs in well under a second."""
+    def go():
+        for t in _content_trials():
+            with _lock:
+                pipeline.run_condition(t, INTERACTIVE, web_answers(MODEL, t, INTERACTIVE))
+    threading.Thread(target=go, daemon=True).start()
 
 
 @app.get("/api/content")
 def content_list():
     rows = []
-    for p in sorted(CONTENT.glob("*.json")) if CONTENT.exists() else []:
-        if p.stem not in _content_rows:
-            r = json.loads(p.read_text())
-            _content_rows[p.stem] = {"trial": r["trial_id"], "protocol_id": r["protocol_id"],
-                                     "protocol": r["protocol_name"], "n_steps": len(r["steps"]),
-                                     "captioner": r.get("captioner_vlm")}
-        rows.append(_content_rows[p.stem])
-    total = len(list((pipeline.DATA / "annotations").glob("*.json")))
-    return {"trials": rows, "total_trials": total}
+    for trial in _content_trials():
+        if trial not in _content_rows:
+            r = json.loads((CONTENT / f"{trial}.json").read_text())
+            _content_rows[trial] = {"trial": r["trial_id"], "protocol_id": r["protocol_id"],
+                                    "protocol": r["protocol_name"], "n_steps": len(r["steps"]),
+                                    "captioner": r.get("captioner_vlm")}
+        run = load_run(MODEL, trial, INTERACTIVE)
+        rows.append({**_content_rows[trial], "n_answered": len(web_answers(MODEL, trial, INTERACTIVE)),
+                     "halted": run.get("halted")})
+    return {"trials": rows, "model": MODEL}
 
 
 @app.get("/api/content/{trial}")
 def content_trial(trial: str):
-    p = CONTENT / f"{trial}.json"
-    if not p.exists():
-        raise HTTPException(404, "no content captions for this trial yet")
-    r = json.loads(p.read_text())
+    if trial not in _content_trials():
+        raise HTTPException(404, "only trials with an interactive agent session are shown")
+    r = json.loads((CONTENT / f"{trial}.json").read_text())
     gt = json.loads((pipeline.DATA / "annotations" / f"{trial}.json").read_text())
     _attach_cues(r["steps"], gt["interrupts"])
+    r["edits"] = _edits(trial)
     return r
+
+
+# Edit keys: "c:{step}:{caption|left_hand|right_hand|end_state|objects}" content fields,
+# "a:{step}:{kind}:{label}" assistant text, "a:{step}:manual" assistant text written by hand,
+# "s:{step}" = "silent" | "speak" (overrides whether the assistant talks in that step).
+def _edits(trial: str) -> dict[str, str]:
+    with db() as c:
+        return dict(c.execute("SELECT key, value FROM edits WHERE trial=?", (trial,)).fetchall())
+
+
+class Edit(BaseModel):
+    trial: str
+    key: str
+    value: str | None = None  # None reverts to the generated value
+
+
+@app.post("/api/edits")
+def save_edit(e: Edit):
+    with db() as c:
+        if e.value is None:
+            c.execute("DELETE FROM edits WHERE trial=? AND key=?", (e.trial, e.key))
+        else:
+            c.execute("INSERT OR REPLACE INTO edits VALUES (?,?,?,?)", (e.trial, e.key, e.value, time.time()))
+    return {"ok": True}
+
+
+SPOKEN_KINDS = ("next_step", "deviation", "warning", "done", "retract", "correction", "escalate")
+
+
+@app.get("/api/content/{trial}/export")
+def export_trial(trial: str):
+    """Per-step labels with every edit applied: content, speak/silence, assistant text, questions."""
+    r = content_trial(trial)
+    ed = r.pop("edits")
+    run = load_run(MODEL, trial, INTERACTIVE)
+    wa = web_answers(MODEL, trial, INTERACTIVE)
+    qmap = {q["qid"]: q for q in run["questions"]}
+    starts = [s["start_sec"] for s in r["steps"]]
+    seg = lambda t: max([i for i, s in enumerate(starts) if s <= t], default=0)
+    steps = []
+    for i, s in enumerate(r["steps"]):
+        for f in ("caption", "left_hand", "right_hand", "end_state"):
+            s[f] = ed.get(f"c:{i}:{f}", s.get(f))
+        if f"c:{i}:objects" in ed:
+            s["objects"] = [x.strip() for x in ed[f"c:{i}:objects"].split(",") if x.strip()]
+        evs = [e for e in run["events"] if seg(e["t"]) == i]
+        said = [{"t": e["t"], "kind": e["kind"], "label": e.get("label"),
+                 "text": ed.get(f"a:{i}:{e['kind']}:{e.get('label')}", e.get("text") or "")}
+                for e in evs if e["kind"] in SPOKEN_KINDS]
+        if ed.get(f"a:{i}:manual"):
+            said.append({"t": s["start_sec"], "kind": "manual", "label": None, "text": ed[f"a:{i}:manual"]})
+        silent = ed.get(f"s:{i}", "speak" if said else "silent") == "silent"
+        qs = [{"t": e["t"], "text": e.get("text"), "options": qmap.get(e.get("qid"), {}).get("options"),
+               "answer": wa.get(e.get("qid")) or qmap.get(e.get("qid"), {}).get("answer")}
+              for e in evs if e["kind"] == "question"]
+        steps.append({k: s.get(k) for k in ("index", "step", "occurrence", "start_sec", "end_sec", "caption",
+                                            "left_hand", "right_hand", "end_state", "objects")}
+                     | {"silence": silent, "assistant": [] if silent else said, "questions": qs})
+    return {"trial_id": trial, "protocol_name": r["protocol_name"], "agent_halted_at": (run.get("halted") or {}).get("t"),
+            "n_edits": len(ed), "steps": steps}
 
 
 @app.get("/content_thumb/{trial}/{step}/{k}.jpg")

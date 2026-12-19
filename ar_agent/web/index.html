@@ -150,15 +150,65 @@ code{font-family:var(--mono);font-size:12px;background:#f0f2f5;padding:1px 4px;b
 .stc .thumbs img{width:100%;border-radius:3px;display:block}
 .stc details{margin-top:6px;font-size:12px}
 .stc details div{font-family:var(--mono);font-size:11.5px;color:#334}
-.ccur{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:14px}
-.ccur small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.ccur{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.ccur .nowhead{font-size:12px;color:var(--muted);font-family:var(--mono)}
+:root{--c-content:#0e7c86; --c-asst:#2357d9; --c-ask:#7a3fd1}
+.blk{margin-top:8px;border-radius:8px;padding:8px 10px;border:1px solid}
+.blk .bl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.blk .bl span{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+.blk.content{background:#effafa;border-color:#b9e3e6}.blk.content .bl{color:var(--c-content)}
+.blk.asst{background:#f0f4ff;border-color:#c5d4fb}.blk.asst .bl{color:var(--c-asst)}
+.blk.ask{background:#f7f2ff;border-color:#dccbfb}.blk.ask .bl{color:var(--c-ask)}
+.blk.empty{background:#fafafa;border-color:var(--line);color:var(--muted);font-size:12.5px}
+.blk.empty .bl{color:var(--muted)}
+.blk .item+.item{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.1)}
+.blk .tm{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-right:6px}
+.blk .qtext{font-weight:600}
+.blk .opt{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:3px 4px 0 0;background:#fff}
+.blk .opt.sel{border-color:var(--c-ask);background:var(--c-ask);color:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.legend .blk{margin:0;flex:1;min-width:220px;font-size:12.5px}
+.legend .blk b{font-size:18px;display:block}
+.blk.mem{background:#fff8ec;border-color:#f1d9a8}.blk.mem .bl{color:#a5620f}
+.blk.ask.open{box-shadow:0 0 0 3px rgba(122,63,209,.35)}
+.blk .qopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.blk button.qopt{font:inherit;font-size:13px;padding:5px 12px;border-radius:7px;border:1px solid var(--c-ask);background:#fff;color:var(--c-ask);cursor:pointer;font-weight:600}
+.blk button.qopt:hover{background:var(--c-ask);color:#fff}
+.blk button.qopt:disabled{opacity:.6;cursor:wait}
+.memline{margin-top:6px;padding-top:5px;border-top:1px dashed #b9e3e6;font-size:12px;color:#a5620f}
+.memline .y{color:var(--ok);font-weight:600}.memline .n{color:var(--bad);font-weight:600}
+.blk details.ref{margin-top:6px;font-size:12px;color:var(--muted)}
+.cwrap .left{max-height:calc(100vh - 80px);overflow:auto}
+.memcard .memgrid{grid-template-columns:1fr 1fr;font-size:12px}
+.seglock{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,rgba(240,242,245,.95),rgba(240,242,245,.95) 6px,rgba(226,230,235,.95) 6px,rgba(226,230,235,.95) 12px);border-left:2px solid var(--q);z-index:2}
+.seglock span{position:absolute;top:8px;left:6px;font-size:10px;color:var(--muted);white-space:nowrap}
+.stc.locked{opacity:.65;cursor:default}
+.ed{outline:none;border-radius:4px;padding:0 2px;cursor:text;white-space:pre-wrap}
+.ed:hover{background:rgba(0,0,0,.045);box-shadow:inset 0 -1px 0 #b8bec7}
+.ed:focus{background:#fff;box-shadow:0 0 0 2px var(--accent)}
+.ed.edited{background:#fff1bf}
+.ed:empty:before{content:attr(data-ph);color:var(--muted);font-style:italic}
+a.rev{margin-left:6px;font-size:11px;color:var(--muted);text-decoration:none;white-space:nowrap}
+a.rev:hover{color:var(--bad)}
+.blk .bl a.rev{text-transform:none;letter-spacing:0;font-weight:500}
+.silsw{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;text-transform:none;letter-spacing:0}
+.silsw button{font:inherit;font-size:11.5px;font-weight:600;padding:2px 9px;border:none;background:#fff;color:var(--muted);cursor:pointer}
+.silsw button.on{background:var(--ink);color:#fff}
+.silnote{font-size:12.5px;color:var(--ink);margin:2px 0 4px}
+.silenced{opacity:.45;text-decoration:line-through}
+.spk{font-weight:700!important;color:var(--muted)!important;letter-spacing:.04em!important}
+.spk.on{color:var(--c-asst)!important}
+.livefoot{font-size:12.5px;color:var(--muted);padding:6px 4px}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.resetbtn{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;color:var(--muted)}
 @media (max-width:1000px){.runwrap,.mods,.cwrap{grid-template-columns:1fr}.cwrap .left{position:static}}
 </style>
 </head>
 <body>
 <header>
   <h1>LabAgent · AR bench assistant</h1>
-  <nav><a href="#/" id="nav-home">Overview</a><a href="#/content" id="nav-content">Step content</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
+  <nav><a href="#/" id="nav-home">Overview</a><a href="#/content" id="nav-content">Live demo</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
   <div class="sp"></div>
   <span class="muted" style="font-size:12px">model</span>
   <select id="model"></select>
@@ -532,68 +582,251 @@ async function submit(qid, id, btn){
 // ------------------------------------------------------------------ step content
 const SEG_COLORS = ["#2357d9","#1f8a4c","#b7791f","#7a3fd1","#c2413a","#0e7c86","#8a5a2b","#4f5d75","#d04f8f","#3a7d44"];
 function fmtT(t){const m=Math.floor(t/60), s=(t%60).toFixed(1).padStart(4,"0"); return `${m}:${s}`}
+const LEGEND = cap => `
+    <div class="blk content"><div class=bl>Content</div>What is visibly done in each step: caption, left / right hand, objects, end state${cap?` (<code>${esc(cap)}</code>)`:""}, plus which step the agent's memory thinks it is.</div>
+    <div class="blk asst"><div class=bl>Assistant output</div>Whether the assistant speaks or stays silent (🔊 / 🔇) and what it says — generated live by the agent, changes with your answers, editable.</div>
+    <div class="blk ask"><div class=bl>Question to human</div>When vision cannot decide, the agent asks. The video stops until you pick an answer.</div>
+    <div class="blk mem"><div class=bl>State Tracking (Memory)</div>Where in the SOP the agent thinks you are. Your answer updates it, then everything after it is regenerated.</div>`;
 async function viewContentList(){
   const d = await api("/api/content");
-  const byP = {};
-  d.trials.forEach(r => (byP[r.protocol_id] ??= {name:r.protocol, rows:[]}).rows.push(r));
   const cap = d.trials[0] ? d.trials[0].captioner : "";
-  let html = `<div class=card><h2>Step content captions</h2>
-    <div class=muted>For every FineBio step: what is visibly done, by which hand, with which objects — next to the assistant cue that announces the step.
-    ${d.trials.length} / ${d.total_trials} trials captioned${cap?` · captioner <code>${esc(cap)}</code>`:""}.</div></div>`;
-  for(const pid of Object.keys(byP).sort()){
-    const g = byP[pid];
-    html += `<div class=card><h3>Protocol ${pid} · ${esc(g.name)} (${g.rows.length})</h3><table><tr><th>trial</th><th class=num>steps</th></tr>
-      ${g.rows.map(r=>`<tr class=click onclick="location.hash='#/content/${r.trial}'"><td>${r.trial}</td><td class=num>${r.n_steps}</td></tr>`).join("")}</table></div>`;
-  }
-  $("#app").innerHTML = html;
+  $("#app").innerHTML = `<div class=card><h2>Interactive step view</h2>
+    <div class=legend>${LEGEND(cap)}</div></div>
+  <div class=card><h3>Trials</h3><table>
+    <tr><th>trial</th><th>protocol</th><th class=num>steps</th><th class=num>your answers</th><th>status</th></tr>
+    ${d.trials.map(r=>`<tr class=click onclick="location.hash='#/content/${r.trial}'"><td>${r.trial}</td><td>${r.protocol_id} · ${esc(r.protocol)}</td>
+      <td class=num>${r.n_steps}</td><td class=num>${r.n_answered}</td>
+      <td>${r.halted?`<span style="color:var(--q)">⏸ waiting for your answer at ${r.halted.t.toFixed(1)}s</span>`:`<span style="color:var(--ok)">✓ all questions answered</span>`}</td></tr>`).join("")}</table></div>`;
 }
-let CT = null;
+
+let CT = null, CGATE = null, CG = Infinity;
+const SPEAK_SEC = 5;
+const ASST_KINDS = ["next_step","deviation","warning","done","retract","correction","escalate"];
+async function loadContentRun(){
+  RUN = await api(`/api/run/${OV.active_model}/${CT.trial_id}/agent_interactive`);
+  RUN.qmap = Object.fromEntries(RUN.questions.map(q=>[q.qid,q]));
+  CGATE = RUN.events.find(e => e.kind==="question" && needsPerson(RUN.qmap[e.qid])) || null;
+  CG = CGATE ? CGATE.t : (RUN.halted ? RUN.halted.t : Infinity);
+  MEM_T = -1;
+}
+const segIndex = t => { let k = 0; CT.steps.forEach((s,i) => { if(s.start_sec <= t) k = i }); return k };
+const eventsOf = i => RUN.events.filter(e => e.t <= CG + 0.05 && segIndex(e.t) === i);
+const E = (k, d) => CT.edits[k] ?? d;
+function edField(key, orig, cls="", ph=""){
+  const edited = key in CT.edits;
+  return `<span class="ed ${cls} ${edited?'edited':''}" contenteditable=true spellcheck=false data-key="${esc(key)}" data-orig="${esc(orig||"")}" data-ph="${esc(ph)}">${esc(E(key, orig||""))}</span>${edited?revLink(key):""}`;
+}
+const revLink = key => `<a href="#" class=rev data-key="${esc(key)}" title="revert to the generated text">↺ revert</a>`;
+function spokenOf(i){
+  const evs = eventsOf(i), said = new Set(evs.filter(e => ASST_KINDS.includes(e.kind)).map(e => e.label));
+  return evs.filter(e => ASST_KINDS.includes(e.kind) || (e.kind==="question" && e.instruction && !said.has(e.label)));
+}
+const aKey = (i, e) => `a:${i}:${e.kind}:${e.label}`;
+const aOrig = e => e.kind==="question" ? e.instruction : evText(e);
+function isSilent(i){
+  const v = CT.edits[`s:${i}`];
+  return v ? v === "silent" : !spokenOf(i).length && !CT.edits[`a:${i}:manual`];
+}
+// everything the assistant actually says, after silence switches and text edits
+function utterances(){
+  const out = [];
+  CT.steps.forEach((s, i) => {
+    if(s.start_sec > CG + 0.05 || isSilent(i)) return;
+    spokenOf(i).forEach(e => out.push({t:e.t, kind:e.kind==="question"?"next_step":e.kind, label:e.label, text:E(aKey(i,e), aOrig(e))}));
+    const m = CT.edits[`a:${i}:manual`]; if(m) out.push({t:s.start_sec, kind:"manual", label:"", text:m});
+  });
+  return out.sort((a, b) => a.t - b.t);
+}
+async function saveEdit(key, value){
+  await api("/api/edits", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({trial:CT.trial_id, key, value})});
+  if(value === null) delete CT.edits[key]; else CT.edits[key] = value;
+  CT.utt = utterances(); LASTNOW = ""; renderNow(Math.min($("#cv").currentTime, CG));
+}
+
 async function viewContent(trial){
   CT = await api(`/api/content/${trial}`);
+  await loadContentRun();
   const steps = CT.steps;
   const types = [...new Set(steps.map(s=>s.step))];
   const col = s => SEG_COLORS[types.indexOf(s.step) % SEG_COLORS.length];
-  const v0 = steps.length ? steps[0].start_sec : 0, v1 = steps.length ? steps[steps.length-1].end_sec : 1;
-  const span = Math.max(v1 - v0, 1);
+  const v0 = 0, v1 = steps.length ? steps[steps.length-1].end_sec + 2 : 1;
+  CT.span = v1 - v0;
   $("#app").innerHTML = `
-  <div class=card style="padding:10px 16px"><a href="#/content">← all trials</a> &nbsp; <b>${CT.trial_id}</b> · ${esc(CT.protocol_name)} · ${steps.length} steps
-    <span class=muted> · captioner <code>${esc(CT.captioner_vlm)}</code>, ${CT.frames_per_step} frames / step</span></div>
+  <div class=card style="padding:10px 16px"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+    <a href="#/content">← trials</a><b>${CT.trial_id}</b><span class=muted>${esc(CT.protocol_name)} · ${steps.length} steps · agent ${esc(OV.active_model)}</span>
+    <span style="flex:1"></span><span class=muted style="font-size:12px">✎ click any Content or Assistant text to edit · Enter saves · Esc cancels</span>
+    <a class=resetbtn href="/api/content/${trial}/export" download="${trial}_labels.json">Download edited labels (JSON)</a>
+    <button class=resetbtn id=creset>Start over (clear my answers)</button></div>
+    <div class=legend>${LEGEND(CT.captioner_vlm)}</div><div id=cstatus></div></div>
   <div class=cwrap>
     <div class=left>
-      <div class=vid><video id=cv controls preload=metadata src="/video/${CT.trial_id}.mp4"></video></div>
-      <div class=segbar id=segbar>${steps.map((s,i)=>`<div class=seg data-i=${i} title="${esc(s.step)}" style="left:${100*(s.start_sec-v0)/span}%;width:${100*(s.end_sec-s.start_sec)/span}%;background:${col(s)}">${esc(s.step)}</div>`).join("")}</div>
-      <div class=ccur id=ccur><small>now</small>Play the video or click a step.</div>
+      <div class=vid><video id=cv controls preload=auto src="/video/${CT.trial_id}.mp4"></video></div>
+      <div class=segbar id=segbar>${steps.map((s,i)=>`<div class=seg data-i=${i} title="${esc(s.step)}" style="left:${100*(s.start_sec-v0)/CT.span}%;width:${100*(s.end_sec-s.start_sec)/CT.span}%;background:${col(s)}">${esc(s.step)}</div>`).join("")}<div id=seglock></div></div>
+      <div class=ccur id=ccur></div>
+      <div class="blk mem memcard" style="margin-top:10px"><div class=bl>State Tracking (Memory)<span>what the agent holds in memory at the current video time</span></div><div id=memory></div></div>
     </div>
-    <div class=steps id=steps>${steps.map((s,i)=>stepCard(s,i,col(s))).join("")}</div>
+    <div class=steps id=steps></div>
   </div>`;
+  CT.col = col;
   const v = $("#cv");
-  const seek = i => {v.currentTime = steps[i].start_sec + 0.05; v.play().catch(()=>{})};
-  document.querySelectorAll(".seg").forEach(el => el.onclick = e => {e.stopPropagation(); seek(+el.dataset.i)});
-  document.querySelectorAll(".stc").forEach(el => el.onclick = e => {if(e.target.closest("details")) return; seek(+el.dataset.i)});
-  let last = -2;
+  const seek = i => {v.currentTime = Math.min(steps[i].start_sec + 0.05, CG); v.play().catch(()=>{})};
+  $("#segbar").onclick = e => {const el = e.target.closest(".seg"); if(el) seek(+el.dataset.i)};
+  $("#steps").onclick = async e => {
+    const b = e.target.closest("button.qopt");
+    if(b) return answerContent(b.dataset.qid, b.dataset.id, b);
+    const sw = e.target.closest(".silsw button");
+    if(sw){ await saveEdit(`s:${sw.parentNode.dataset.i}`, sw.dataset.v); renderContentAll(Math.min(v.currentTime, CG));
+      return toast(sw.dataset.v==="silent" ? "Assistant set to stay silent in this step." : "Assistant set to speak in this step.") }
+    const rv = e.target.closest("a.rev");
+    if(rv){ e.preventDefault(); await saveEdit(rv.dataset.key, null); renderContentAll(Math.min(v.currentTime, CG)); return toast("Reverted to the generated value.") }
+    if(e.target.closest("details,button,.ed")) return;
+    const c = e.target.closest(".stc"); if(c && !c.classList.contains("locked")) seek(+c.dataset.i);
+  };
+  $("#ccur").onclick = e => {const b = e.target.closest("button.qopt"); if(b) answerContent(b.dataset.qid, b.dataset.id, b)};
+  $("#steps").addEventListener("keydown", e => {
+    const f = e.target.closest(".ed"); if(!f) return;
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); f.blur() }
+    if(e.key === "Escape"){ f.textContent = E(f.dataset.key, f.dataset.orig); f.blur() }
+  });
+  $("#steps").addEventListener("focusout", async e => {
+    const f = e.target.closest(".ed"); if(!f) return;
+    const key = f.dataset.key, val = f.innerText.trim(), orig = f.dataset.orig;
+    if(val === E(key, orig)) return;
+    const value = (val === orig || val === "") ? null : val;
+    if(val === "") f.textContent = orig;
+    try{
+      await saveEdit(key, value);
+      f.classList.toggle("edited", value !== null);
+      const r = f.nextElementSibling;
+      if(value !== null && !(r && r.classList.contains("rev"))) f.insertAdjacentHTML("afterend", revLink(key));
+      if(value === null && r && r.classList.contains("rev")) r.remove();
+      toast(value === null ? "Reverted to the generated value." : "Saved.");
+    }catch(err){ toast("Error: " + err.message) }
+  });
+  $("#creset").onclick = async () => {
+    if(!confirm("Clear your answers for this trial and restart the agent?")) return;
+    await api(`/api/reset/${CT.trial_id}/agent_interactive`, {method:"POST"});
+    await loadContentRun(); v.currentTime = 0; renderContentAll(0); toast("Answers cleared — the agent starts over.");
+  };
+  let warned = false;
   v.ontimeupdate = () => {
     const t = v.currentTime;
-    const i = steps.findIndex(s => t >= s.start_sec && t < s.end_sec);
-    if(i === last) return; last = i;
-    document.querySelectorAll(".seg,.stc").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
-    const s = steps[i];
-    $("#ccur").innerHTML = s ? `<small>now · step ${i+1} · ${esc(s.step)}</small>${esc(s.caption||"")}` :
-      `<small>now · ${fmtT(t)}</small><span class=muted>between steps</span>`;
-    if(s) document.querySelector(`.stc[data-i="${i}"]`).scrollIntoView({block:"nearest", behavior:"smooth"});
+    if(CGATE && t >= CGATE.t){
+      if(!v.paused) v.pause();
+      if(t > CGATE.t + 0.05) v.currentTime = CGATE.t;
+      if(!warned){ warned = true; toast("The agent is asking you something — pick an answer to continue.");
+        document.querySelector(`.stc[data-i="${segIndex(CGATE.t)}"] .blk.ask.open`)?.scrollIntoView({block:"center", behavior:"smooth"}) }
+    } else warned = false;
+    renderNow(Math.min(t, CG));
   };
+  v.onplay = () => { if(CGATE && v.currentTime >= CGATE.t - 0.05){ v.pause(); toast("Answer the question first — the video continues after your answer.") } };
+  v.onseeked = () => { if(CGATE && v.currentTime > CGATE.t + 0.05) v.currentTime = CGATE.t };
+  renderContentAll(0);
+}
+function renderContentAll(t){
+  $("#cstatus").innerHTML = CGATE
+    ? `<div class=halt>⏸ The agent stopped at <b>${CGATE.t.toFixed(1)}s</b> with a question. Answer it (next to the video or in the step card): State Tracking is updated and the assistant output after ${CGATE.t.toFixed(1)}s is regenerated from your answer. Steps after this point stay locked until then.</div>`
+    : `<div class="halt done">✓ All questions answered — the whole video has assistant output. ${Object.values(RUN.qmap).filter(q=>q.web_answer).length} answers from you.</div>`;
+  $("#seglock").innerHTML = CG < CT.span ? `<div class=seglock style="left:${100*CG/CT.span}%"><span>🔒 after your answer</span></div>` : "";
+  CT.utt = utterances();
+  $("#steps").innerHTML = CT.steps.map((s,i)=>stepCard(s,i,CT.col(s))).join("") + `<div class=livefoot id=livefoot></div>`;
+  LASTNOW = ""; renderNow(t);
+}
+let LASTNOW = "";
+function renderNow(t){
+  const steps = CT.steps;
+  const i = steps.findIndex(s => t >= s.start_sec && t < s.end_sec);
+  const past = RUN.events.filter(e => e.t <= t + 0.05 && e.t <= CG + 0.05);
+  const a = CT.utt.filter(u => u.t <= t + 0.05).pop();
+  const speaking = !!a && t - a.t < SPEAK_SEC;
+  const atGate = CGATE && t >= CGATE.t - 0.05;
+  const qe = atGate ? CGATE : [...past].reverse().find(e => e.kind==="question");
+  const key = `${i}|${a&&a.t}|${qe&&qe.qid}|${atGate}|${speaking}`;
+  renderMemory(t);
+  const nh = $("#nowhead"); if(nh) nh.textContent = `now ${fmtT(t)}${i>=0?` · step ${i+1} · ${steps[i].step}`:" · between steps"}`;
+  document.querySelectorAll("#steps [data-t]").forEach(el => el.hidden = +el.dataset.t > t + 0.05);
+  $("#livefoot").innerHTML = atGate ? `⏸ Paused at ${CGATE.t.toFixed(1)}s — waiting for your answer` : (CG < Infinity && t >= CG - 0.05) ? "" : `<span class=livedot></span> assistant is watching… outputs appear as the video plays`;
+  if(key === LASTNOW) return;
+  const stepChanged = !LASTNOW.startsWith(`${i}|`);
+  LASTNOW = key;
+  document.querySelectorAll(".seg,.stc").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
+  const s = steps[i];
+  const qhtml = `<div class="blk ask ${atGate?'open':''}"><div class=bl>${atGate?"Question to you — answer to continue":"Last question to human"}<span>${qe?`@ ${qe.t.toFixed(1)}s`:""}</span></div>${qe?qBlock(qe):'<span class=muted>none yet</span>'}</div>`;
+  $("#ccur").innerHTML = `<div class=nowhead id=nowhead></div>${atGate?qhtml:""}
+    <div class="blk content"><div class=bl>Content now</div>${s?esc(E(`c:${i}:caption`, s.caption||"")):'<span class=muted>no step in progress</span>'}${memLine(t, s)}</div>
+    <div class="blk ${speaking?'asst':'empty'}"><div class=bl>Assistant output now <span class="spk ${speaking?'on':''}">${speaking?"🔊 SPEAKING":"🔇 SILENT"}</span></div>${speaking
+      ? `<span class="pill k-${a.kind}">${a.kind.replace("_"," ")}</span> ${esc(a.text)}`
+      : a ? `<span class=muted>nothing new to say · last said @${a.t.toFixed(1)}s: “${esc(a.text)}”</span>` : '<span class=muted>nothing said yet</span>'}</div>
+    ${atGate?"":qhtml}`;
+  $("#nowhead").textContent = `now ${fmtT(t)}${s?` · step ${i+1} · ${s.step}`:" · between steps"}`;
+  if(s && stepChanged && !atGate) document.querySelector(`.stc[data-i="${i}"]`)?.scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+function memLine(t, s){
+  const m = snapAt(t);
+  if(!m || !s) return "";
+  const name = RUN.protocol.steps[m.map], p = (m.belief[m.map]||0)*100;
+  const ok = name === s.step;
+  return `<div class=memline>State Tracking @${m.t.toFixed(0)}s: agent thinks step <b>${m.map+1}. ${esc(name)}</b> (${p.toFixed(0)}%) <span class="${ok?'y':'n'}">${ok?"✓ matches the video":"✗ differs from the video"}</span></div>`;
+}
+function qBlock(e){
+  const q = RUN.qmap[e.qid] || {options:[]};
+  const open = needsPerson(q);
+  const chosen = q.web_answer || q.answer;
+  const opts = (q.options||[]).map(o => open
+    ? `<button class=qopt data-qid="${esc(q.qid)}" data-id="${esc(o.id)}">${esc(o.label)}</button>`
+    : `<span class="opt ${chosen===o.id?'sel':''}">${esc(o.label)}</span>`).join("");
+  const by = q.web_answer ? "you" : (q.answered_by==="oracle" ? "simulated operator" : q.answered_by);
+  return `<div class=qtext>${esc(e.text || q.text)}</div><div class=qopts>${opts}</div>
+    <div class=muted style="font-size:11.5px;margin-top:3px">${esc((q.kind||"").replace("_"," "))} · ${open
+      ? `<b style="color:var(--q)">waiting for your answer — video paused here</b>`
+      : by ? `answered by <b>${esc(by)}</b>${q.answer_t!=null?` @ ${q.answer_t.toFixed(1)}s`:""}` : "no answer"}</div>`;
+}
+async function answerContent(qid, id, btn){
+  document.querySelectorAll(`button.qopt[data-qid="${CSS.escape(qid)}"]`).forEach(b => b.disabled = true);
+  btn.textContent = "Updating State Tracking and re-running the agent…";
+  const v = $("#cv"), t = CGATE ? CGATE.t : v.currentTime, prevG = CG;
+  try{
+    await api("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({qid,answer:id,who:localStorage.getItem("who")||""})});
+    await loadContentRun();
+    renderContentAll(t); refreshBadge();
+    const n = RUN.events.filter(e => e.t > prevG - 0.05 && e.t <= CG + 0.05 && ASST_KINDS.includes(e.kind)).length;
+    toast(CGATE ? `State Tracking updated · ${n} new assistant output(s) · next question at ${CGATE.t.toFixed(1)}s.` : `State Tracking updated · all questions answered, output generated to the end.`);
+    v.play().catch(()=>{});
+  }catch(err){ toast("Error: " + err.message); renderContentAll(t) }
 }
 function stepCard(s, i, color){
-  const asst = (s.assistant||[]).map(a=>`<div class=asst><small>assistant · ${esc(a.kind.replace("_"," "))} @ ${a.time_sec.toFixed(1)}s</small>${esc(a.text)}</div>`).join("");
-  const objs = (s.objects||[]).map(o=>`<span>${esc(o)}</span>`).join("");
+  const head = `<div class=sh><span class=t>#${i+1}</span><b>${esc(s.step)}</b>${s.occurrence>1?`<span class=muted>(${s.occurrence}${["","st","nd","rd"][s.occurrence]||"th"} time)</span>`:""}
+      <span class=t>${fmtT(s.start_sec)} – ${fmtT(s.end_sec)} · ${(s.end_sec-s.start_sec).toFixed(1)}s</span></div>`;
+  if(s.start_sec > CG + 0.05)
+    return `<div class="stc locked" data-i=${i} data-t="${s.start_sec}" style="border-left-color:${color}">${head}
+      <div class="blk empty">🔒 Not generated yet — content, assistant output and questions for this step appear after you answer the question at ${CG.toFixed(1)}s.</div></div>`;
   const atom = (s.atomic||[]).map(a=>`<div>${a.start.toFixed(1)}–${a.end.toFixed(1)}s ${esc(a.hand)}: ${esc(a.verb)} ${esc(a.manip)}${a.affected?" → "+esc(a.affected):""}</div>`).join("");
-  return `<div class=stc data-i=${i} style="border-left-color:${color}">
-    <div class=sh><span class=t>#${i+1}</span><b>${esc(s.step)}</b>${s.occurrence>1?`<span class=muted>(${s.occurrence}${["","st","nd","rd"][s.occurrence]||"th"} time)</span>`:""}
-      <span class=t>${fmtT(s.start_sec)} – ${fmtT(s.end_sec)} · ${(s.end_sec-s.start_sec).toFixed(1)}s</span></div>
-    <div class=cap>${esc(s.caption||"")}</div>
-    <div class=hands><span>left hand</span><span>${esc(s.left_hand||"—")}</span><span>right hand</span><span>${esc(s.right_hand||"—")}</span>
-      <span>end state</span><span>${esc(s.end_state||"—")}</span></div>
-    ${objs?`<div class=objs>${objs}</div>`:""}
-    ${asst}
+  const evs = eventsOf(i);
+  const cut = s.end_sec > CG ? `<div class=muted style="font-size:12px;margin-top:4px">⏸ cut at ${CG.toFixed(1)}s — the rest follows your answer.</div>` : "";
+  const content = `<div class="blk content"><div class=bl>Content<span>what is visibly done in this step · ✎ editable</span></div>
+    <div class=cap style="margin-top:0">${edField(`c:${i}:caption`, s.caption)}</div>
+    <div class=hands><span>left hand</span><span>${edField(`c:${i}:left_hand`, s.left_hand)}</span><span>right hand</span><span>${edField(`c:${i}:right_hand`, s.right_hand)}</span>
+      <span>end state</span><span>${edField(`c:${i}:end_state`, s.end_state)}</span>
+      <span>objects</span><span>${edField(`c:${i}:objects`, (s.objects||[]).join(", "), "", "comma-separated")}</span></div>
+    ${memLine(Math.min(s.end_sec - 0.5, CG), s)}</div>`;
+  const as = spokenOf(i), sil = isSilent(i), manual = CT.edits[`a:${i}:manual`];
+  const ref = (s.assistant||[]).map(a=>`<div>${a.time_sec.toFixed(1)}s · ${esc(a.text)}</div>`).join("");
+  const sw = `<span class=silsw data-i=${i}><button data-v=speak class="${sil?'':'on'}">🔊 Speak</button><button data-v=silent class="${sil?'on':''}">🔇 Silent</button></span>${`s:${i}` in CT.edits ? revLink(`s:${i}`) : ""}`;
+  const items = as.map(e=>`<div class=item data-t="${e.t}"><span class=tm>${e.t.toFixed(1)}s</span><span class="pill k-${e.kind==='question'?'next_step':e.kind}">${e.kind==='question'?'with question':e.kind.replace("_"," ")}</span> <b>${esc(e.label||"")}</b>
+      <div style="margin-top:3px">${edField(aKey(i,e), aOrig(e))}</div></div>`).join("");
+  const manualItem = (!as.length || manual) && !sil ? `<div class=item data-t="${s.start_sec}"><span class=tm>${s.start_sec.toFixed(1)}s</span><span class="pill k-next_step">${manual?'written by you':'add a cue'}</span>
+      <div style="margin-top:3px">${edField(`a:${i}:manual`, "", "", "type what the assistant should say in this step…")}</div></div>` : "";
+  const asst = `<div class="blk ${sil?'empty':'asst'}"><div class=bl style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Assistant output<span>${sil?"assistant stays silent in this step":"what the assistant says · ✎ editable"}</span><span style="flex:1"></span>${sw}</div>
+    ${sil ? `<div class=silnote>🔇 Silent — nothing is spoken in this step${as.length?" (the agent's cues below are muted)":""}.</div><div class=silenced>${items}</div>` : items + manualItem}
+    ${ref?`<details class=ref><summary>reference label (FineBio)</summary>${ref}</details>`:""}${cut}</div>`;
+  const qs = evs.filter(e => e.kind==="question");
+  const open = qs.some(e => CGATE && e.qid === CGATE.qid);
+  const ask = qs.length
+    ? `<div class="blk ask ${open?'open':''}"><div class=bl>Question to human<span>what the agent asks you in this step</span></div>
+      ${qs.map(e=>`<div class=item data-t="${e.t}"><span class=tm>${e.t.toFixed(1)}s</span>${qBlock(e)}</div>`).join("")}</div>`
+    : `<div class="blk empty"><div class=bl>Question to human</div>none in this step</div>`;
+  return `<div class=stc data-i=${i} data-t="${s.start_sec}" style="border-left-color:${color}">${head}
+    ${content}${asst}${ask}
     <div class=thumbs>${(s.frame_times||[]).map((t,k)=>`<img loading=lazy src="/content_thumb/${CT.trial_id}/${i}/${k}.jpg?t=${t}" title="${t}s">`).join("")}</div>
     <details><summary>FineBio hand operations (${(s.atomic||[]).length})</summary>${atom||"<div>none labeled</div>"}</details>
   </div>`;

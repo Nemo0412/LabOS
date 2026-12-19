@@ -47,6 +47,13 @@ def _prompt(ev: dict, protocol: dict) -> str:
     return ""
 
 
+def _fallback(ev: dict, protocol: dict) -> str:
+    if ev["kind"] == "next_step":
+        s = protocol["steps"][ev["step_index"]]
+        return f"Next: {s['type'].replace('_', ' ')}. {s['technique']}"
+    return ev.get("text_hint") or ""
+
+
 def key(trial: str, ev: dict) -> str:
     raw = json.dumps(["v3", trial, ev["kind"], ev.get("step_index"), ev.get("expected"), ev.get("observed"),
                       ev.get("precondition"), sorted((ev.get("preconditions") or {}).keys()),
@@ -83,7 +90,10 @@ async def write_texts(trial: str, protocol: dict, events: list[dict], mv: MultiV
             view = next(iter(mv.views))
             content.append({"type": "image_url", "image_url": {"url": b64(mv.frame(view, ev["t"]))}})
         content.append({"type": "text", "text": _prompt(ev, protocol)})
-        o = await chat_json(SYSTEM, content, SCHEMA, max_tokens=120, temperature=0.2)
+        try:
+            o = await chat_json(SYSTEM, content, SCHEMA, max_tokens=120, temperature=0.2)
+        except Exception:  # VLM server unreachable: keep the session going, do not cache
+            return None, ev, _fallback(ev, protocol)
         return kk, ev, (o.get("text") or "").strip()
 
     for kk, ev, txt in await gather_limited([one(kk, ev) for kk, ev in todo], 32):
@@ -91,5 +101,6 @@ async def write_texts(trial: str, protocol: dict, events: list[dict], mv: MultiV
             ev.pop("_target")["instruction"] = txt
         else:
             ev["text"] = txt
-        cache[kk] = txt
+        if kk is not None:
+            cache[kk] = txt
     cache_path.write_text(json.dumps(cache, indent=0))
