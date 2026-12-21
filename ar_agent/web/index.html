@@ -196,6 +196,19 @@ a.rev:hover{color:var(--bad)}
 .silsw button.on{background:var(--ink);color:#fff}
 .silnote{font-size:12.5px;color:var(--ink);margin:2px 0 4px}
 .silenced{opacity:.45;text-decoration:line-through}
+[hidden]{display:none!important}
+.olist{display:flex;flex-direction:column}
+.orow{display:flex;gap:7px;align-items:baseline;padding:2px 2px;font-size:12.5px;border-bottom:1px dotted #e3e6ea}
+.orow .tm{flex:none;width:38px}
+.orow .obody{flex:1;min-width:0}
+.orow .ok{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.04em;width:92px}
+.ok-a{color:var(--c-asst)}.ok-q{color:var(--c-ask)}.ok-s{color:#98a1ad}
+.o-silence{color:var(--muted)}
+.o-assistant{background:#f3f6ff}
+.orow.oedited{background:#fff6d6}
+.orow button.omode{flex:none;font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;border-radius:5px;padding:0 6px;cursor:pointer;color:var(--muted);visibility:hidden}
+.orow:hover button.omode,#ccur .orow button.omode{visibility:visible}
+.orow button.omode:hover{border-color:var(--accent);color:var(--accent)}
 .spk{font-weight:700!important;color:var(--muted)!important;letter-spacing:.04em!important}
 .spk.on{color:var(--c-asst)!important}
 .livefoot{font-size:12.5px;color:var(--muted);padding:6px 4px}
@@ -584,7 +597,7 @@ const SEG_COLORS = ["#2357d9","#1f8a4c","#b7791f","#7a3fd1","#c2413a","#0e7c86",
 function fmtT(t){const m=Math.floor(t/60), s=(t%60).toFixed(1).padStart(4,"0"); return `${m}:${s}`}
 const LEGEND = cap => `
     <div class="blk content"><div class=bl>Content</div>What is visibly done in each step: caption, left / right hand, objects, end state${cap?` (<code>${esc(cap)}</code>)`:""}, plus which step the agent's memory thinks it is.</div>
-    <div class="blk asst"><div class=bl>Assistant output</div>Whether the assistant speaks or stays silent (🔊 / 🔇) and what it says — generated live by the agent, changes with your answers, editable.</div>
+    <div class="blk asst"><div class=bl>Assistant output</div>One output every second: 🔊 ASSISTANT (what it says) or 🔇 SILENCE — generated live by the agent, changes with your answers. Editable: change the text, mute a cue, or make a silent second speak.</div>
     <div class="blk ask"><div class=bl>Question to human</div>When vision cannot decide, the agent asks. The video stops until you pick an answer.</div>
     <div class="blk mem"><div class=bl>State Tracking (Memory)</div>Where in the SOP the agent thinks you are. Your answer updates it, then everything after it is regenerated.</div>`;
 async function viewContentList(){
@@ -600,7 +613,6 @@ async function viewContentList(){
 }
 
 let CT = null, CGATE = null, CG = Infinity;
-const SPEAK_SEC = 5;
 const ASST_KINDS = ["next_step","deviation","warning","done","retract","correction","escalate"];
 async function loadContentRun(){
   RUN = await api(`/api/run/${OV.active_model}/${CT.trial_id}/agent_interactive`);
@@ -617,30 +629,48 @@ function edField(key, orig, cls="", ph=""){
   return `<span class="ed ${cls} ${edited?'edited':''}" contenteditable=true spellcheck=false data-key="${esc(key)}" data-orig="${esc(orig||"")}" data-ph="${esc(ph)}">${esc(E(key, orig||""))}</span>${edited?revLink(key):""}`;
 }
 const revLink = key => `<a href="#" class=rev data-key="${esc(key)}" title="revert to the generated text">↺ revert</a>`;
-function spokenOf(i){
-  const evs = eventsOf(i), said = new Set(evs.filter(e => ASST_KINDS.includes(e.kind)).map(e => e.label));
-  return evs.filter(e => ASST_KINDS.includes(e.kind) || (e.kind==="question" && e.instruction && !said.has(e.label)));
-}
-const aKey = (i, e) => `a:${i}:${e.kind}:${e.label}`;
-const aOrig = e => e.kind==="question" ? e.instruction : evText(e);
-function isSilent(i){
-  const v = CT.edits[`s:${i}`];
-  return v ? v === "silent" : !spokenOf(i).length && !CT.edits[`a:${i}:manual`];
-}
-// everything the assistant actually says, after silence switches and text edits
-function utterances(){
-  const out = [];
-  CT.steps.forEach((s, i) => {
-    if(s.start_sec > CG + 0.05 || isSilent(i)) return;
-    spokenOf(i).forEach(e => out.push({t:e.t, kind:e.kind==="question"?"next_step":e.kind, label:e.label, text:E(aKey(i,e), aOrig(e))}));
-    const m = CT.edits[`a:${i}:manual`]; if(m) out.push({t:s.start_sec, kind:"manual", label:"", text:m});
+// One output per second (the agent ticks at 1 Hz): ASSISTANT (says something), QUESTION, or SILENCE.
+// Edit "o:{second}" = text makes the assistant say it; = SIL forces silence.
+const SIL = "<silence>";
+function computeOutputs(){
+  const maxK = Math.floor(Math.min(CG, CT.span - 0.01));
+  const out = Array.from({length: maxK + 1}, (_, k) => ({k, said: [], q: null}));
+  RUN.events.forEach(e => {
+    const o = e.t <= CG + 0.05 && out[Math.floor(e.t + 1e-6)];
+    if(!o) return;
+    if(e.kind === "question") o.q = o.q || e;
+    else if(ASST_KINDS.includes(e.kind) && evText(e)) o.said.push(e);
   });
-  return out.sort((a, b) => a.t - b.t);
+  out.forEach(o => {
+    o.gen = o.said.map(evText).join(" ");
+    o.edit = CT.edits[`o:${o.k}`];
+    const text = o.edit === undefined ? o.gen : (o.edit === SIL ? "" : o.edit);
+    o.kind = text ? "assistant" : (o.q ? "question" : "silence");
+    o.text = text;
+  });
+  return out;
+}
+function outRow(o){
+  const key = `o:${o.k}`, ev = o.said[0];
+  const tag = ev && o.edit !== SIL ? `<span class="pill k-${ev.kind}">${ev.kind.replace("_"," ")}</span>${ev.label?` <b>${esc(ev.label)}</b>`:""} ` : "";
+  let body;
+  if(o.kind === "assistant")
+    body = `<span class="ok ok-a">🔊 ASSISTANT</span><span class=obody>${tag}${edField(key, o.gen, "", "type what the assistant says…")}</span><button class=omode data-k=${o.k} data-to=silence>→ silence</button>`;
+  else if(o.kind === "question")
+    body = `<span class="ok ok-q">❓ QUESTION</span><span class=obody>${esc(o.q.text)} <span class=muted>(answer it under “Question to human”)</span></span>${o.edit===undefined?`<button class=omode data-k=${o.k} data-to=assistant>→ assistant</button>`:""}`;
+  else
+    body = `<span class="ok ok-s">🔇 SILENCE</span><span class=obody>${o.gen ? `<s class=muted>${esc(o.gen)}</s>` : ""}</span><button class=omode data-k=${o.k} data-to=assistant>→ assistant</button>`;
+  const rv = o.edit !== undefined && o.kind !== "assistant" ? revLink(key) : "";
+  return `<div class="orow o-${o.kind} ${o.edit!==undefined?'oedited':''}" data-t="${o.k}" data-k="${o.k}"><span class=tm>${fmtT(o.k).replace(/\.\d$/,"")}</span>${body}${rv}</div>`;
+}
+function rerenderRows(k){
+  CT.out = computeOutputs();
+  document.querySelectorAll(`.orow[data-k="${k}"]`).forEach(r => r.outerHTML = outRow(CT.out[k]));
 }
 async function saveEdit(key, value){
   await api("/api/edits", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({trial:CT.trial_id, key, value})});
   if(value === null) delete CT.edits[key]; else CT.edits[key] = value;
-  CT.utt = utterances(); LASTNOW = ""; renderNow(Math.min($("#cv").currentTime, CG));
+  CT.out = computeOutputs(); LASTNOW = ""; renderNow(Math.min($("#cv").currentTime, CG));
 }
 
 async function viewContent(trial){
@@ -671,26 +701,48 @@ async function viewContent(trial){
   const v = $("#cv");
   const seek = i => {v.currentTime = Math.min(steps[i].start_sec + 0.05, CG); v.play().catch(()=>{})};
   $("#segbar").onclick = e => {const el = e.target.closest(".seg"); if(el) seek(+el.dataset.i)};
-  $("#steps").onclick = async e => {
+  const W = $(".cwrap");
+  W.addEventListener("click", async e => {
     const b = e.target.closest("button.qopt");
     if(b) return answerContent(b.dataset.qid, b.dataset.id, b);
-    const sw = e.target.closest(".silsw button");
-    if(sw){ await saveEdit(`s:${sw.parentNode.dataset.i}`, sw.dataset.v); renderContentAll(Math.min(v.currentTime, CG));
-      return toast(sw.dataset.v==="silent" ? "Assistant set to stay silent in this step." : "Assistant set to speak in this step.") }
+    const m = e.target.closest("button.omode");
+    if(m){
+      const k = +m.dataset.k, o = CT.out[k];
+      if(m.dataset.to === "silence"){
+        await saveEdit(`o:${k}`, o.gen ? SIL : null); rerenderRows(k);
+        return toast(`${fmtT(k)} → silence: the assistant says nothing in this second.`);
+      }
+      if(o.gen && o.edit === SIL){ await saveEdit(`o:${k}`, null); rerenderRows(k); return toast(`${fmtT(k)} → assistant: the agent's cue is spoken again.`) }
+      // silence → assistant: open an empty text field in this row
+      const row = m.closest(".orow");
+      row.innerHTML = `<span class=tm>${fmtT(k).replace(/\.\d$/,"")}</span><span class="ok ok-a">🔊 ASSISTANT</span><span class=obody>${edField(`o:${k}`, "", "", "type what the assistant says, then Enter…")}</span>`;
+      v.pause(); row.querySelector(".ed").focus();
+      return;
+    }
     const rv = e.target.closest("a.rev");
-    if(rv){ e.preventDefault(); await saveEdit(rv.dataset.key, null); renderContentAll(Math.min(v.currentTime, CG)); return toast("Reverted to the generated value.") }
+    if(rv){ e.preventDefault(); await saveEdit(rv.dataset.key, null);
+      if(rv.dataset.key.startsWith("o:")) rerenderRows(+rv.dataset.key.slice(2)); else renderContentAll(Math.min(v.currentTime, CG));
+      return toast("Reverted to the generated value.") }
     if(e.target.closest("details,button,.ed")) return;
-    const c = e.target.closest(".stc"); if(c && !c.classList.contains("locked")) seek(+c.dataset.i);
-  };
-  $("#ccur").onclick = e => {const b = e.target.closest("button.qopt"); if(b) answerContent(b.dataset.qid, b.dataset.id, b)};
-  $("#steps").addEventListener("keydown", e => {
+    const c = e.target.closest("#steps .stc"); if(c && !c.classList.contains("locked")) seek(+c.dataset.i);
+  });
+  W.addEventListener("keydown", e => {
     const f = e.target.closest(".ed"); if(!f) return;
     if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); f.blur() }
     if(e.key === "Escape"){ f.textContent = E(f.dataset.key, f.dataset.orig); f.blur() }
   });
-  $("#steps").addEventListener("focusout", async e => {
+  W.addEventListener("focusout", async e => {
     const f = e.target.closest(".ed"); if(!f) return;
     const key = f.dataset.key, val = f.innerText.trim(), orig = f.dataset.orig;
+    if(key.startsWith("o:")){
+      const k = +key.slice(2), cur = E(key, orig);
+      if(val === (cur === SIL ? "" : cur)){ rerenderRows(k); return }
+      try{
+        await saveEdit(key, val === orig ? null : (val === "" ? (orig ? SIL : null) : val)); rerenderRows(k);
+        toast(val === "" ? `${fmtT(k)} → silence.` : `Saved: the assistant says this at ${fmtT(k)}.`);
+      }catch(err){ toast("Error: " + err.message) }
+      return;
+    }
     if(val === E(key, orig)) return;
     const value = (val === orig || val === "") ? null : val;
     if(val === "") f.textContent = orig;
@@ -728,7 +780,7 @@ function renderContentAll(t){
     ? `<div class=halt>⏸ The agent stopped at <b>${CGATE.t.toFixed(1)}s</b> with a question. Answer it (next to the video or in the step card): State Tracking is updated and the assistant output after ${CGATE.t.toFixed(1)}s is regenerated from your answer. Steps after this point stay locked until then.</div>`
     : `<div class="halt done">✓ All questions answered — the whole video has assistant output. ${Object.values(RUN.qmap).filter(q=>q.web_answer).length} answers from you.</div>`;
   $("#seglock").innerHTML = CG < CT.span ? `<div class=seglock style="left:${100*CG/CT.span}%"><span>🔒 after your answer</span></div>` : "";
-  CT.utt = utterances();
+  CT.out = computeOutputs();
   $("#steps").innerHTML = CT.steps.map((s,i)=>stepCard(s,i,CT.col(s))).join("") + `<div class=livefoot id=livefoot></div>`;
   LASTNOW = ""; renderNow(t);
 }
@@ -737,11 +789,11 @@ function renderNow(t){
   const steps = CT.steps;
   const i = steps.findIndex(s => t >= s.start_sec && t < s.end_sec);
   const past = RUN.events.filter(e => e.t <= t + 0.05 && e.t <= CG + 0.05);
-  const a = CT.utt.filter(u => u.t <= t + 0.05).pop();
-  const speaking = !!a && t - a.t < SPEAK_SEC;
+  const sec = Math.floor(t + 1e-6), o = CT.out[sec];
+  const lastA = CT.out.slice(0, sec).reverse().find(x => x.kind === "assistant");
   const atGate = CGATE && t >= CGATE.t - 0.05;
   const qe = atGate ? CGATE : [...past].reverse().find(e => e.kind==="question");
-  const key = `${i}|${a&&a.t}|${qe&&qe.qid}|${atGate}|${speaking}`;
+  const key = `${i}|${sec}|${qe&&qe.qid}|${atGate}`;
   renderMemory(t);
   const nh = $("#nowhead"); if(nh) nh.textContent = `now ${fmtT(t)}${i>=0?` · step ${i+1} · ${steps[i].step}`:" · between steps"}`;
   document.querySelectorAll("#steps [data-t]").forEach(el => el.hidden = +el.dataset.t > t + 0.05);
@@ -754,9 +806,9 @@ function renderNow(t){
   const qhtml = `<div class="blk ask ${atGate?'open':''}"><div class=bl>${atGate?"Question to you — answer to continue":"Last question to human"}<span>${qe?`@ ${qe.t.toFixed(1)}s`:""}</span></div>${qe?qBlock(qe):'<span class=muted>none yet</span>'}</div>`;
   $("#ccur").innerHTML = `<div class=nowhead id=nowhead></div>${atGate?qhtml:""}
     <div class="blk content"><div class=bl>Content now</div>${s?esc(E(`c:${i}:caption`, s.caption||"")):'<span class=muted>no step in progress</span>'}${memLine(t, s)}</div>
-    <div class="blk ${speaking?'asst':'empty'}"><div class=bl>Assistant output now <span class="spk ${speaking?'on':''}">${speaking?"🔊 SPEAKING":"🔇 SILENT"}</span></div>${speaking
-      ? `<span class="pill k-${a.kind}">${a.kind.replace("_"," ")}</span> ${esc(a.text)}`
-      : a ? `<span class=muted>nothing new to say · last said @${a.t.toFixed(1)}s: “${esc(a.text)}”</span>` : '<span class=muted>nothing said yet</span>'}</div>
+    <div class="blk ${o&&o.kind==='assistant'?'asst':'empty'}"><div class=bl>Assistant output this second<span>${fmtT(sec).replace(/\.\d$/,"")} · ✎ editable</span></div>
+      <div class=olist>${o ? outRow(o) : '<span class=muted>—</span>'}</div>
+      ${o && o.kind !== "assistant" && lastA ? `<div class=muted style="font-size:11.5px;margin-top:4px">instruction still in force (said @${fmtT(lastA.k).replace(/\.\d$/,"")}): “${esc(lastA.text)}”</div>` : ""}</div>
     ${atGate?"":qhtml}`;
   $("#nowhead").textContent = `now ${fmtT(t)}${s?` · step ${i+1} · ${s.step}`:" · between steps"}`;
   if(s && stepChanged && !atGate) document.querySelector(`.stc[data-i="${i}"]`)?.scrollIntoView({block:"nearest", behavior:"smooth"});
@@ -809,15 +861,10 @@ function stepCard(s, i, color){
       <span>end state</span><span>${edField(`c:${i}:end_state`, s.end_state)}</span>
       <span>objects</span><span>${edField(`c:${i}:objects`, (s.objects||[]).join(", "), "", "comma-separated")}</span></div>
     ${memLine(Math.min(s.end_sec - 0.5, CG), s)}</div>`;
-  const as = spokenOf(i), sil = isSilent(i), manual = CT.edits[`a:${i}:manual`];
   const ref = (s.assistant||[]).map(a=>`<div>${a.time_sec.toFixed(1)}s · ${esc(a.text)}</div>`).join("");
-  const sw = `<span class=silsw data-i=${i}><button data-v=speak class="${sil?'':'on'}">🔊 Speak</button><button data-v=silent class="${sil?'on':''}">🔇 Silent</button></span>${`s:${i}` in CT.edits ? revLink(`s:${i}`) : ""}`;
-  const items = as.map(e=>`<div class=item data-t="${e.t}"><span class=tm>${e.t.toFixed(1)}s</span><span class="pill k-${e.kind==='question'?'next_step':e.kind}">${e.kind==='question'?'with question':e.kind.replace("_"," ")}</span> <b>${esc(e.label||"")}</b>
-      <div style="margin-top:3px">${edField(aKey(i,e), aOrig(e))}</div></div>`).join("");
-  const manualItem = (!as.length || manual) && !sil ? `<div class=item data-t="${s.start_sec}"><span class=tm>${s.start_sec.toFixed(1)}s</span><span class="pill k-next_step">${manual?'written by you':'add a cue'}</span>
-      <div style="margin-top:3px">${edField(`a:${i}:manual`, "", "", "type what the assistant should say in this step…")}</div></div>` : "";
-  const asst = `<div class="blk ${sil?'empty':'asst'}"><div class=bl style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">Assistant output<span>${sil?"assistant stays silent in this step":"what the assistant says · ✎ editable"}</span><span style="flex:1"></span>${sw}</div>
-    ${sil ? `<div class=silnote>🔇 Silent — nothing is spoken in this step${as.length?" (the agent's cues below are muted)":""}.</div><div class=silenced>${items}</div>` : items + manualItem}
+  const rows = CT.out.filter(o => segIndex(o.k) === i);
+  const asst = `<div class="blk asst"><div class=bl>Assistant output · every second<span>🔊 ASSISTANT or 🔇 SILENCE each second · ✎ click text to edit, → to switch</span></div>
+    <div class=olist>${rows.map(outRow).join("")}</div>
     ${ref?`<details class=ref><summary>reference label (FineBio)</summary>${ref}</details>`:""}${cut}</div>`;
   const qs = evs.filter(e => e.kind==="question");
   const open = qs.some(e => CGATE && e.qid === CGATE.qid);

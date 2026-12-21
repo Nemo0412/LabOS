@@ -318,8 +318,8 @@ def content_trial(trial: str):
 
 
 # Edit keys: "c:{step}:{caption|left_hand|right_hand|end_state|objects}" content fields,
-# "a:{step}:{kind}:{label}" assistant text, "a:{step}:manual" assistant text written by hand,
-# "s:{step}" = "silent" | "speak" (overrides whether the assistant talks in that step).
+# "o:{second}" = what the assistant says in that second, or SILENCE to keep it silent.
+SILENCE = "<silence>"
 def _edits(trial: str) -> dict[str, str]:
     with db() as c:
         return dict(c.execute("SELECT key, value FROM edits WHERE trial=?", (trial,)).fetchall())
@@ -346,7 +346,8 @@ SPOKEN_KINDS = ("next_step", "deviation", "warning", "done", "retract", "correct
 
 @app.get("/api/content/{trial}/export")
 def export_trial(trial: str):
-    """Per-step labels with every edit applied: content, speak/silence, assistant text, questions."""
+    """Per-step labels with every edit applied: content, and one output per second
+    (assistant text / question / silence) up to where the agent has run."""
     r = content_trial(trial)
     ed = r.pop("edits")
     run = load_run(MODEL, trial, INTERACTIVE)
@@ -354,26 +355,39 @@ def export_trial(trial: str):
     qmap = {q["qid"]: q for q in run["questions"]}
     starts = [s["start_sec"] for s in r["steps"]]
     seg = lambda t: max([i for i, s in enumerate(starts) if s <= t], default=0)
-    steps = []
-    for i, s in enumerate(r["steps"]):
+    halted = (run.get("halted") or {}).get("t")
+    end = min(halted if halted is not None else float("inf"), r["steps"][-1]["end_sec"] + 2 - 0.01)
+    seconds = [{"t": k, "said": [], "question": None} for k in range(int(end) + 1)]
+    for e in run["events"]:
+        k = int(e["t"] + 1e-6)
+        if e["t"] > end + 0.05 or k >= len(seconds):
+            continue
+        if e["kind"] == "question" and seconds[k]["question"] is None:
+            q = qmap.get(e.get("qid"), {})
+            seconds[k]["question"] = {"text": e.get("text"), "options": q.get("options"),
+                                      "answer": wa.get(e.get("qid")) or q.get("answer")}
+        elif e["kind"] in SPOKEN_KINDS and e.get("text"):
+            seconds[k]["said"].append(e)
+    steps = [{k: s.get(k) for k in ("index", "step", "occurrence", "start_sec", "end_sec", "caption",
+                                    "left_hand", "right_hand", "end_state", "objects")} | {"outputs": []}
+             for s in r["steps"]]
+    for i, s in enumerate(steps):
         for f in ("caption", "left_hand", "right_hand", "end_state"):
-            s[f] = ed.get(f"c:{i}:{f}", s.get(f))
+            s[f] = ed.get(f"c:{i}:{f}", s[f])
         if f"c:{i}:objects" in ed:
             s["objects"] = [x.strip() for x in ed[f"c:{i}:objects"].split(",") if x.strip()]
-        evs = [e for e in run["events"] if seg(e["t"]) == i]
-        said = [{"t": e["t"], "kind": e["kind"], "label": e.get("label"),
-                 "text": ed.get(f"a:{i}:{e['kind']}:{e.get('label')}", e.get("text") or "")}
-                for e in evs if e["kind"] in SPOKEN_KINDS]
-        if ed.get(f"a:{i}:manual"):
-            said.append({"t": s["start_sec"], "kind": "manual", "label": None, "text": ed[f"a:{i}:manual"]})
-        silent = ed.get(f"s:{i}", "speak" if said else "silent") == "silent"
-        qs = [{"t": e["t"], "text": e.get("text"), "options": qmap.get(e.get("qid"), {}).get("options"),
-               "answer": wa.get(e.get("qid")) or qmap.get(e.get("qid"), {}).get("answer")}
-              for e in evs if e["kind"] == "question"]
-        steps.append({k: s.get(k) for k in ("index", "step", "occurrence", "start_sec", "end_sec", "caption",
-                                            "left_hand", "right_hand", "end_state", "objects")}
-                     | {"silence": silent, "assistant": [] if silent else said, "questions": qs})
-    return {"trial_id": trial, "protocol_name": r["protocol_name"], "agent_halted_at": (run.get("halted") or {}).get("t"),
+    for sec in seconds:
+        k, gen = sec["t"], " ".join(e["text"] for e in sec["said"])
+        edit = ed.get(f"o:{k}")
+        text = gen if edit is None else ("" if edit == SILENCE else edit)
+        out = {"t": k, "output": "assistant" if text else ("question" if sec["question"] else "silence"),
+               "text": text or None, "edited": edit is not None}
+        if sec["said"] and text == gen:
+            out["kind"], out["label"] = sec["said"][0]["kind"], sec["said"][0].get("label")
+        if sec["question"]:
+            out["question"] = sec["question"]
+        steps[seg(k)]["outputs"].append(out)
+    return {"trial_id": trial, "protocol_name": r["protocol_name"], "agent_halted_at": halted,
             "n_edits": len(ed), "steps": steps}
 
 
