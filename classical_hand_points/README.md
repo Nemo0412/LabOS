@@ -5,9 +5,11 @@ the palm centre, the wrist and fingertip candidates, in 2D image pixels, written
 (the ones we can't estimate are marked missing). About **4 M operations per frame** (about 1.8 M when a headset IMU gives
 the head motion), 1.3 ms/frame on one CPU core in Python + OpenCV (Ryzen 9 9950X, frames already in memory).
 
-`held_object.py` adds, per hand, the **object it is holding**: a rough mask, its box and a hand+object box that grows
-to take in the object when the hand looks like it is holding something (the region to crop for a VLM). Same rules:
-classical, no setup. Hands + held object: 6.1 ms/frame.
+`held_object.py` adds, per hand, a **crop box for a VLM**: a region meant to take in every object relevant to the hand
+(held, touched, or pointed at by a held tool). It also gives a rough mask and box of the **object it is holding** and a
+tighter hand+object box. Same rules: classical, no setup. Hands + held object + crop: 9.3 ms/frame on average (median
+5.0, 95th percentile 22.0) on one CPU thread. On 8 test clips the crop holds 90% of the relevant object area for the
+hands we find, 82% when missed hands count as 0 (see "Crop box").
 
 Builds on the idea in `imu_hand_pipeline/` (separate hand motion from head motion). Neural networks (SAM 3, MediaPipe)
 are used only offline, in `reference.py`, to score the method.
@@ -92,21 +94,33 @@ GenMatter, done with classical parts):
 2. *Two motions*, every 3rd frame over the last 9 frames (0.3 s): head motion = homography (RANSAC) fitted to all
    points alive over that time; hand motion = move + turn + scale fitted with RANSAC to dense optical flow (DIS) on the
    hand blob at 160x120 (gloves have too few corners to fit it from points).
-3. *Point scores*: each point within 8 palm radii of the hand, on the finger side of the wrist, is predicted back 0.3 s
-   both ways. Where the two predictions differ by >= 2 px: score = (scene error - hand error) / (scene error + hand
+3. *Point scores*: each point within 8 palm radii of the hand, not on the arm's side, is predicted back 0.3 s both ways.
+   The arm's side = more than 1.25 palm radii from the palm toward the wearer's body (a fixed spot below the picture):
+   the sleeve moves with the hand too and used to count as object. Where the two predictions differ by >= 2 px: score = (scene error - hand error) / (scene error + hand
    error + 0.5): near +1 for a point that moved with the hand, near -1 for one that stayed with the scene. Each point
    keeps a fading mean of its scores (x0.8 per step), so the evidence travels with the point and stays when the hand
    stops.
 4. *Object region*: points with mean score > 0.1 are object points. The region is the convex hull of the object points
    that chain to the hand (each within 2 palm radii of the blob or of a point already in), plus the blob pixels near
    them, minus the blob. Between steps the last region moves with the palm.
-5. *Holding or empty*: `held_score` = how many object points there are (log, centred and scaled) + a hand-shape term (a
-   hand curled around something is less solid, leaves gaps inside its convex hull, and its object reaches further).
-   Constants are means and spreads on tuning clips A; `holding` = object found and `held_score` >= -0.21 (keeps 80% of
-   carrying hands on A). Only then does `grasp_box` grow past the hand.
+5. *Long thin objects* (pipettes) have few corners. Straight segments (LSD, 320x240) are added to the object if they start
+   at the hand or object, point away from the palm and lie where the picture differs from 0.6-3 s ago (head motion
+   removed), so a line that was already on the bench is not added.
+6. *Holding or empty*: `held_score` = how many object points there are (log) + the share of the points within 1.5 palm
+   radii that are object points + a hand-shape term (a hand curled around something is less solid, leaves gaps inside
+   its convex hull, and its object reaches further), each centred and scaled. Constants are means and spreads on tuning
+   clips A; `holding` = object found and `held_score` >= -0.07 (keeps 80% of carrying hands on A). Only then does
+   `grasp_box` grow past the hand.
+7. *Crop box*: the hand's box grown by 3.5 palm radii toward the other hand, 2 up, 1 away from the other hand and 0 down
+   (toward the wearer), joined with the object box when holding. Amounts chosen on tuning clips A + B.
+
+Published methods used: corners, Shi & Tomasi (CVPR 1994); point tracking, Lucas & Kanade (IJCAI 1981), pyramidal by
+Bouguet (Intel 2000); forward-backward check, Kalal et al. (ICPR 2010); RANSAC, Fischler & Bolles (CACM 1981); DIS flow,
+Kroeger et al. (ECCV 2016); LSD line segments, Grompone von Gioi et al. (PAMI 2010). The rest (point scores, arm cut,
+change check, holding score, crop shape) is this project's own.
 
 Output per hand: `holding`, `held_score`, `points`, `object_mask` (160x120, a rough region), `object_box`, `grasp_box`
-(hand + object when holding, else the hand's box), in 640x480 pixels. `HeldObjects.step` takes the 640x480 frame.
+(hand + object when holding, else the hand's box), `crop_box`, in 640x480 pixels. `HeldObjects.step` takes the 640x480 frame.
 
 **Reference** (`reference_objects.py`, offline): SAM 3 masks for 19 lab-object prompts (pipette, tube, plate, ...).
 A SAM 3 hand *carries* an object when the object touches it and, while the hand moves (>= 12 px in 0.3 s after head
@@ -114,33 +128,70 @@ motion is removed), the object's mask moves with the hand rather than staying pu
 object it touches stayed put; other cases are not scored. Objects merely touched (a plate under a resting hand) are not
 "carried": motion cannot see them and they are not what the hand is working with.
 
-"any object" = every object step 4 finds; "holding" = the default output (step 5). Previous version = region votes
-(below), shown for the default output.
+### Crop box
+
+Relevant objects (offline, from the SAM 3 masks): those the hand carries or touches, and those at the far tip of a touched
+long thin object, e.g. the plate under a pipette tip. Hands with at least one relevant object, hands we found:
+
+| Clips | box | relevant object area inside | objects >= 90% inside | box size (share of picture) | hand box grown evenly to the same size |
+|---|---|---|---|---|---|
+| tuning A | hand | 0.25 | 0.06 | 0.05 | 0.25 |
+| tuning A | hand+object | 0.49 | 0.23 | 0.09 | 0.49 |
+| tuning A | **crop** | 0.79 | 0.55 | 0.15 | 0.72 |
+| tuning B | hand | 0.27 | 0.06 | 0.05 | 0.27 |
+| tuning B | hand+object | 0.51 | 0.24 | 0.10 | 0.49 |
+| tuning B | **crop** | 0.83 | 0.61 | 0.17 | 0.70 |
+| test (8) | hand | 0.36 | 0.09 | 0.05 | 0.36 |
+| test (8) | hand+object | 0.54 | 0.29 | 0.09 | 0.61 |
+| test (8) | **crop** | 0.90 | 0.76 | 0.18 | 0.86 |
+
+Counting missed hands as 0, on the test clips (`render_crop.py`): relevant object area inside 0.82 (per clip 0.78-0.86),
+objects >= 90% inside 0.71, hands with *every* relevant object >= 90% inside 0.51. 8.5% of the hands with a relevant
+object are missed; 5.7% of the hands we report are not on a SAM 3 hand.
+
+Most of the gain is the size of the crop: growing the hand box evenly to the same size already gives 0.86 on test, the
+choice of directions adds 0.04 (0.07 / 0.13 on A / B).
+
+Limits: the crop is a region, not a list of objects, and takes in things that don't matter. Two hands close together can
+merge into one, and a cream container can be taken for a beige glove; both give a wrong crop. Long racks get cut off. The
+labels are SAM 3's, with mistakes (a held bottle left out, objects behind the hand counted as touched). The test clips
+were never tuned on, but several versions have been scored on them, so a final number needs new clips.
+
+Outlining each relevant object separately did not work: of the regions found by graph segmentation (Felzenszwalb &
+Huttenlocher 2004) with hierarchical grouping (Uijlings et al. 2013), the two ranked best included a held or touched
+object only 12-17% of the time (A+B).
+
+### Held object and hand+object box
+
+"any object" = every object steps 4-5 find; "holding" = the default output (step 6). "Points only" = the version before
+the arm cut, the line segments and the near-hand share, shown for the default output.
 
 | Clips | method | object found | object box IoU | hand+object box IoU | object inside hand+object box | object reported on an empty hand |
 |---|---|---|---|---|---|---|
 | tuning A | hand box only | - | - | 0.40 | 0.42 | - |
-| tuning A | any object | 0.95 | 0.28 | 0.53 | 0.73 | 0.76 |
-| tuning A | **holding** | 0.78 | 0.24 | 0.52 | 0.71 | 0.31 |
-| tuning A | previous version | 0.78 | 0.22 | 0.52 | 0.70 | 0.45 |
+| tuning A | any object | 0.98 | 0.33 | 0.60 | 0.82 | 0.91 |
+| tuning A | **holding** | 0.79 | 0.28 | 0.58 | 0.77 | 0.28 |
+| tuning A | points only | 0.78 | 0.24 | 0.52 | 0.71 | 0.31 |
 | tuning B | hand box only | - | - | 0.44 | 0.36 | - |
-| tuning B | any object | 0.90 | 0.23 | 0.52 | 0.69 | 0.82 |
-| tuning B | **holding** | 0.86 | 0.22 | 0.51 | 0.68 | 0.35 |
-| tuning B | previous version | 0.78 | 0.18 | 0.44 | 0.65 | 0.50 |
+| tuning B | any object | 0.92 | 0.30 | 0.59 | 0.81 | 0.85 |
+| tuning B | **holding** | 0.80 | 0.27 | 0.59 | 0.78 | 0.24 |
+| tuning B | points only | 0.86 | 0.22 | 0.51 | 0.68 | 0.35 |
 | test (8, never tuned on) | hand box only | - | - | 0.55 | 0.59 | - |
-| test (8, never tuned on) | any object | 0.90 | 0.24 | 0.55 | 0.79 | 0.83 |
-| test (8, never tuned on) | **holding** | 0.70 | 0.18 | 0.54 | 0.76 | 0.30 |
-| test (8, never tuned on) | previous version | 0.69 | 0.15 | 0.52 | 0.75 | 0.33 |
+| test (8, never tuned on) | any object | 0.92 | 0.27 | 0.56 | 0.86 | 0.90 |
+| test (8, never tuned on) | **holding** | 0.58 | 0.17 | 0.55 | 0.78 | 0.26 |
+| test (8, never tuned on) | points only | 0.70 | 0.18 | 0.54 | 0.76 | 0.30 |
 
-What this means, on the test clips: when a hand carries something, the hand+object box contains 3/4 of it instead of
-3/5, so a crop sent to a VLM shows more of what the hand is working with; an empty moving hand gets a (false) object 30%
-of the time. Against the previous version every column moves the right way, but on test only a little (object box IoU
-0.15 -> 0.18, false objects 0.33 -> 0.30); on B more (hand+object box IoU 0.44 -> 0.51, false objects 0.50 -> 0.35).
-The box still takes in some spill, so its overlap with the true hand+object box is no better than the hand's own box
-(0.54 vs 0.55). As a mask (A+B carrying hands): 28% of our object pixels are on the object (previous 24%) and we mark
-53% of the object (previous 30%). Holding vs empty: AUC 0.78 (A) / 0.85 (B), previous 0.71 / 0.73.
+On the tuning clips the new steps help clearly (hand+object box IoU +0.06 / +0.08). On test they barely do: fewer false
+objects on empty hands (0.30 -> 0.26), but the holding check now misses 42% of carrying hands (30% before), and the box
+overlaps the true hand+object box no better than the hand's own box does (0.55). The object mask is rough and often
+spills onto bench or sleeve.
 
-What was tried. Per-region cues, carrying hands of A+B, AUC of object regions vs scene regions (vs hand parts the colour
+### What was tried
+
+These tests, and the UMI ones below, were run on the points-only version or earlier ("previous version" in the table =
+region votes, before point tracking).
+
+Per-region cues, carrying hands of A+B, AUC of object regions vs scene regions (vs hand parts the colour
 blob missed):
 
 | Cue | AUC |
@@ -156,7 +207,7 @@ blob missed):
 | the hand method's YCrCb colour table (objects are 1% hand-coloured, the scene 3%) | 0.50 |
 | distance to the hand / hand-relative position (palm radii along and across the fingers) | 0.79 / 0.78 |
 | sum of motion, distance, position, saliency | 0.85, but boxes no better (object box IoU A 0.25, B 0.18) |
-| **tracked points whose 0.3 s path follows the hand (final)** | **0.89 per point (0.65)** |
+| **tracked points whose 0.3 s path follows the hand (used)** | **0.89 per point (0.65)** |
 
 Other attempts: an object colour table like the hand's (YCrCb bins more common on the object than around it) gives mask
 IoU 0.13 even when built from the object's true pixels in the same frame, 0.06 from the previous second (transparent
@@ -164,8 +215,8 @@ plates show the bench, white pipettes match paper and coats). Chaining hand moti
 separates better (0.93) but breaks on 55% of hands (gloves have few corners), hence dense flow for the hand. Turning
 object points into a mask: a watershed flood from the points spills over plain coat and bench (no corners there to stop
 it); superpixels holding object points miss too much; the hull was best. Keeping region votes where points confirm them
-adds little. Moving the arm cut from the wrist toward the palm changes nothing: the wrong pixels sit in the same
-hand-relative area as real objects. Lighter tracking (9 px window, 10 iterations) and a 400-point homography fit cost
+adds little. Moving the arm cut along the estimated wrist direction changes nothing, because that direction is
+often wrong; cutting toward a fixed spot below the picture (step 3) is what helped. Lighter tracking (9 px window, 10 iterations) and a 400-point homography fit cost
 nothing in accuracy.
 
 Ceilings: our hand blob + a perfect object gives hand+object box IoU 0.81. Half of the carried objects reach more than
@@ -204,8 +255,10 @@ Test scripts and data: `D:\labos\umi` (not in this folder: one-off harness).
 | `reference_objects.py` | offline held-object reference: SAM 3 object masks, carried / empty hands |
 | `evaluate.py` | scores the method on the clips (`python evaluate.py --sets A B test`) |
 | `evaluate_objects.py` | scores the held-object step (`python evaluate_objects.py --sets A B test`) |
+| `evaluate_crop.py` | scores the crop box against the relevant objects (`python evaluate_crop.py --sets A B test`) |
 | `render.py` | side-by-side videos, ours vs reference |
 | `render_objects.py` | side-by-side held-object videos |
+| `render_crop.py` | crop videos (our boxes, relevant objects, the crops) + accuracy with missed hands counted |
 | `figures.py` | how-it-works figures |
 | `figures_objects.py` | how the held-object step works, on one frame |
 
@@ -218,8 +271,10 @@ python hand_points.py some_video.mp4 out.jsonl          # the method alone: need
 LD_LIBRARY_PATH=<glstub> python reference.py            # once: clips + SAM 3 + MediaPipe reference
 python evaluate.py --sets A B test
 python render.py && python figures.py
-python held_object.py some_video.mp4 out.jsonl          # hands + held object
+python held_object.py some_video.mp4 out.jsonl          # hands + held object + crop box
 python reference_objects.py                             # once: SAM 3 objects + carried reference
 python evaluate_objects.py --sets A B test
+python evaluate_crop.py --sets A B test
+python render_crop.py --sets test
 python render_objects.py && python figures_objects.py
 ```
