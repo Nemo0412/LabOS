@@ -15,14 +15,19 @@ How it works (grouping by common motion over time, as in GenMatter, with classic
   2. every 3rd frame, over the last 9 frames (0.3 s): head motion = homography (RANSAC) fitted to all points alive
      over the window; hand motion = similarity (move, turn, scale) fitted with RANSAC to dense optical flow (DIS) on
      the hand blob at 160x120
-  3. each point near the hand (within 8 palm radii, on the finger side of the wrist, not on the blob) is predicted back
+  3. each point near the hand (within 8 palm radii, not on the blob, not on the arm's side) is predicted back
      9 frames twice, moved like the head and moved like the hand. Where the two predictions differ by >= 2 px:
      score = (scene error - hand error) / (scene error + hand error + 0.5), about +1 = moves with the hand.
      Each point keeps, per hand, a decayed mean of its scores (x0.8 per step), so the evidence travels with the point
   4. object points: mean score > 0.1. The object region is the convex hull of the object points that chain to the hand
      (each within 2 palm radii of the blob or of a point already chained) plus the blob pixels near them, minus the
      blob. Between steps the last region moves with the palm
-  5. holding or empty: held_score = z(log(1 + object points)) + z(hand shape), the shape term being
+     The arm's side = more than 1.25 palm radii from the palm toward the wearer's body (a fixed spot far below the
+     picture): the sleeve moves with the hand too and would count as object
+  5. long thin objects (pipettes) have few corners: straight segments (LSD, 320x240) that start at the hand or object,
+     point away from the palm and lie where the picture changed against 0.6-3 s ago (head motion removed) are added
+  6. holding or empty: held_score = z(log(1 + object points)) + z(share of the points within 1.5 palm radii that are
+     object points) + z(hand shape), the shape term being
      -z(solidity) + z(gap) + z(reach) as before (a hand curled around something is less solid, leaves gaps inside its
      hull, and the object reaches further). Constants: means and spreads on tuning clips A; HOLD_THR keeps 80% of
      carrying hands on A.
@@ -34,6 +39,7 @@ from __future__ import annotations
 
 import json
 import sys
+import warnings
 
 import cv2
 import numpy as np
@@ -41,11 +47,12 @@ import numpy as np
 from hand_points import HandPoints, aria_record, fit_head_motion
 
 OBJ_CFG = dict(max_pts=1500, min_dist=3, quality=0.002, lk_win=9, lk_levels=3, lk_iters=10, fb=0.5, topup=3, fit_pts=400,
-               gap=9, every=3, mv_min=2.0, decay=0.8, thr=0.1, reach=8.0, chain=2.0, min_px=6, max_age=30,
+               gap=9, every=3, mv_min=2.0, decay=0.8, thr=0.1, reach=8.0, chain=2.0, min_px=6, max_age=30, arm=(0.6, 2.5), arm_off=1.25, past_s=(2, 4, 6, 8, 10), new_min=5.0,
+               line_gap=0.7, line_len=1.0, line_ang=60.0,
                flow_preset=cv2.DISOPTICAL_FLOW_PRESET_FAST)
 SHAPE = dict(solidity=(0.887, 0.161), gap=(0.239, 0.204), reach=(2.49, 2.53))     # (median, spread) on tuning clips A
-HOLD = dict(points=(2.799, 1.366), shape=(-0.013, 1.863))                         # (mean, spread) on tuning clips A
-HOLD_THR = -0.209
+HOLD = dict(points=(2.842, 1.210), shape=(0.262, 1.753), share=(0.394, 0.291))     # (mean, spread) on tuning clips A
+HOLD_THR = -0.070
 K3 = np.ones((3, 3), np.uint8)
 
 
@@ -69,9 +76,9 @@ def shape_score(blob, obj, r):
     return -z(solidity, "solidity") + z(gap, "gap") + z(reach, "reach")
 
 
-def held_score(blob, obj, r, n_points):
+def held_score(blob, obj, r, n_points, share):
     z = lambda v, k: (v - HOLD[k][0]) / HOLD[k][1]
-    return z(np.log1p(n_points), "points") + z(shape_score(blob, obj, r), "shape")
+    return z(np.log1p(n_points), "points") + z(shape_score(blob, obj, r), "shape") + z(share, "share")
 
 
 def _box(m):
@@ -95,6 +102,8 @@ class HeldObjects:
         self.ev, self.cnt = {}, {}                      # per hand side: decayed score sum / count, aligned with pts
         self.past, self.small = [], []                  # (ids, pts) and 160x120 frames of the last `gap` + 1 frames
         self.prev, self.last, self.win = None, {}, None
+        self.old = []                                   # (blurred 160x120 frame, homography to the one 9 frames before)
+        self.lsd = cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD)
         s = self.step_px / 2.0                          # 160x120 pixel x <-> 320x240 pixel s*x + (s-1)/2
         self.S = np.array([[s, 0, (s - 1) / 2], [0, s, (s - 1) / 2], [0, 0, 1]])
 
@@ -105,12 +114,19 @@ class HeldObjects:
         s = self.step_px
         return None if b is None else (s * b[0], s * b[1], s * b[2] + s - 1, s * b[3] + s - 1)
 
+    def body_dir(self, h):
+        """Palm (working size) and unit direction from it to the wearer's body, a fixed spot far below the picture."""
+        P = self.small_xy(h["palm"])
+        d = np.array([self.c["arm"][0] * self.w, self.c["arm"][1] * self.h]) - P
+        return P, d / (np.linalg.norm(d) + 1e-9)
+
     def region(self, h):
-        """Search area: within `reach` palm radii of the hand blob, not on it, on the finger side of the wrist."""
+        """Search area: within `reach` palm radii of the hand blob, not on it, not on the arm's side of the palm (the
+        forearm and sleeve move with the hand too)."""
         r = h["r"] / self.step_px
         R = (cv2.distanceTransform((~h["blob"]).astype(np.uint8), cv2.DIST_L2, 3) <= self.c["reach"] * r) & ~h["blob"]
-        W = self.small_xy(h["wrist"])
-        return R & (((self.grid[..., 0] - W[0]) * h["u"][0] + (self.grid[..., 1] - W[1]) * h["u"][1]) < 0)
+        P, d = self.body_dir(h)
+        return R & (((self.grid[..., 0] - P[0]) * d[0] + (self.grid[..., 1] - P[1]) * d[1]) < self.c["arm_off"] * r)
 
     # --- 1. point tracking ----------------------------------------------------------------------------------------
     def track(self, g, t):
@@ -198,34 +214,92 @@ class HeldObjects:
 
     # --- 4. object region --------------------------------------------------------------------------------------------
     def object_region(self, h):
+        """-> object mask or None, number of object points, share of the points within 1.5 palm radii that are object points"""
         c, side = self.c, h["side"]
         R = self.region(h)
         if side not in self.ev or not len(self.pts):
-            return None, 0
+            return None, 0, 0.0
         q = np.clip(np.rint((self.pts - self.S[0, 2]) / self.S[0, 0]), [0, 0], [self.w - 1, self.h - 1]).astype(int)
         seen = self.cnt[side] > 0
         mean = np.where(seen, self.ev[side] / np.maximum(self.cnt[side], 1e-9), 0.0)
         sel = seen & (mean > c["thr"]) & R[q[:, 1], q[:, 0]]
         n = int(sel.sum())
         if not n:
-            return None, 0
+            return None, 0, 0.0
         r = h["r"] / self.step_px
+        dist = cv2.distanceTransform((~h["blob"]).astype(np.uint8), cv2.DIST_L2, 3)[q[:, 1], q[:, 0]]
+        near_hand = seen & R[q[:, 1], q[:, 0]] & (dist <= 1.5 * r)
+        share = float(sel[near_hand].mean()) if near_hand.any() else 0.0
         link = c["chain"] * r
         Q = q[sel].astype(np.float32)
-        keep = cv2.distanceTransform((~h["blob"]).astype(np.uint8), cv2.DIST_L2, 3)[q[sel, 1], q[sel, 0]] <= link
+        keep = dist[sel] <= link
         while keep.any() and not keep.all():
             add = ~keep & (np.linalg.norm(Q[:, None] - Q[None, keep], axis=-1).min(1) <= link)
             if not add.any():
                 break
             keep |= add
         if not keep.any():
-            return None, n
+            return None, n, share
         bp = np.argwhere(h["blob"])[:, ::-1].astype(np.float32)
         near = bp[np.linalg.norm(bp[:, None] - Q[None, keep], axis=-1).min(1) <= link]
         hull = np.zeros((self.h, self.w), np.uint8)
         cv2.fillConvexPoly(hull, cv2.convexHull(np.vstack([Q[keep], near]).astype(np.int32)), 1)
         obj = (hull > 0) & R
-        return (obj if obj.sum() >= c["min_px"] else None), n
+        return (obj if obj.sum() >= c["min_px"] else None), n, share
+
+    # --- 5. long straight objects (pipettes) ---------------------------------------------------------------------------
+    def newness(self, small):
+        """How different each pixel is from the same place 0.6-3 s ago (median over the past frames, head motion removed
+        by chaining the 9-frame homographies; 1 px of misalignment is forgiven). None until 0.6 s have passed."""
+        every, gap = self.c["every"], self.c["gap"]
+        cur = cv2.GaussianBlur(small, (3, 3), 0).astype(np.float32)
+        Hs = None if self.win is None else np.linalg.inv(self.S) @ self.win["Hs"] @ self.S
+        self.old = (self.old + [(cur, Hs)])[-(max(self.c["past_s"]) * gap // every + 1):]
+        out, H, i, hop = [], np.eye(3), len(self.old) - 1, gap // every
+        for n in range(1, max(self.c["past_s"]) + 1):
+            if i - hop < 0 or self.old[i][1] is None:
+                break
+            H, i = self.old[i][1] @ H, i - hop
+            if n in self.c["past_s"]:
+                f = dict(flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+                w = cv2.warpPerspective(self.old[i][0], H, (self.w, self.h), **f)
+                seen = cv2.warpPerspective(np.ones((self.h, self.w), np.float32), H, (self.w, self.h), **f) > 0.99
+                d = np.maximum(np.maximum(cv2.erode(w, K3) - cur, cur - cv2.dilate(w, K3)), 0).max(-1)
+                d[~seen] = np.nan
+                out.append(d)
+        if not out:
+            return None
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)                  # pixels never seen before: all NaN
+            return np.nan_to_num(np.nanmedian(np.stack(out), 0))
+
+    def add_lines(self, h, obj, segs, new):
+        """Extend the object along straight segments that start at the hand or object, point away from the palm and lie
+        where the picture is new (a line already on the bench is not)."""
+        if new is None or not len(segs):
+            return obj
+        c, r = self.c, h["r"] / self.step_px
+        P, d = self.body_dir(h)
+        have = h["blob"] if obj is None else h["blob"] | obj
+        D = cv2.distanceTransform((~have).astype(np.uint8), cv2.DIST_L2, 3)
+        lim = [self.w - 1, self.h - 1]
+        at = lambda M, z: M[tuple(np.clip(np.rint(z), 0, lim).astype(int).T[::-1])]
+        p, q = segs[:, :2], segs[:, 2:]
+        dp, dq = at(D, p), at(D, q)
+        swap = (dp > dq)[:, None]
+        p, q, dp, dq = np.where(swap, q, p), np.where(swap, p, q), np.minimum(dp, dq), np.maximum(dp, dq)
+        L, w = np.linalg.norm(q - p, axis=1), p - P
+        cos = ((q - p) * w).sum(1) / (L * np.linalg.norm(w, axis=1) + 1e-9)
+        ok = (dp <= c["line_gap"] * r) & (dq >= 0.3 * r) & (L >= c["line_len"] * r) & ((q - P) @ d <= c["arm_off"] * r) \
+            & (cos >= np.cos(np.radians(c["line_ang"]))) & (np.linalg.norm(q - P, axis=1) <= c["reach"] * r)
+        m = np.zeros((self.h, self.w), np.uint8)
+        for a, b in zip(p[ok], q[ok]):
+            if np.median(at(new, a + (b - a) * np.linspace(0, 1, 12)[:, None])) >= c["new_min"]:
+                cv2.line(m, tuple(int(v) for v in np.rint(a)), tuple(int(v) for v in np.rint(b)), 1, 1)
+        m = (m > 0) & ~h["blob"]
+        if not m.any():
+            return obj
+        return m if obj is None else m | obj
 
     def step(self, frame, hands, t):
         """frame: 640x480 BGR. -> one dict per hand (same order): object_mask (working size) or None, object_box,
@@ -233,17 +307,22 @@ class HeldObjects:
         c, s = self.c, self.step_px
         small = np.ascontiguousarray(frame[s // 2::s, s // 2::s])
         self.small = (self.small + [small])[-(c["gap"] + 1):]
-        self.track(cv2.cvtColor(np.ascontiguousarray(frame[s // 4::s // 2, s // 4::s // 2]), cv2.COLOR_BGR2GRAY), t)
-        update = t % c["every"] == 0 and bool(hands)
+        g = cv2.cvtColor(np.ascontiguousarray(frame[s // 4::s // 2, s // 4::s // 2]), cv2.COLOR_BGR2GRAY)
+        self.track(g, t)
+        update = t % c["every"] == 0
         if update:
             self.window(small)
+            new = self.newness(small)
+            segs = self.lsd.detect(g)[0] if hands and new is not None else None
+            segs = np.zeros((0, 4)) if segs is None else (segs.reshape(-1, 4) - self.S[0, 2]) / self.S[0, 0]
         res, last = [], {}
         for h in hands:
             P = np.asarray(h["palm"], float)
-            obj, n = None, 0
+            obj, n, share = None, 0, 0.0
             if update:
                 self.score_points(h)
-                obj, n = self.object_region(h)
+                obj, n, share = self.object_region(h)
+                obj = self.add_lines(h, obj, segs, new)
                 age = 0
             else:                                                            # between steps: move with the palm
                 prev = self.last.get(h["side"])
@@ -252,11 +331,11 @@ class HeldObjects:
                     d = (P - prev["palm"]) / s
                     obj = cv2.warpAffine(prev["obj"].astype(np.uint8), np.float32([[1, 0, d[0]], [0, 1, d[1]]]), (self.w, self.h)) > 0
                     obj &= ~h["blob"]
-                    n = prev["n"]
+                    n, share = prev["n"], prev["share"]
                     if obj.sum() < c["min_px"]:
                         obj = None
-            last[h["side"]] = dict(obj=obj, palm=P, n=n, age=age)
-            score = held_score(h["blob"], obj, h["r"] / s, n)
+            last[h["side"]] = dict(obj=obj, palm=P, n=n, share=share, age=age)
+            score = held_score(h["blob"], obj, h["r"] / s, n, share)
             holding = obj is not None and score >= c.get("hold_thr", HOLD_THR)
             both = h["blob"] | obj if holding else h["blob"]
             res.append(dict(object_mask=obj, object_box=None if obj is None else self.full_box(_box(obj)), points=n,
