@@ -9,9 +9,11 @@ Builds on the idea in `imu_hand_pipeline/` (separate hand motion from head motio
 are used only offline, in `reference.py`, to score the method.
 
 > **Exploratory branch:** [`classical-hand-points-held-object`](https://github.com/Nemo0412/LabOS/tree/classical-hand-points-held-object/classical_hand_points)
-> extends this method to the object being held (object region and a combined hand + object box). It is experimental:
-> on the test clips the box covers more of the hand + object than the hand box alone (0.76 vs 0.59), but overlap is no
-> better (IoU 0.54 vs 0.55) and an object is reported on 30% of empty hands. Details are in that branch's README.
+> extends this method to the objects each hand is working with, still with classical methods only. Per hand it gives a
+> crop box for a VLM, plus a rough region for the held object. It is experimental: on the test clips the crop holds 90%
+> of the relevant object area for the hands it finds (82% counting missed hands as 0) at about 18% of the picture; a
+> hand box grown evenly to the same size holds 86%. The check for whether a hand is holding something is still weak (it
+> misses 42% of carrying hands). Details are in that branch's README.
 
 ## How it works
 
