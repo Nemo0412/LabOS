@@ -7,7 +7,10 @@ What it gives per hand (2D pixels at 640x480):
   points        number of tracked points that move with the hand (the object evidence)
   held_score    how much the hand looks like it is holding something (about -4..4; higher = more likely)
   holding       held_score >= HOLD_THR and an object was found
-  grasp_box     box around hand + object when holding, else the hand's box: the region to crop for a VLM
+  grasp_box     box around hand + object when holding, else the hand's box: the tight box
+  crop_box      region to crop for a VLM, meant to take in everything relevant to the hand (held, touched, or pointed at
+                by a held tool): the hand's box grown by CROP palm radii (most toward the other hand, none toward the
+                wearer), joined with the held object's box when holding
 
 How it works (grouping by common motion over time, as in GenMatter, with classical parts):
   1. corners are tracked frame to frame at 320x240 (pyramidal Lucas-Kanade, kept only if tracking back lands within
@@ -33,6 +36,15 @@ How it works (grouping by common motion over time, as in GenMatter, with classic
      carrying hands on A.
 A held object is found once it has moved with the hand; a hand that has not moved yet gives no object.
 
+Published methods used (all classical):
+  corners                 Shi & Tomasi, Good features to track, CVPR 1994
+  point tracking          Lucas & Kanade, IJCAI 1981; pyramidal version: Bouguet, Intel 2000
+  forward-backward check  Kalal, Mikolajczyk & Matas, Forward-backward error, ICPR 2010
+  robust motion fitting   Fischler & Bolles, RANSAC, CACM 1981
+  dense flow on the hand  Kroeger et al., Fast optical flow using dense inverse search (DIS), ECCV 2016
+  line segments           Grompone von Gioi et al., LSD, PAMI 2010
+The rest (point scores, arm cut, newness, holding score, crop shape) is this project's own glue, set on tuning clips.
+
 Usage:  python held_object.py video.mp4 out.jsonl     (one Aria-like record per frame plus "held_object" per side)
 """
 from __future__ import annotations
@@ -53,6 +65,7 @@ OBJ_CFG = dict(max_pts=1500, min_dist=3, quality=0.002, lk_win=9, lk_levels=3, l
 SHAPE = dict(solidity=(0.887, 0.161), gap=(0.239, 0.204), reach=(2.49, 2.53))     # (median, spread) on tuning clips A
 HOLD = dict(points=(2.842, 1.210), shape=(0.262, 1.753), share=(0.394, 0.291))     # (mean, spread) on tuning clips A
 HOLD_THR = -0.070
+CROP = dict(up=2.0, inward=3.5, outward=1.0, down=0.0)          # palm radii; chosen on tuning clips A + B
 K3 = np.ones((3, 3), np.uint8)
 
 
@@ -84,6 +97,16 @@ def held_score(blob, obj, r, n_points, share):
 def _box(m):
     ys, xs = np.nonzero(m)
     return None if len(xs) == 0 else (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+
+
+def crop_box(hand_box, r, side, object_box=None, size=(640, 480)):
+    """Hand box grown by CROP palm radii (r in pixels), joined with object_box if given, cut to the picture."""
+    left, right = (CROP["inward"], CROP["outward"]) if side == "right" else (CROP["outward"], CROP["inward"])
+    x0, y0, x1, y1 = hand_box
+    x0, y0, x1, y1 = x0 - left * r, y0 - CROP["up"] * r, x1 + right * r, y1 + CROP["down"] * r
+    if object_box is not None:
+        x0, y0, x1, y1 = min(x0, object_box[0]), min(y0, object_box[1]), max(x1, object_box[2]), max(y1, object_box[3])
+    return max(0, int(round(x0))), max(0, int(round(y0))), min(size[0] - 1, int(round(x1))), min(size[1] - 1, int(round(y1)))
 
 
 class HeldObjects:
@@ -303,7 +326,7 @@ class HeldObjects:
 
     def step(self, frame, hands, t):
         """frame: 640x480 BGR. -> one dict per hand (same order): object_mask (working size) or None, object_box,
-        points, held_score, holding, grasp_box (640x480)."""
+        points, held_score, holding, grasp_box, crop_box (640x480)."""
         c, s = self.c, self.step_px
         small = np.ascontiguousarray(frame[s // 2::s, s // 2::s])
         self.small = (self.small + [small])[-(c["gap"] + 1):]
@@ -338,19 +361,21 @@ class HeldObjects:
             score = held_score(h["blob"], obj, h["r"] / s, n, share)
             holding = obj is not None and score >= c.get("hold_thr", HOLD_THR)
             both = h["blob"] | obj if holding else h["blob"]
-            res.append(dict(object_mask=obj, object_box=None if obj is None else self.full_box(_box(obj)), points=n,
-                            held_score=float(score), holding=bool(holding), grasp_box=self.full_box(_box(both))))
+            obox = None if obj is None else self.full_box(_box(obj))
+            res.append(dict(object_mask=obj, object_box=obox, points=n, held_score=float(score), holding=bool(holding),
+                            grasp_box=self.full_box(_box(both)),
+                            crop_box=crop_box(self.full_box(_box(h["blob"])), h["r"], h["side"], obox if holding else None)))
         self.last = last
         return res
 
 
 def record(t, hands, objs):
-    """aria_record plus, per side, {holding, held_score, object_box, grasp_box} (object_box None when no object)."""
+    """aria_record plus, per side, {holding, held_score, object_box, grasp_box, crop_box} (object_box None when no object)."""
     out = aria_record(t, hands)
     for h, o in zip(hands, objs):
         if out.get(h["side"]) is not None:
             out[h["side"]]["held_object"] = dict(holding=o["holding"], held_score=round(o["held_score"], 3),
-                                                 object_box=o["object_box"], grasp_box=o["grasp_box"])
+                                                 object_box=o["object_box"], grasp_box=o["grasp_box"], crop_box=o["crop_box"])
     return out
 
 
