@@ -8,6 +8,11 @@ the head motion), 5.8 ms/frame on one CPU core in Python + OpenCV.
 Builds on the idea in `imu_hand_pipeline/` (separate hand motion from head motion). Neural networks (SAM 3, MediaPipe)
 are used only offline, in `reference.py`, to score the method.
 
+> **Exploratory branch:** [`classical-hand-points-held-object`](https://github.com/Nemo0412/LabOS/tree/classical-hand-points-held-object/classical_hand_points)
+> extends this method to the object being held (object region and a combined hand + object box). It is experimental:
+> on the test clips the box covers more of the hand + object than the hand box alone (0.76 vs 0.59), but overlap is no
+> better (IoU 0.54 vs 0.55) and an object is reported on 30% of empty hands. Details are in that branch's README.
+
 ## How it works
 
 Hands are what moves on its own. The method watches what moves after removing head motion, learns the colour of those
