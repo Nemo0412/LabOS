@@ -197,6 +197,45 @@ a.rev:hover{color:var(--bad)}
 .silnote{font-size:12.5px;color:var(--ink);margin:2px 0 4px}
 .silenced{opacity:.45;text-decoration:line-through}
 [hidden]{display:none!important}
+/* annotation */
+.dwrap{display:grid;grid-template-columns:minmax(520px,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.dleft{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.dvids{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:400px;background:#000;border-radius:8px;overflow:hidden}
+.dvid{position:relative;height:100%;min-width:0;background:#000}
+.dvid video{width:100%;height:100%;object-fit:contain;display:block}
+.dctl{display:flex;align-items:center;gap:6px;margin-top:8px}
+.dctl button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.dctl #dplay{min-width:44px;font-size:15px}
+.dctl input[type=range]{flex:1}
+.dctl .tm{font-family:var(--mono);font-size:12px;min-width:120px}
+.dctl select{font:inherit;font-size:12px}
+.dtseg{position:absolute;top:3px;height:20px;border-radius:3px;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:20px;overflow:hidden;cursor:pointer;border-right:1px solid #fff}
+.dps{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid #f1e2c4;font-size:13px}
+.dps.on{background:#fff1d6;border-radius:6px}
+.dsw{width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.dps a{color:var(--accent);text-decoration:none}
+.dright{display:flex;flex-direction:column;gap:10px}
+#dsegs{display:flex;flex-direction:column;gap:10px}
+.dseg .sh select{font:inherit;font-weight:650;font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:100%}
+.dspan{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.dspan input{width:76px;font:inherit;font-size:12.5px;padding:2px 5px;border:1px solid var(--line);border-radius:5px}
+.dseg textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;resize:vertical;background:#fff}
+.dfields{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin-top:6px;font-size:12.5px;align-items:center}
+.dfields span{color:var(--muted)}
+.dfields input{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:#fff}
+.drow{display:flex;gap:6px;align-items:center;padding:2px;font-size:12.5px;border-bottom:1px dotted #e3e6ea}
+.drow .tm{flex:none;width:36px;cursor:pointer}
+.drow .tm:hover{color:var(--accent)}
+.drow select{flex:none;font:inherit;font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:1px 2px;background:#fff}
+.drow .ok{flex:none;width:18px;text-align:center}
+.drow input{font:inherit;font-size:12.5px;border:1px solid transparent;border-radius:5px;padding:2px 6px;background:transparent;min-width:0}
+.drow input:hover{border-color:var(--line)} .drow input:focus{border-color:var(--accent);background:#fff;outline:none}
+.drow .dtext{flex:1} .drow .dopts{flex:.8} .drow .dans{flex:.4}
+.drow.t-silence{color:var(--muted)} .drow.t-silence .dtext::placeholder{color:#b4bbc5}
+.drow.t-assistant{background:#eef3ff} .drow.t-question{background:#f5efff}
+.drow.cur{box-shadow:inset 3px 0 0 var(--ink)}
+.dseg.on{box-shadow:0 0 0 2px rgba(35,87,217,.35)}
+@media (max-width:1100px){.dwrap{grid-template-columns:1fr}.dleft{position:static;max-height:none}}
 .olist{display:flex;flex-direction:column}
 .orow{display:flex;gap:7px;align-items:baseline;padding:2px 2px;font-size:12.5px;border-bottom:1px dotted #e3e6ea}
 .orow .tm{flex:none;width:38px}
@@ -221,7 +260,7 @@ a.rev:hover{color:var(--bad)}
 <body>
 <header>
   <h1>LabAgent · AR bench assistant</h1>
-  <nav><a href="#/" id="nav-home">Overview</a><a href="#/content" id="nav-content">Live demo</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
+  <nav><a href="#/" id="nav-home">Overview</a><a href="#/content" id="nav-content">Live demo</a><a href="#/annotate" id="nav-ann">Annotate</a><a href="#/pipeline" id="nav-pipe">Pipeline &amp; prompts</a><a href="#/questions" id="nav-q">Questions<span class="badge" id="qbadge">0</span></a></nav>
   <div class="sp"></div>
   <span class="muted" style="font-size:12px">model</span>
   <select id="model"></select>
@@ -255,6 +294,10 @@ function route(){
   $("#nav-home").classList.toggle("on", h==="/"); $("#nav-q").classList.toggle("on", h.startsWith("/questions"));
   refreshBadge();
   $("#nav-content").classList.toggle("on", h.startsWith("/content"));
+  $("#nav-ann").classList.toggle("on", h.startsWith("/annotate"));
+  if(DEMO_CLEANUP){ DEMO_CLEANUP(); DEMO_CLEANUP = null }
+  if(h.startsWith("/annotate/")) return viewDemo(decodeURIComponent(h.split("/")[2]));
+  if(h.startsWith("/annotate")) return viewDemoList();
   if(h.startsWith("/content/")) return viewContent(h.split("/")[2]);
   if(h.startsWith("/content")) return viewContentList();
   if(h.startsWith("/run/")){const [,, m, t, c] = h.split("/"); return viewRun(m,t,c)}
@@ -877,6 +920,237 @@ function stepCard(s, i, color){
     <div class=thumbs>${(s.frame_times||[]).map((t,k)=>`<img loading=lazy src="/content_thumb/${CT.trial_id}/${i}/${k}.jpg?t=${t}" title="${t}s">`).join("")}</div>
     <details><summary>FineBio hand operations (${(s.atomic||[]).length})</summary>${atom||"<div>none labeled</div>"}</details>
   </div>`;
+}
+// ------------------------------------------------------------------ annotation demos
+let DM = null, DL = null, DT = 0, DEMO_CLEANUP = null, DSAVE = null, DLAST = "";
+const fmtS = k => fmtT(k).replace(/\.\d$/, "");
+async function viewDemoList(){
+  const d = await api("/api/demos");
+  $("#app").innerHTML = `<div class=card><h2>Annotate</h2>
+    <p class=muted style="margin:0">Synchronized multi-view videos with their protocol. For each demo, mark when every protocol step happens, describe its content, and set what the assistant outputs every second (assistant / question / silence). Everything is saved on the server as you type.</p></div>
+  <div class=card><table><tr><th>demo</th><th>protocol</th><th>views</th><th class=num>duration</th><th class=num>steps marked</th><th class=num>non-silent seconds</th><th>last saved</th></tr>
+    ${d.demos.map(r=>`<tr class=click onclick="location.hash='#/annotate/${encodeURIComponent(r.id)}'"><td><b>${esc(r.title)}</b></td><td>${esc(r.protocol)} (${r.n_steps} steps)</td>
+      <td>${r.views.map(esc).join(" + ")}</td><td class=num>${r.duration.toFixed(1)}s</td><td class=num>${r.n_segments}</td><td class=num>${r.n_outputs}</td>
+      <td>${r.updated?new Date(r.updated*1000).toLocaleString():"<span class=muted>not started</span>"}</td></tr>`).join("") || `<tr><td colspan=7 class=muted>No demos.</td></tr>`}</table></div>`;
+}
+async function viewDemo(id){
+  const d = await api(`/api/demo/${encodeURIComponent(id)}`);
+  DL = d.labels; DL.segments ||= []; DL.outputs ||= {}; delete d.labels; DM = d; DT = 0; DLAST = "";
+  const master = DM.views.reduce((a, v) => (v.length - v.offset) < (a.length - a.offset) ? v : a);
+  $("#app").innerHTML = `
+  <div class=card style="padding:10px 16px"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+    <a href="#/annotate">← demos</a><b>${esc(DM.title)}</b><span class=muted>${esc(DM.protocol.name)} · ${DM.protocol.steps.length} steps · ${DM.duration.toFixed(1)}s</span>
+    <span style="flex:1"></span><span id=dsaved class=muted style="font-size:12px"></span>
+    <a class=resetbtn href="/api/demo/${encodeURIComponent(id)}/export" download="${esc(id)}_labels.json">Download labels (JSON)</a></div>
+    <div class=muted style="font-size:12px;margin-top:4px">Synchronized: ${DM.views.map(v=>`<b>${esc(v.name)}</b> ${v.offset.toFixed(1)}s → ${(v.offset+DM.duration).toFixed(1)}s`).join(" · ")} (all views start and stop together).
+      Keys: <code>Space</code> play/pause · <code>←/→</code> ±1 s (<code>Shift</code> ±5 s) · <code>1–${Math.min(9, DM.protocol.steps.length)}</code> step starts now · <code>E</code> step ends now · <code>A</code> / <code>Q</code> / <code>S</code> this second = assistant / question / silence</div></div>
+  <div class=dwrap>
+    <div class=dleft>
+      <div class=dvids>${DM.views.map((v,i)=>`<div class=dvid><video data-i=${i} preload=auto muted playsinline src="/demo_video/${encodeURIComponent(id)}/${encodeURIComponent(v.file)}"></video><div class=viewtag>${esc(v.name)} · <span class=vt></span></div></div>`).join("")}</div>
+      <div class=dctl><button id=dplay>▶</button><button id=dback title="-1 s">−1s</button><button id=dfwd title="+1 s">+1s</button>
+        <input type=range id=dseek min=0 max=${DM.duration} step=0.05 value=0><span id=dtime class=tm></span>
+        <select id=drate>${[0.5,1,1.5,2].map(r=>`<option ${r===1?"selected":""}>${r}</option>`).join("")}</select>×</div>
+      <div class=dtl id=dtl></div>
+      <div class="blk mem" style="margin-top:10px"><div class=bl>Protocol<span>${esc(DM.protocol.source||"")} · click “starts now” (or press the number) when the step begins</span></div><div id=dproto></div></div>
+    </div>
+    <div class=dright>
+      <div id=dnow></div>
+      <div id=dsegs></div>
+    </div>
+  </div>`;
+  const vids = [...document.querySelectorAll(".dvids video")];
+  const M = vids[DM.views.indexOf(master)], off = i => DM.views[i].offset;
+  const setT = t => { DT = Math.max(0, Math.min(DM.duration, t)); vids.forEach((v,i) => v.currentTime = DT + off(i)); demoTick(true) };
+  const playing = () => !M.paused;
+  const play = () => { if(DT >= DM.duration - 0.05) setT(0); vids.forEach(v => v.play().catch(()=>{})) };
+  const pause = () => vids.forEach(v => v.pause());
+  let raf = 0;
+  const loop = () => {
+    DT = Math.min(DM.duration, Math.max(0, M.currentTime - off(vids.indexOf(M))));
+    vids.forEach((v,i) => { if(v !== M && Math.abs(v.currentTime - (DT + off(i))) > 0.15) v.currentTime = DT + off(i) });
+    if(DT >= DM.duration - 0.02){ pause(); DT = DM.duration }
+    demoTick(false);
+    raf = playing() ? requestAnimationFrame(loop) : 0;
+  };
+  vids.forEach(v => { v.onplay = () => { $("#dplay").textContent = "⏸"; if(!raf) raf = requestAnimationFrame(loop) };
+                      v.onpause = () => { $("#dplay").textContent = "▶"; if(v === M) vids.forEach(x => x.pause()) } });
+  M.onloadedmetadata = () => setT(0);
+  $("#dplay").onclick = () => playing() ? pause() : play();
+  $("#dback").onclick = () => setT(DT - 1); $("#dfwd").onclick = () => setT(DT + 1);
+  $("#dseek").oninput = e => setT(+e.target.value);
+  $("#drate").onchange = e => vids.forEach(v => v.playbackRate = +e.target.value);
+  DEMO.setT = setT; DEMO.pause = pause;
+  const W = $(".dwrap");
+  W.addEventListener("click", e => {
+    const sk = e.target.closest("[data-seek]"); if(sk && !e.target.closest("input,select,textarea,button")) return setT(+sk.dataset.seek);
+    const mk = e.target.closest("button[data-mark]"); if(mk) return markStep(+mk.dataset.mark);
+    const en = e.target.closest("button[data-end]"); if(en) return endStep();
+    const nw = e.target.closest("button[data-now]"); if(nw){ const s = DL.segments[+nw.dataset.seg]; s[nw.dataset.now] = +DT.toFixed(2); fixSegs(); demoChanged(true); return }
+    const del = e.target.closest("button[data-del]"); if(del){ DL.segments.splice(+del.dataset.del, 1); demoChanged(true); return }
+  });
+  W.addEventListener("mousedown", e => { if(e.target.closest("button")) e.preventDefault() });
+  W.addEventListener("focusin", e => { if(e.target.matches("input:not([type=range]),textarea,select")) pause() });
+  W.addEventListener("input", e => onDemoEdit(e.target, false));
+  W.addEventListener("change", e => onDemoEdit(e.target, true));
+  $("#dtl").onclick = e => { const r = $("#dtrack").getBoundingClientRect(); if(e.clientX >= r.left) setT(DM.duration * (e.clientX - r.left) / r.width) };
+  const key = e => {
+    if(e.target.matches("input:not([type=range]),textarea,select,[contenteditable]")) return;
+    const n = parseInt(e.key);
+    if(e.key === " "){ e.preventDefault(); playing() ? pause() : play() }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); setT(DT - (e.shiftKey ? 5 : 1)) }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); setT(DT + (e.shiftKey ? 5 : 1)) }
+    else if(n >= 1 && n <= DM.protocol.steps.length && n <= 9) markStep(n - 1);
+    else if(e.key === "e" || e.key === "E") endStep();
+    else if("aqsAQS".includes(e.key) && e.key.length === 1){
+      const k = Math.floor(DT + 1e-6), type = {a:"assistant", q:"question", s:"silence"}[e.key.toLowerCase()];
+      pause(); setOutput(k, type); demoChanged(true);
+      if(type !== "silence") setTimeout(() => $(`#dnow .drow[data-k="${k}"] .dtext`)?.focus(), 30);
+    }
+  };
+  document.addEventListener("keydown", key);
+  DEMO_CLEANUP = () => { document.removeEventListener("keydown", key); cancelAnimationFrame(raf); pause() };
+  M.muted = false;
+  demoRenderAll(); setT(0);
+}
+const DEMO = {};
+const stepColor = j => SEG_COLORS[j % SEG_COLORS.length];
+const segAt = t => DL.segments.find(s => s.start <= t + 1e-6 && t < s.end - 1e-6) || null;
+function fixSegs(){
+  DL.segments.forEach(s => { s.start = Math.max(0, Math.min(DM.duration, +s.start || 0)); s.end = Math.max(s.start, Math.min(DM.duration, +s.end || 0)) });
+  DL.segments.sort((a, b) => a.start - b.start);
+}
+function markStep(j){
+  const t = +DT.toFixed(2), cur = segAt(t);
+  const next = DL.segments.filter(s => s.start > t).map(s => s.start);
+  if(cur){ if(Math.abs(cur.start - t) < 0.3){ cur.step = j; demoChanged(true); return toast(`Step ${j+1} at ${fmtT(t)}`) } cur.end = t }
+  DL.segments.push({step: j, start: t, end: next.length ? Math.min(...next) : DM.duration, caption: "", left_hand: "", right_hand: "", objects: "", end_state: ""});
+  fixSegs(); demoChanged(true); toast(`Step ${j+1} starts at ${fmtT(t)}`);
+}
+function endStep(){
+  const cur = segAt(DT); if(!cur) return toast("No step is running at this time.");
+  cur.end = +DT.toFixed(2); fixSegs(); demoChanged(true); toast(`Step ${cur.step+1} ends at ${fmtT(DT)}`);
+}
+function setOutput(k, type){
+  const o = DL.outputs[k];
+  if(type === "silence") delete DL.outputs[k];
+  else DL.outputs[k] = {...(o||{}), type, text: o?.text || ""};
+}
+function onDemoEdit(el, commit){
+  const row = el.closest(".drow");
+  if(row){
+    const k = +row.dataset.k;
+    if(el.classList.contains("dtype")) setOutput(k, el.value);
+    else {
+      const f = el.dataset.f, v = el.value;
+      if(!DL.outputs[k]){ if(!v.trim()) return; DL.outputs[k] = {type: "assistant", text: ""} }
+      DL.outputs[k][f] = v;
+      syncRows(k, el);
+    }
+    demoChanged(el.classList.contains("dtype"), k);
+    return;
+  }
+  const sc = el.closest(".dseg");
+  if(sc && el.dataset.f){
+    const s = DL.segments[+sc.dataset.seg], f = el.dataset.f;
+    s[f] = f === "step" ? +el.value : (f === "start" || f === "end") ? +el.value : el.value;
+    if(f === "start" || f === "end" || f === "step"){ if(commit){ fixSegs(); demoChanged(true) } }
+    else demoChanged(false);
+  }
+}
+// update every copy of a second's row (card + "this second" panel) without replacing the input being typed in
+function syncRows(k, src){
+  const o = DL.outputs[k], type = o ? o.type : "silence";
+  document.querySelectorAll(`.drow[data-k="${k}"]`).forEach(r => {
+    r.className = r.className.replace(/\bt-\w+/, "t-" + type);
+    r.querySelector(".dtype").value = type;
+    r.querySelector(".ok").textContent = type==="assistant" ? "🔊" : type==="question" ? "❓" : "🔇";
+    r.querySelectorAll("[data-f]").forEach(inp => { if(inp !== src) inp.value = o?.[inp.dataset.f] || "" });
+  });
+}
+function demoChanged(rerender, k){
+  clearTimeout(DSAVE); $("#dsaved").textContent = "saving…";
+  DSAVE = setTimeout(async () => {
+    try{ const r = await api(`/api/demo/${encodeURIComponent(DM.id)}/labels`, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(DL)});
+         $("#dsaved").textContent = `✓ saved ${new Date(r.updated*1000).toLocaleTimeString()}` }
+    catch(err){ $("#dsaved").textContent = "⚠ not saved: " + err.message }
+  }, 500);
+  if(rerender) demoRenderAll(k);
+  else { drawDemoTimeline(); drawProto() }
+}
+function outRowD(k){
+  const o = DL.outputs[k], type = o ? o.type : "silence";
+  return `<div class="drow t-${type}" data-k=${k}><span class=tm data-seek=${k}>${fmtS(k)}</span>
+    <select class=dtype>${["silence","assistant","question"].map(x=>`<option ${x===type?"selected":""}>${x}</option>`).join("")}</select>
+    <span class=ok>${type==="assistant"?"🔊":type==="question"?"❓":"🔇"}</span>
+    <input class=dtext data-f=text value="${esc(o?.text||"")}" placeholder="${type==="silence"?"silence — type to make the assistant speak":type==="question"?"question to the person…":"what the assistant says…"}">
+    ${type==="question"?`<input class=dopts data-f=options value="${esc(o.options||"")}" placeholder="options, comma-separated"><input class=dans data-f=answer value="${esc(o.answer||"")}" placeholder="answer">`:""}</div>`;
+}
+function demoRenderAll(keepK){
+  const focus = document.activeElement, fk = focus?.closest?.(".drow")?.dataset.k, ff = focus?.dataset?.f, inNow = !!focus?.closest?.("#dnow");
+  drawDemoTimeline(); drawProto();
+  const segs = DL.segments, idx = segs.map((s,i)=>i);
+  const secOf = k => segs.findIndex(s => s.start <= k + 1e-6 && k < s.end - 1e-6);
+  const all = Array.from({length: Math.floor(DM.duration) + 1}, (_, k) => k);
+  const card = (i) => {
+    const s = segs[i], ks = all.filter(k => secOf(k) === i);
+    const nA = ks.filter(k => DL.outputs[k]?.type === "assistant").length, nQ = ks.filter(k => DL.outputs[k]?.type === "question").length;
+    return `<div class="stc dseg" data-seg=${i} style="border-left-color:${stepColor(s.step)}">
+      <div class=sh><select data-f=step>${DM.protocol.steps.map((x,j)=>`<option value=${j} ${j===s.step?"selected":""}>${j+1}. ${esc(x)}</option>`).join("")}</select>
+        <span style="flex:1"></span><button data-del=${i} class=resetbtn title="delete this step span">✕</button></div>
+      <div class=dspan><span data-seek=${s.start} class=tm>from</span><input type=number step=0.1 data-f=start value=${s.start}><button data-now=start data-seg=${i} class=resetbtn>⟵ now</button>
+        <span class=tm>to</span><input type=number step=0.1 data-f=end value=${s.end}><button data-now=end data-seg=${i} class=resetbtn>⟵ now</button>
+        <span class=muted style="font-size:12px">${(s.end-s.start).toFixed(1)}s</span></div>
+      <div class="blk content"><div class=bl>Content<span>what is visibly done in this step</span></div>
+        <textarea data-f=caption rows=2 placeholder="caption: what happens in this step">${esc(s.caption||"")}</textarea>
+        <div class=dfields><span>left hand</span><input data-f=left_hand value="${esc(s.left_hand||"")}"><span>right hand</span><input data-f=right_hand value="${esc(s.right_hand||"")}">
+          <span>objects</span><input data-f=objects value="${esc(s.objects||"")}" placeholder="comma-separated"><span>end state</span><input data-f=end_state value="${esc(s.end_state||"")}"></div></div>
+      <div class="blk asst"><div class=bl>Assistant output · every second<span>${nA} assistant · ${nQ} question · ${ks.length-nA-nQ} silence</span></div>
+        <div class=olist>${ks.map(outRowD).join("")}</div></div></div>`;
+  };
+  const free = all.filter(k => secOf(k) < 0);
+  $("#dsegs").innerHTML = (segs.length ? idx.map(card).join("") : `<div class="card muted">No steps marked yet. Play the video and press a step number (or “starts now” in the protocol list) when that step begins.</div>`)
+    + (free.length ? `<div class="stc dfree"><div class=sh><b>Outside any step</b><span class=muted>${free.length}s not covered by a step</span></div>
+        <div class="blk asst"><div class=bl>Assistant output · every second</div><div class=olist>${free.map(outRowD).join("")}</div></div></div>` : "");
+  DLAST = ""; demoTick(true);
+  if(fk !== undefined && ff){ const el = document.querySelector(`${inNow?"#dnow":"#dsegs"} .drow[data-k="${fk}"] [data-f="${ff}"]`); if(el){ el.focus(); el.setSelectionRange?.(el.value.length, el.value.length) } }
+}
+function drawDemoTimeline(){
+  const D = DM.duration, P = t => (100 * t / D).toFixed(3) + "%";
+  const segs = DL.segments.map(s => `<div class=dtseg data-seek=${s.start} title="${esc((s.step+1)+'. '+DM.protocol.steps[s.step])}" style="left:${P(s.start)};width:${P(s.end-s.start)};background:${stepColor(s.step)}">${s.step+1}</div>`).join("");
+  const outs = Object.entries(DL.outputs).map(([k,o]) => `<div class="mk ${o.type==='question'?'q':'hit'}" style="left:${P(+k)};background:${o.type==='question'?'var(--q)':'var(--accent)'}" title="${fmtS(+k)} ${esc(o.type)}: ${esc(o.text||'')}"></div>`).join("");
+  let ax = ""; for(let s = 0; s < D; s += 10) ax += `<span style="left:${P(s)}">${s}s</span>`;
+  $("#dtl").innerHTML = `<div class=lanes style="margin-top:6px"><div><div class=lab>protocol step</div><div class=lab>assistant</div><div class=lab></div></div>
+    <div class=track id=dtrack><div class=lane>${segs}</div><div class=lane>${outs}</div><div class=axis>${ax}</div><div class=ph id=dph></div></div></div>`;
+}
+function drawProto(){
+  const spans = j => DL.segments.filter(s => s.step === j).map(s => `<a href="#" data-seek=${s.start} onclick="return false">${fmtS(s.start)}–${fmtS(s.end)}</a>`).join(", ");
+  const cur = segAt(DT);
+  $("#dproto").innerHTML = DM.protocol.steps.map((x,j)=>`<div class="dps ${cur&&cur.step===j?'on':''}"><span class=dsw style="background:${stepColor(j)}">${j+1}</span>
+    <span class=dpt>${esc(x)}<br><span class=muted style="font-size:11.5px">${spans(j) || "not marked yet"}</span></span>
+    <button data-mark=${j} class=resetbtn>starts now</button></div>`).join("") + `<div style="margin-top:6px"><button data-end=1 class=resetbtn>current step ends now (E)</button></div>`;
+}
+function demoTick(force){
+  const t = DT, k = Math.floor(t + 1e-6);
+  $("#dtime").textContent = `${fmtT(t)} / ${fmtT(DM.duration)}`;
+  if(document.activeElement !== $("#dseek")) $("#dseek").value = t;
+  const ph = $("#dph"); if(ph) ph.style.left = (100 * t / DM.duration) + "%";
+  document.querySelectorAll(".dvid .vt").forEach((el, i) => el.textContent = fmtT(t + DM.views[i].offset));
+  const s = segAt(t), key = `${k}|${s ? DL.segments.indexOf(s) : -1}`;
+  if(key === DLAST && !force) return;
+  const segChanged = !DLAST.endsWith("|" + (s ? DL.segments.indexOf(s) : -1));
+  DLAST = key;
+  document.querySelectorAll(".drow.cur").forEach(r => r.classList.remove("cur"));
+  document.querySelectorAll(`#dsegs .drow[data-k="${k}"]`).forEach(r => r.classList.add("cur"));
+  document.querySelectorAll(".dseg").forEach(c => c.classList.toggle("on", s && +c.dataset.seg === DL.segments.indexOf(s)));
+  document.querySelectorAll(".dps").forEach((el, j) => el.classList.toggle("on", !!s && s.step === j));
+  if(!$("#dnow").contains(document.activeElement)){
+    const o = DL.outputs[k];
+    $("#dnow").innerHTML = `<div class="blk ${o?.type==='question'?'ask':o?'asst':'empty'}" style="margin-top:0"><div class=bl>This second · ${fmtS(k)}<span>${s?`step ${s.step+1}: ${esc(DM.protocol.steps[s.step])}`:"no step marked here"}</span></div>
+      ${s && s.caption ? `<div style="font-size:13px;margin-bottom:6px"><b style="color:var(--c-content)">Content:</b> ${esc(s.caption)}</div>` : ""}
+      <div class=olist>${outRowD(k)}</div></div>`;
+  }
+  if(segChanged && s && !document.querySelector(".dright").contains(document.activeElement))
+    document.querySelector(`.dseg[data-seg="${DL.segments.indexOf(s)}"]`)?.scrollIntoView({block:"nearest", behavior:"smooth"});
 }
 boot();
 </script>

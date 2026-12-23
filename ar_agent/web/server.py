@@ -6,6 +6,7 @@ Run:  .venv/bin/uvicorn web.server:app --host 0.0.0.0 --port 8080
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 import threading
@@ -389,6 +390,84 @@ def export_trial(trial: str):
         steps[seg(k)]["outputs"].append(out)
     return {"trial_id": trial, "protocol_name": r["protocol_name"], "agent_halted_at": halted,
             "n_edits": len(ed), "steps": steps}
+
+
+# ------------------------------------------------------------------ annotation demos
+# A demo = synchronized videos + protocol (scripts/make_demo.py); labels are written next to it.
+DEMOS = Path(os.environ.get("LABAGENT_DEMOS", ROOT / "demos"))
+
+
+def _demo_dir(demo: str) -> Path:
+    d = DEMOS / demo
+    if d.parent != DEMOS or not (d / "demo.json").exists():
+        raise HTTPException(404, "no such demo")
+    return d
+
+
+def _labels(d: Path) -> dict:
+    p = d / "labels.json"
+    return json.loads(p.read_text()) if p.exists() else {"segments": [], "outputs": {}}
+
+
+@app.get("/api/demos")
+def demos():
+    out = []
+    for p in sorted(DEMOS.glob("*/demo.json")) if DEMOS.exists() else []:
+        m, lab = json.loads(p.read_text()), _labels(p.parent)
+        out.append({"id": m["id"], "title": m["title"], "protocol": m["protocol"]["name"],
+                    "n_steps": len(m["protocol"]["steps"]), "duration": m["duration"],
+                    "views": [v["name"] for v in m["views"]], "n_segments": len(lab["segments"]),
+                    "n_outputs": len(lab["outputs"]), "updated": lab.get("updated")})
+    return {"demos": out}
+
+
+@app.get("/api/demo/{demo}")
+def demo(demo: str):
+    d = _demo_dir(demo)
+    return json.loads((d / "demo.json").read_text()) | {"labels": _labels(d)}
+
+
+@app.put("/api/demo/{demo}/labels")
+def save_labels(demo: str, labels: dict):
+    d = _demo_dir(demo)
+    labels["updated"] = time.time()
+    with _lock:
+        p = d / "labels.json"
+        if p.exists():
+            (d / "labels.prev.json").write_text(p.read_text())
+        tmp = d / "labels.json.tmp"
+        tmp.write_text(json.dumps(labels, indent=1, ensure_ascii=False))
+        tmp.replace(p)
+    return {"ok": True, "updated": labels["updated"]}
+
+
+@app.get("/api/demo/{demo}/export")
+def export_demo(demo: str):
+    """Protocol steps with their annotated time span and content, plus one output per second."""
+    m = json.loads((_demo_dir(demo) / "demo.json").read_text())
+    lab = _labels(_demo_dir(demo))
+    segs = sorted(lab["segments"], key=lambda s: s["start"])
+    step_at = lambda t: next((s for s in segs if s["start"] <= t < s["end"]), None)
+    seconds = []
+    for k in range(int(m["duration"]) + 1):
+        o, s = lab["outputs"].get(str(k)), step_at(k)
+        seconds.append({"t": k, "step": None if s is None else s["step"],
+                        "output": o["type"] if o else "silence", **({k2: v for k2, v in o.items() if k2 != "type"} if o else {})})
+    return {"demo": demo, "title": m["title"], "protocol": m["protocol"],
+            "sync": [{"view": v["name"], "file": v["file"], "starts_at_sec": v["offset"],
+                      "ends_at_sec": round(v["offset"] + m["duration"], 2)} for v in m["views"]],
+            "duration": m["duration"],
+            "segments": [s | {"step_text": m["protocol"]["steps"][s["step"]]} for s in segs],
+            "seconds": seconds, "updated": lab.get("updated")}
+
+
+@app.get("/demo_video/{demo}/{file}")
+def demo_video(demo: str, file: str):
+    d = _demo_dir(demo)
+    names = {v["file"] for v in json.loads((d / "demo.json").read_text())["views"]}
+    if file not in names:
+        raise HTTPException(404)
+    return FileResponse(d / file, media_type="video/mp4")
 
 
 @app.get("/content_thumb/{trial}/{step}/{k}.jpg")
